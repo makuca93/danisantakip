@@ -515,6 +515,13 @@
     padding:20px;
   }
   .backups-modal.open{display:flex;}
+  /* Long dialogs scroll inside the box instead of being cut off; the title stays in place. */
+  .backups-box > .backups-box-header{flex-shrink:0;}
+  .backups-box > :not(.backups-box-header){min-height:0; overflow-y:auto; overscroll-behavior:contain;}
+  .backups-box.send-forms-box{max-height:calc(100vh - 40px); max-height:calc(100dvh - 40px);}
+  #sendFormsBody{padding:0 20px 20px;}
+  #sendFormsBody:has(.send-forms-actions){padding-bottom:0;}
+  .send-forms-actions{position:sticky; bottom:0; background:var(--card); border-top:1px solid var(--card-line); margin-top:16px; padding:12px 0 16px; display:flex; gap:8px; justify-content:flex-end;}
   .backups-box{
     background:var(--card);
     border-radius:14px;
@@ -8111,7 +8118,7 @@ function letterFor(id, date){
     return {
       title: src.title, file: src.file, re: fr ? 'Objet :' : 'Re:', closing: fr ? 'Cordialement,' : 'Sincerely,', blocks: src.blocks.map(b => ({ ...b })),
       provider: {
-        practice: 'İki Therapy', name: (p.name || '').trim(),
+        practice: 'IKI Therapy', name: (p.name || '').trim(),
         lines: [t, [c, reg ? `${fr ? 'No d’inscription' : 'Registration No.'} ${reg}` : ''].filter(Boolean).join(', '), [phone, email].filter(Boolean).join('  |  ')].filter(Boolean),
         signLines: [t, phone, email].filter(Boolean)
       }
@@ -8124,7 +8131,7 @@ async function buildLetterPdf(letter, lang){
   const w = await makePdfWriter();
   const x = letter.langs[lang === 'fr' ? 'fr' : 'en'];
   const pv = x.provider || {};
-  w.text(pv.practice || 'İki Therapy', { size:9.5, color:110, gap:1.2 });
+  w.text('IKI Therapy', { size:9.5, color:110, gap:1.2 });
   w.text(pv.name || '', { size:15, bold:true, gap:0.6 });
   (pv.lines || []).forEach(l => w.text(l, { size:9.5, color:80, gap:0.3 }));
   w.space(2.5);
@@ -8851,7 +8858,7 @@ async function createFormRequest(client, opts){
   // birth, so the forms can only be opened — and answers only submitted — by someone who knows it.
   const cover = {
     v: 2, owner: me, lang, createdAt: window.FB.serverTimestamp(), expiresAt: new Date(expiresAt),
-    practice: 'İki Therapy',
+    practice: 'IKI Therapy',
     therapist: { name: p.name || '', credential: p.credential || '', regNumber: p.regNumber || '' }
   };
   const write = async (content, dob)=>{
@@ -8979,9 +8986,9 @@ function openSendFormsModal(client){
   modal.className = 'backups-modal';
   modal.style.display = 'flex';
   modal.innerHTML = `
-    <div class="backups-box" style="max-width:420px;">
+    <div class="backups-box send-forms-box" style="max-width:420px;">
       <div class="backups-box-header"><h2>Form gönder</h2><button type="button" id="sendFormsClose">✕</button></div>
-      <div id="sendFormsBody" style="padding:0 20px 20px;">
+      <div id="sendFormsBody">
         <label class="consent-label">Form dili</label>
         <div class="send-lang-row">
           ${Object.keys(FORM_LANGS).map(k => `<label class="send-lang"><input type="radio" name="sendLang" value="${k}" ${((client.profile && client.profile.formLang) || 'tr') === k ? 'checked' : ''}><span>${FORM_LANGS[k]}</span></label>`).join('')}
@@ -9007,7 +9014,7 @@ function openSendFormsModal(client){
         <select id="sendDays" class="settings-select" style="width:100%;">
           <option value="3">3 gün</option><option value="7" selected>7 gün</option><option value="14">14 gün</option><option value="30">30 gün</option>
         </select>
-        <div class="form-actions" style="margin-top:16px; display:flex; gap:8px; justify-content:flex-end;">
+        <div class="send-forms-actions">
           <button class="reschedule-confirm-btn" id="sendFormsCreate" type="button">Bağlantı oluştur</button>
         </div>
       </div>
@@ -9640,7 +9647,7 @@ function formDateTimeIn(ms, P){
 function formPdfHeader(w, title, rec){
   const t = rec.request.therapist || {};
   const P = pdfTextFor(rec);
-  w.text(rec.request.practice || 'İki Therapy', { size:9, color:110, gap:1 });
+  w.text('IKI Therapy', { size:9, color:110, gap:1 });
   w.text(title, { size:16, bold:true, gap:3 });
   w.text(`${P.therapist}: ${t.name || ''}${t.credential ? ', ' + t.credential : ''}${t.regNumber ? ` — ${P.regNo} ` + t.regNumber : ''}`, { size:9.5, color:90, gap:0.8 });
   w.text(`${P.client}: ${rec.request.clientLabel || ''}`, { size:9.5, color:90, gap:2 });
