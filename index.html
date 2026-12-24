@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://accounts.google.com https://apis.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://*.googleapis.com https://*.google.com https://accounts.google.com https://tasknotify-171012588947.us-central1.run.app; frame-src https://accounts.google.com https://*.firebaseapp.com https://docs.google.com https://drive.google.com;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://accounts.google.com https://apis.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ https://*.googleapis.com https://*.google.com https://accounts.google.com https://tasknotify-171012588947.us-central1.run.app; frame-src https://accounts.google.com https://*.firebaseapp.com https://docs.google.com https://drive.google.com;">
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1737,6 +1737,8 @@
   .form-alert-banner p{margin:4px 0 8px; color:#6b3a43;}
   .form-alert-open{display:block; width:100%; text-align:left; background:#fff; border:1px solid #e0a3ad; color:#8a3644; font-family:inherit; font-size:13.5px; font-weight:600; padding:9px 12px; border-radius:8px; cursor:pointer; margin-top:6px;}
   .form-view-h{font-size:14.5px; margin:16px 0 6px;}
+  .send-letter-row label{flex:1; cursor:pointer;}
+  .send-letter-preview{background:none; border:none; padding:2px 0; font:inherit; font-size:12.5px; color:var(--ink); text-decoration:underline; cursor:pointer; white-space:nowrap;}
   .send-lang-row{display:flex; gap:8px;}
   .send-lang{flex:1; display:flex; align-items:center; gap:8px; padding:9px 12px; border:1px solid var(--card-line); border-radius:8px; font-size:14px; cursor:pointer;}
   .send-lang:has(input:checked){background:var(--highlight); border-color:var(--highlight-line); font-weight:600;}
@@ -8026,6 +8028,129 @@ const FORM_LANGS = { tr: 'Türkçe', en: 'English' };
 function consentDefaultTitle(type, lang){ return (lang === 'tr' ? CONSENT_DEFAULT_TITLES_TR : CONSENT_DEFAULT_TITLES)[type]; }
 function consentAck(lang){ return lang === 'tr' ? CONSENT_ACK_TR : CONSENT_ACK; }
 
+// ---- Letters an IFHP client takes to their doctor. Read and downloaded as a PDF from the link; nothing to fill in. ----
+const CLIENT_LETTERS = {
+  'ifhp-new': {
+    label: 'IFHP doktor mektubu: yeni sevk',
+    title: 'Referral request for psychotherapy services (IFHP)',
+    file: 'IFHP-Referral-Request',
+    blocks: [
+      { type:'p', text:'Dear Doctor,' },
+      { type:'p', text:'Your patient is a refugee claimant covered under the Interim Federal Health Program (IFHP), and they are seeking access to psychotherapy services.' },
+      { type:'p', text:'Under IFHP, a physician or nurse practitioner referral is required before psychotherapy sessions can be covered. Could you please conduct your own clinical assessment of this patient and, if appropriate, provide a referral letter for psychotherapy services?' },
+      { type:'p', text:'The referral letter should include:' },
+      { type:'li', text:'1. Your clinical opinion regarding the patient’s presenting concerns and diagnostic impression' },
+      { type:'li', text:'2. Your recommendation for psychotherapy' },
+      { type:'p', text:'The client will bring this referral letter along with their refugee claimant document to their IFHP-listed psychotherapist.' },
+      { type:'p', text:'Thank you for supporting your patient in accessing this service.' }
+    ],
+    fr: {
+      title: 'Demande d’orientation vers des services de psychothérapie (PFSI)',
+      file: 'PFSI-Demande-orientation',
+      blocks: [
+        { type:'p', text:'Docteur, Docteure,' },
+        { type:'p', text:'Votre patient ou patiente demande l’asile, est couvert(e) par le Programme fédéral de santé intérimaire (PFSI) et souhaite avoir accès à des services de psychothérapie.' },
+        { type:'p', text:'Dans le cadre du PFSI, une orientation par un médecin ou par une infirmière praticienne ou un infirmier praticien est requise avant que les séances de psychothérapie puissent être couvertes. Pourriez-vous effectuer votre propre évaluation clinique et, si cela est indiqué, fournir une lettre d’orientation vers des services de psychothérapie?' },
+        { type:'p', text:'La lettre d’orientation devrait comprendre :' },
+        { type:'li', text:'1. Votre avis clinique sur les difficultés présentées et votre impression diagnostique' },
+        { type:'li', text:'2. Votre recommandation de psychothérapie' },
+        { type:'p', text:'Votre patient ou patiente remettra cette lettre, accompagnée de son document de demandeur d’asile, à son psychothérapeute inscrit au PFSI.' },
+        { type:'p', text:'Merci d’aider votre patient ou patiente à obtenir ce service.' }
+      ]
+    }
+  },
+  'ifhp-extension': {
+    label: 'IFHP doktor mektubu: seans uzatma',
+    title: 'Referral request for continued psychotherapy services (IFHP extension)',
+    file: 'IFHP-Extension-Request',
+    blocks: [
+      { type:'p', text:'Dear Doctor,' },
+      { type:'p', text:'Your patient is a refugee claimant covered under the Interim Federal Health Program (IFHP) and is currently receiving psychotherapy services. They have completed (or are nearing completion of) their initial course of treatment and would benefit from continued care.' },
+      { type:'p', text:'Under IFHP, a new referral from a physician or nurse practitioner is required to authorize an additional block of psychotherapy sessions. Could you please reassess your patient and, if clinically appropriate, provide a referral letter for a further course of psychotherapy (typically 10 sessions)?' },
+      { type:'p', text:'The referral letter should include:' },
+      { type:'li', text:'1. Your updated clinical opinion regarding the patient’s current presenting concerns and any relevant diagnostic impression' },
+      { type:'li', text:'2. Your recommendation for continued psychotherapy services' },
+      { type:'p', text:'The client will bring this referral letter along with their refugee claimant documentation to their IFHP-listed psychotherapist.' },
+      { type:'p', text:'Thank you for your continued support in facilitating access to essential mental health care.' }
+    ],
+    fr: {
+      title: 'Demande d’orientation pour la poursuite de la psychothérapie (prolongation, PFSI)',
+      file: 'PFSI-Demande-prolongation',
+      blocks: [
+        { type:'p', text:'Docteur, Docteure,' },
+        { type:'p', text:'Votre patient ou patiente demande l’asile, est couvert(e) par le Programme fédéral de santé intérimaire (PFSI) et reçoit actuellement des services de psychothérapie. Son traitement initial est terminé ou sur le point de l’être, et la poursuite des soins lui serait bénéfique.' },
+        { type:'p', text:'Dans le cadre du PFSI, une nouvelle orientation par un médecin ou par une infirmière praticienne ou un infirmier praticien est requise pour autoriser une série supplémentaire de séances de psychothérapie. Pourriez-vous réévaluer votre patient ou patiente et, si cela est cliniquement indiqué, fournir une lettre d’orientation pour une nouvelle série de séances (habituellement 10 séances)?' },
+        { type:'p', text:'La lettre d’orientation devrait comprendre :' },
+        { type:'li', text:'1. Votre avis clinique à jour sur les difficultés actuelles et toute impression diagnostique pertinente' },
+        { type:'li', text:'2. Votre recommandation de poursuivre les services de psychothérapie' },
+        { type:'p', text:'Votre patient ou patiente remettra cette lettre, accompagnée de ses documents de demandeur d’asile, à son psychothérapeute inscrit au PFSI.' },
+        { type:'p', text:'Merci de votre soutien continu pour faciliter l’accès à des soins de santé mentale essentiels.' }
+      ]
+    }
+  }
+};
+// The practice address is always used in letters, even if an old personal address is still in the profile.
+function letterEmail(){
+  const own = (getProvider().email || '').trim();
+  return /@ikitherapy\.ca$/i.test(own) ? own : (PERSON_WORK_EMAIL[currentPersonId()] || own);
+}
+// Letter text plus the sending therapist's current details. No client data goes into it.
+function letterFor(id, date){
+  const L = CLIENT_LETTERS[id];
+  if(!L) return null;
+  const p = getProvider();
+  const title = (p.title || '').trim() || 'Registered Psychotherapist';
+  const phone = (p.phone || '').trim(), email = letterEmail();
+  const reg = (p.regNumber || '').trim();
+  const college = (p.college || '').trim();
+  const make = lang => {
+    const fr = lang === 'fr', src = fr ? L.fr : L;
+    // The regulated title and the college both have official French names.
+    const t = fr && /^registered psychotherapist$/i.test(title) ? (currentPersonId() === 'duygu' ? 'Psychothérapeute autorisée' : 'Psychothérapeute autorisé') : title;
+    const c = fr && /college of registered psychotherapists of ontario/i.test(college) ? 'Ordre des psychothérapeutes autorisés de l’Ontario' : college;
+    return {
+      title: src.title, file: src.file, re: fr ? 'Objet :' : 'Re:', closing: fr ? 'Cordialement,' : 'Sincerely,', blocks: src.blocks.map(b => ({ ...b })),
+      provider: {
+        practice: 'İki Therapy', name: (p.name || '').trim(),
+        lines: [t, [c, reg ? `${fr ? 'No d’inscription' : 'Registration No.'} ${reg}` : ''].filter(Boolean).join(', '), [phone, email].filter(Boolean).join('  |  ')].filter(Boolean),
+        signLines: [t, phone, email].filter(Boolean)
+      }
+    };
+  };
+  return { id, date: date || Date.now(), langs: { en: make('en'), fr: make('fr') } };
+}
+// One-page letter to the client's doctor, on the therapist's letterhead, in English or French.
+async function buildLetterPdf(letter, lang){
+  const w = await makePdfWriter();
+  const x = letter.langs[lang === 'fr' ? 'fr' : 'en'];
+  const pv = x.provider || {};
+  w.text(pv.practice || 'İki Therapy', { size:9.5, color:110, gap:1.2 });
+  w.text(pv.name || '', { size:15, bold:true, gap:0.6 });
+  (pv.lines || []).forEach(l => w.text(l, { size:9.5, color:80, gap:0.3 }));
+  w.space(2.5);
+  w.rule();
+  w.space(1.5);
+  w.text(new Date(letter.date).toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-CA', { year:'numeric', month:'long', day:'numeric' }), { size:10.5, gap:4 });
+  w.text(`${x.re} ${x.title}`, { size:11, bold:true, gap:4 });
+  (x.blocks || []).forEach((b, i, all) => {
+    if(b.type === 'li') w.text(b.text, { size:10.5, indent:6, gap: all[i+1] && all[i+1].type === 'li' ? 1.6 : 3.4 });
+    else w.text(b.text, { size:10.5, gap:3.4 });
+  });
+  w.space(3);
+  w.ensure(32);
+  w.text(x.closing, { size:10.5, gap:5 });
+  w.text(pv.name || '', { size:10.5, bold:true, gap:0.4 });
+  (pv.signLines || []).forEach(l => w.text(l, { size:10.5, gap:0.4 }));
+  return w.doc;
+}
+
+async function downloadLetterPdf(id, lang, date){
+  const x = letterFor(id, date);
+  await savePdfWithPicker(await buildLetterPdf(x, lang), `${x.langs[lang].file}.pdf`);
+}
+// Only letters, nothing to fill in or sign: the link stays readable until it expires.
+function isLetterOnly(e){ return !!(e.letters && e.letters.length) && !e.consentType && !e.intake && !(e.scales || []).length; }
+
 const CONSENT_TYPES = { individual: 'Bireysel terapi', couple: 'Çift terapisi', minor: 'Reşit olmayan danışan', ifhp: 'IFHP' };
 const CONSENT_DEFAULT_TITLES = {
   individual: 'Consent to Psychotherapy Services',
@@ -8734,13 +8859,15 @@ async function createFormRequest(client, opts){
     const key = dob || 'open';
     await window.FB.setDoc(formContentRef(token, key), {
       lang, consent, scales: opts.scales, scaleTexts: scaleTextsFor(lang, opts.scales),
-      ...(opts.intake ? { intake: lang === 'tr' ? INTAKE_FORM_TR : INTAKE_FORM } : {}), ...content
+      ...(opts.intake ? { intake: lang === 'tr' ? INTAKE_FORM_TR : INTAKE_FORM } : {}),
+      ...((opts.letters || []).length ? { letters: opts.letters.map(id => letterFor(id, now)) } : {}), ...content
     });
     await window.FB.setDoc(formRequestRef(token), { ...cover, needsDob: !!dob, dobOf: opts.consentType === 'minor' ? 'client' : 'self' });
     return { token, key };
   };
   const dobs = opts.dobs || [];
-  const entry = { createdAt: now, expiresAt, dobCheck: !!(opts.dobs && opts.dobs.length), lang, consentType: opts.consentType || null, consentVersion: consent ? consent.version : null, scales: opts.scales, intake: !!opts.intake, status: 'open', sentTo: [] };
+  const entry = { createdAt: now, expiresAt, dobCheck: !!(opts.dobs && opts.dobs.length), lang, consentType: opts.consentType || null, consentVersion: consent ? consent.version : null, scales: opts.scales, intake: !!opts.intake, letters: opts.letters || [], status: 'open', sentTo: [] };
+  if(isLetterOnly(entry)) entry.status = 'letter'; // nothing will come back, so it is never waited for
   if(opts.consentType === 'couple'){
     // Each person gets their own link and signs on their own device.
     const names = [client.name, sp.name.trim()];
@@ -8769,6 +8896,7 @@ function formEntryContents(e){
   const parts = [];
   if(e.lang === 'tr') parts.push('🇹🇷');
   if(e.intake) parts.push('Intake formu');
+  (e.letters || []).forEach(id => parts.push(CLIENT_LETTERS[id] ? CLIENT_LETTERS[id].label : id));
   if(e.consentType) parts.push(`Onam (${CONSENT_TYPES[e.consentType] || e.consentType})`);
   (e.scales || []).forEach(id => parts.push(FORM_SCALES[id] ? FORM_SCALES[id].title : id));
   return parts.join(' · ');
@@ -8807,6 +8935,18 @@ async function createFormLinkDraft(client, entry){
   const body = tr
     ? (name, token) => `Merhaba${name ? ' ' + name : ''},\n\nLütfen bir sonraki seansımızdan önce aşağıdaki güvenli bağlantıdan formlarınızı doldurun. Yaklaşık 3–5 dakika sürer ve telefondan da doldurulabilir.\n\n${formLinkForToken(token, 'tr')}\n\nBu bağlantı size özeldir: yalnızca bir kez kullanılabilir ve ${until} tarihine kadar geçerlidir.\n\nSevgilerimle,\n${getProvider().name || ''}`
     : (name, token) => `Hello${name ? ' ' + name : ''},\n\nPlease complete your forms before our next session using the secure link below. It takes about 3 to 5 minutes and works on a phone.\n\n${formLinkForToken(token)}\n\nThis link is personal: it can be used once and is valid until ${until}.\n\nBest regards,\n${getProvider().name || ''}`;
+  const me = getProvider().name || '';
+  const letterOnly = isLetterOnly(entry);
+  const letterBody = tr
+    ? (name, token) => `Merhaba${name ? ' ' + name : ''},\n\nAile hekiminize vermeniz için hazırladığım mektuba aşağıdaki bağlantıdan ulaşabilirsiniz. Mektubu PDF olarak indirip hekiminize e-postayla gönderebilir ya da çıktısını götürebilirsiniz.\n\n${formLinkForToken(token, 'tr')}\n\nBağlantı ${until} tarihine kadar geçerlidir.\n\nSevgilerimle,\n${me}`
+    : (name, token) => `Hello${name ? ' ' + name : ''},\n\nHere is the letter I prepared for you to give to your family doctor. You can download it as a PDF, then email it to your doctor or bring a printed copy.\n\n${formLinkForToken(token)}\n\nThe link is valid until ${until}.\n\nBest regards,\n${me}`;
+  const extra = (entry.letters || []).length && !letterOnly
+    ? (tr ? '\n\nAynı sayfada aile hekiminize vereceğiniz mektup da var. Formları göndermeden önce ya da gönderdikten hemen sonra PDF olarak indirin.' : '\n\nThe same page also has a letter for your family doctor. Please download it as a PDF before you submit your forms or right after.')
+    : '';
+  const mailBody = (name, token) => letterOnly ? letterBody(name, token) : body(name, token).replace(formLinkForToken(token, tr ? 'tr' : undefined), m => m + extra);
+  const mailSubject = letterOnly
+    ? (tr ? 'Aile hekiminiz için mektup' : 'Letter for your family doctor')
+    : (tr ? 'Seansınızdan önce doldurmanız gereken formlar' : 'Forms to complete before your session');
   // Couples: one separate draft per person, each to that person's own address with their own link.
   const targets = entry.parts
     ? entry.parts.map((pt, i) => ({ name: pt.name, token: pt.token, email: i === 0 ? primaryEmail : ((sp && sp.email) || '').trim(), skip: pt.status !== 'open' }))
@@ -8817,7 +8957,7 @@ async function createFormLinkDraft(client, entry){
     const label = t.label || t.name;
     if(t.skip) continue;
     if(!t.email){ lines.push(`❌ ${label}: profilde e-posta yok — bağlantısını kopyalayıp gönder`); continue; }
-    const r = await createGmailTextDraft(t.email, tr ? 'Seansınızdan önce doldurmanız gereken formlar' : 'Forms to complete before your session', body(t.name, t.token));
+    const r = await createGmailTextDraft(t.email, mailSubject, mailBody(t.name, t.token));
     if(r.ok){ sent.push(t.email); lines.push(`✅ ${label}: taslak hazır → ${t.email}`); }
     else lines.push(`❌ ${label}: ${r.error}`);
   }
@@ -8857,12 +8997,15 @@ function openSendFormsModal(client){
         <label class="consent-label">Ölçekler</label>
         <div class="tick-row"><input type="checkbox" id="sendPhq9"><span>PHQ-9 (depresyon)</span></div>
         <div class="tick-row"><input type="checkbox" id="sendGad7"><span>GAD-7 (kaygı)</span></div>
+        <label class="consent-label">Doktora verilecek mektuplar (İngilizce / Fransızca PDF)</label>
+        ${Object.keys(CLIENT_LETTERS).map(id => `<div class="tick-row send-letter-row"><input type="checkbox" class="send-letter" id="sendLetter-${id}" value="${id}"><label for="sendLetter-${id}">${escapeHtml(CLIENT_LETTERS[id].label)}</label><button type="button" class="link-btn send-letter-preview" data-letter="${id}" data-lang="en">PDF (EN)</button><button type="button" class="link-btn send-letter-preview" data-letter="${id}" data-lang="fr">PDF (FR)</button></div>`).join('')}
+        <div id="sendLetterNote" class="consent-status" style="margin-top:4px;" hidden></div>
         <label class="consent-label">Kimlik doğrulama</label>
         <div class="tick-row"><input type="checkbox" id="sendDobCheck" checked><span>Bağlantı açılırken doğum tarihi sorulsun</span></div>
         <div id="sendDobFields"></div>
         <label class="consent-label">Bağlantının geçerlilik süresi</label>
         <select id="sendDays" class="settings-select" style="width:100%;">
-          <option value="3">3 gün</option><option value="7" selected>7 gün</option><option value="14">14 gün</option>
+          <option value="3">3 gün</option><option value="7" selected>7 gün</option><option value="14">14 gün</option><option value="30">30 gün</option>
         </select>
         <div class="form-actions" style="margin-top:16px; display:flex; gap:8px; justify-content:flex-end;">
           <button class="reschedule-confirm-btn" id="sendFormsCreate" type="button">Bağlantı oluştur</button>
@@ -8903,7 +9046,30 @@ function openSendFormsModal(client){
         <input type="date" class="send-dob-input settings-select" data-idx="${i}" value="${escapeAttr(x.value)}" max="${todayIso()}">
       </div>`).join('') + `<div class="consent-status" style="margin-top:6px;">Profilde kayıtlıysa otomatik gelir. Burada girdiğin tarih profile de kaydedilir.</div>`;
   };
-  dobCheck.addEventListener('change', renderDobFields);
+  let dobTouched = false;
+  dobCheck.addEventListener('change', ()=>{ dobTouched = true; renderDobFields(); });
+  // Letters carry no client data, so a letter-only link opens without the birth-date question unless it is ticked by hand.
+  const pickedLetters = ()=> Array.from(modal.querySelectorAll('.send-letter')).filter(c => c.checked).map(c => c.value);
+  const letterNote = document.getElementById('sendLetterNote');
+  const syncLetters = ()=>{
+    const letters = pickedLetters();
+    const only = letters.length && !typeSel.value && !['sendIntake','sendPhq9','sendGad7'].some(id => document.getElementById(id).checked);
+    if(!dobTouched && dobCheck.checked === !!only){ dobCheck.checked = !only; renderDobFields(); }
+    const pv = getProvider();
+    const missing = [!(pv.name || '').trim() && 'ad', !(pv.phone || '').trim() && 'telefon', !(pv.regNumber || '').trim() && 'kayıt numarası'].filter(Boolean);
+    letterNote.hidden = !letters.length;
+    letterNote.textContent = missing.length
+      ? `⚠️ Uzman Bilgileri'nde eksik: ${missing.join(', ')}. Mektupta bu bilgi yazmaz; Ayarlar > Uzman Bilgileri'nden ekle.`
+      : `Mektupta ${(pv.name || '').trim()}, ${(pv.phone || '').trim()}, ${letterEmail()} yazacak.`;
+  };
+  modal.querySelectorAll('.send-letter, #sendIntake, #sendPhq9, #sendGad7').forEach(c => c.addEventListener('change', syncLetters));
+  typeSel.addEventListener('change', syncLetters);
+  modal.querySelectorAll('.send-letter-preview').forEach(b => b.addEventListener('click', async ()=>{
+    b.disabled = true;
+    try{ await downloadLetterPdf(b.dataset.letter, b.dataset.lang); }
+    catch(e){ console.error('Mektup PDF oluşturulamadı', e); alert('PDF oluşturulamadı: ' + (e && e.message ? e.message : 'bilinmeyen hata')); }
+    b.disabled = false;
+  }));
   typeSel.addEventListener('change', ()=>{ validate(); renderDobFields(); });
   modal.querySelectorAll('input[name="sendLang"]').forEach(r => r.addEventListener('change', validate));
   validate();
@@ -8915,7 +9081,9 @@ function openSendFormsModal(client){
     if(document.getElementById('sendGad7').checked) scales.push('gad7');
     const consentType = typeSel.value;
     const intake = document.getElementById('sendIntake').checked;
-    if(!consentType && !scales.length && !intake){ alert('En az bir form seç.'); return; }
+    const letters = pickedLetters();
+    if(!consentType && !scales.length && !intake && !letters.length){ alert('En az bir form ya da mektup seç.'); return; }
+    if(letters.length && !(getProvider().name || '').trim()){ alert("Mektupta adın yazmalı. Önce Ayarlar > Uzman Bilgileri'nden adını ekle."); return; }
     if(!validate()) return;
     let dobs = null;
     if(dobCheck.checked){
@@ -8934,7 +9102,7 @@ function openSendFormsModal(client){
       const lang = langOf();
       const liveC = state.clients.find(c => c.id === client.id) || client;
       if(liveC.profile && liveC.profile.formLang !== lang){ liveC.profile.formLang = lang; } // remembered for next time (saved with the request)
-      entry = await createFormRequest(client, { consentType, scales, intake, lang, dobs, days: Number(document.getElementById('sendDays').value) });
+      entry = await createFormRequest(client, { consentType, scales, intake, letters, lang, dobs, days: Number(document.getElementById('sendDays').value) });
     }catch(e){
       console.error('Form bağlantısı oluşturulamadı', e);
       createBtn.disabled = false; createBtn.textContent = 'Bağlantı oluştur';
@@ -8944,7 +9112,7 @@ function openSendFormsModal(client){
     const hasEmail = !!clientEmailList(client);
     document.getElementById('sendFormsBody').innerHTML = `
       <p style="font-size:13.5px; margin:0 0 8px;">✅ ${entry.parts ? 'Bağlantılar' : 'Bağlantı'} hazır: <strong>${escapeHtml(formEntryContents(entry))}</strong></p>
-      <p style="font-size:12.5px; color:var(--muted); margin:0 0 12px;">${entry.parts ? 'Her kişinin bağlantısı ayrı ve kişiseldir; her biri' : 'Bağlantı'} bir kez kullanılabilir ve ${formatShortDate(isoDate(new Date(entry.expiresAt)))} tarihine kadar geçerli. E-postada hangi formların olduğu yazmaz.${entry.dobCheck ? ' Açılırken doğum tarihi sorulur.' : ''}</p>
+      <p style="font-size:12.5px; color:var(--muted); margin:0 0 12px;">${entry.parts ? 'Her kişinin bağlantısı ayrı ve kişiseldir; her biri' : 'Bağlantı'} ${isLetterOnly(entry) ? '' : 'bir kez kullanılabilir ve '}${formatShortDate(isoDate(new Date(entry.expiresAt)))} tarihine kadar ${isLetterOnly(entry) ? 'istediği kadar açılabilir' : 'geçerli'}. E-postada hangi formların olduğu yazmaz.${entry.dobCheck ? ' Açılırken doğum tarihi sorulur.' : ''}</p>
       <div style="display:flex; flex-direction:column; gap:8px;">
         <button class="settings-btn" id="sendFormsDraft" style="width:100%;" ${hasEmail ? '' : 'disabled'}>📧 ${entry.parts ? 'Her birine ayrı Gmail taslağı oluştur' : 'Gmail taslağı oluştur'}${hasEmail ? '' : ' (profilde e-posta yok)'}</button>
         <div id="sendFormsDraftResult" style="font-size:12.5px; white-space:pre-line;"></div>
@@ -9061,6 +9229,7 @@ function formEntryHtml(e){
   const sent = formatShortDate(isoDate(new Date(e.createdAt)));
   let statusHtml;
   if(e.status === 'done') statusHtml = `<span class="form-pill done">Dolduruldu · ${formatBackupTime(e.submittedAt)}</span>`;
+  else if(e.status === 'letter' && Date.now() <= e.expiresAt) statusHtml = `<span class="form-pill open">Mektup · son gün ${formatShortDate(isoDate(new Date(e.expiresAt)))}</span>`;
   else if(e.status === 'expired' || Date.now() > e.expiresAt) statusHtml = `<span class="form-pill expired">Süresi doldu</span>`;
   else statusHtml = `<span class="form-pill open">Bekliyor · son gün ${formatShortDate(isoDate(new Date(e.expiresAt)))}</span>`;
   const r = e.result;
@@ -9071,7 +9240,7 @@ function formEntryHtml(e){
       ${(r.intake && r.intake.length) ? `<div>📋 Intake: ${escapeHtml(r.intake.join(', '))}</div>` : ''}
       ${r.scales.map(s => `<div><strong>${FORM_SCALES[s.id] ? FORM_SCALES[s.id].title : s.id}${multi ? ' — ' + escapeHtml(s.name) : ''}:</strong> ${s.total} (${s.band})${s.item9 > 0 ? ` <span class="form-flag">⚠️ Madde 9: ${escapeHtml(FORM_FREQ[s.item9])}</span>` : ''}</div>`).join('')}
     </div>` : '';
-  const isOpen = e.status === 'open' && Date.now() <= e.expiresAt;
+  const isOpen = (e.status === 'open' || e.status === 'letter') && Date.now() <= e.expiresAt;
   const btn = (act, label) => `<button type="button" class="form-act" data-act="${act}">${label}</button>`;
   return `
   <div class="form-entry ${r && r.flag && !e.reviewed ? 'flagged' : ''}" data-token="${escapeAttr(e.token)}">
@@ -9084,11 +9253,12 @@ function formEntryHtml(e){
       ${isOpen ? (e.parts
           ? e.parts.map((pt,i)=> pt.status === 'open' ? btn('copy:' + i, `🔗 ${escapeHtml(pt.name)} bağlantısı`) : '').join('')
           : btn('copy:0', '🔗 Bağlantıyı kopyala')) + btn('draft', '📧 Gmail taslağı') : ''}
+      ${(e.letters || []).filter(id => CLIENT_LETTERS[id]).map(id => ['en','fr'].map(l => btn(`letter:${l}:${id}`, `📄 ${escapeHtml(CLIENT_LETTERS[id].label)} (${l.toUpperCase()})`)).join('')).join('')}
       ${r ? btn('view', '👁 Yanıtları gör') : ''}
       ${r && e.consentType ? btn('pdf-consent', '📄 İmzalı onam PDF') + btn('drive-consent', "☁️ Onamı Drive'a kaydet") : ''}
       ${r && e.intake ? btn('pdf-intake', '📄 Intake PDF') + btn('drive-intake', "☁️ Intake'i Drive'a kaydet") : ''}
       ${r && (e.scales || []).length ? btn('pdf-scales', '📄 Ölçek PDF') + btn('drive-scales', "☁️ Ölçeği Drive'a kaydet") : ''}
-      ${btn('delete', (e.status === 'open' && !r) ? 'İptal et' : 'Sil')}
+      ${btn('delete', (isOpen && !r) ? 'İptal et' : 'Sil')}
     </div>
   </div>`;
 }
@@ -9118,6 +9288,13 @@ function wireFormsPanel(client){
       const busy = t => { btn.disabled = true; btn.textContent = t; };
       const done = (t, ms) => { btn.textContent = t; setTimeout(()=>{ if(document.body.contains(btn)){ btn.textContent = original; btn.disabled = false; } }, ms || 2500); };
       if(act.startsWith('copy:')){ copyFormLink(formTokens(entry)[Number(act.slice(5))], entry.lang); return; }
+      if(act.startsWith('letter:')){
+        busy('⏳ Hazırlanıyor…');
+        try{ await downloadLetterPdf(act.slice(10), act.slice(7, 9), entry.createdAt); logAudit('doktor mektubu PDF indirildi', client.name, client.id); }
+        catch(e){ console.error('Mektup PDF oluşturulamadı', e); alert('PDF oluşturulamadı: ' + (e && e.message ? e.message : 'bilinmeyen hata')); }
+        done(original, 10);
+        return;
+      }
       if(act === 'reviewed'){ entry.reviewed = true; saveState(); logAudit('form yanıtı değerlendirildi olarak işaretlendi', client.name, client.id); refresh(); return; }
       if(act === 'draft'){
         if(!clientEmailList(client)){ alert('Bu danışanın profilinde e-posta yok. Bağlantıyı kopyalayıp başka yolla gönderebilirsin.'); return; }
@@ -9130,6 +9307,7 @@ function wireFormsPanel(client){
       if(act === 'delete'){
         const msg = entry.result
           ? 'Bu form kaydı, danışanın yanıtları ve imzasıyla birlikte kalıcı olarak silinsin mi? PDF olarak kaydetmediysen geri getirilemez.'
+          : isLetterOnly(entry) ? 'Bu mektup bağlantısı silinsin mi? Danışan artık bu bağlantıyla mektubu açamaz.'
           : 'Bu bağlantı iptal edilsin mi? Danışan artık bu bağlantıyla form dolduramaz.';
         if(!confirm(msg)) return;
         busy('Siliniyor…');
