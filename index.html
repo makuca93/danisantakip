@@ -1126,7 +1126,8 @@
   #homeNavBtn:hover, #practiceNavBtn:hover, #invoicesNavBtn:hover{background:rgba(255,255,255,0.55);}
   #homeNavBtn.active, #practiceNavBtn.active, #invoicesNavBtn.active{background:var(--highlight); border-color:var(--highlight-line);}
 
-  .nav-svg, #calendarNavBtn, #tasksNavBtn{display:none;}
+  .nav-svg, .nav-count, #calendarNavBtn, #tasksNavBtn, #clientsNavBtn{display:none;}
+  #clientListPane{display:contents;}
 
   .home-sort-row{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); margin-bottom:18px;}
   .home-columns{display:flex; gap:24px; align-items:flex-start;}
@@ -2381,20 +2382,15 @@
   .layout-new #sidebar .nav-row .nav-svg{display:block; width:19px; height:19px; flex-shrink:0; stroke-width:1.8;}
   .layout-new #sidebar .nav-row .nav-label{font-size:14.5px; font-weight:500; color:var(--ink);}
   .layout-new #sidebar .nav-row .active .nav-label{font-weight:600;}
-  .layout-new .sidebar-list-toggle{border-top:1px solid var(--highlight-line); padding-top:12px;}
   .layout-new #clientSearchRow, .layout-new #prospectSearchRow, .layout-new .search-input-wrap, .layout-new .search-input-wrap input{min-width:0;}
   .client-missing{flex-shrink:0; font-size:12px; font-weight:600; color:#a63f51;}
   @media (min-width: 769px){
-    .layout-new .client-row .client-edit, .layout-new .client-row .client-del{display:none;}
-    .layout-new .client-row:hover .client-edit, .layout-new .client-row:hover .client-del{display:block;}
-    .layout-new .client-row:hover .client-missing{display:none;}
     .layout-new #main{padding:26px 28px;}
   }
   .nl-head-actions{display:flex; gap:8px; margin-left:auto;}
   .nl-head-actions button{padding:9px 14px; border:1px solid var(--card-line); border-radius:8px; background:var(--card); color:var(--ink); font-family:inherit; font-size:13.5px; font-weight:600; cursor:pointer;}
   .nl-head-actions button:hover{border-color:var(--highlight-line); background:var(--highlight);}
-  .nl-home{display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:18px; align-items:start;}
-  .nl-tasks-page{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; align-items:start;}
+  .nl-home{display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:18px; align-items:start;}
   .nl-col{display:grid; grid-template-columns:minmax(0,1fr); gap:18px;}
   .nl-card{min-width:0; background:var(--card); border:1px solid var(--card-line); border-radius:13px; padding:18px 20px;}
   .nl-card-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:12px;}
@@ -2428,13 +2424,59 @@
   .nl-more{padding-left:5px; font-size:11.5px; color:var(--muted);}
   .nl-calendar .home-new-appt-btn{width:auto; margin-bottom:8px;}
 
-  .nl-tasks .todo-add-row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px;}
-  .nl-tasks .home-todo-text{order:-2;}
-  .nl-tasks .home-todo-add-btn{order:-1;}
+  .practice-tasks-moved{display:none;}
+  .layout-new .practice-tasks-section{display:none;}
+  .layout-new .practice-tasks-moved{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:14px;}
+
+  .layout-new #sidebar .nav-count:not(:empty){display:block; margin-left:auto; min-width:21px; padding:1px 6px; border-radius:11px; background:var(--red); color:#fff; font-size:12px; font-weight:600; text-align:center;}
+  .layout-new #sidebar #clientListPane{display:none;}
+  .layout-new #main #clientListPane{display:flex; flex-wrap:wrap; align-items:center; gap:12px; max-width:980px; margin-top:16px;}
+  .layout-new #main .sidebar-list-toggle{flex:1 0 100%;}
+  .layout-new #main .sidebar-list-toggle-btn{flex:none; padding:9px 18px; font-size:14px;}
+  .layout-new #main #clientSearchRow, .layout-new #main #prospectSearchRow{flex:1 1 320px;}
+  .layout-new #main #clientListPane .search-input-wrap input, .layout-new #main #clientListPane .search-input-wrap + button{padding-top:10px; padding-bottom:10px; font-size:14px;}
+  .layout-new #main .sort-row{flex:0 1 260px; font-size:13px;}
+  .layout-new #main .sort-row select{padding:9px 8px; background:var(--card); font-size:13.5px;}
+  .layout-new #main #clientList, .layout-new #main #prospectList{flex:1 0 100%; gap:0; overflow:hidden; background:var(--card); border:1px solid var(--card-line); border-radius:13px;}
+  .layout-new #main .client-row{padding:13px 16px; border:none; border-top:1px solid var(--card-line); border-radius:0;}
+  .layout-new #main .client-row:first-child{border-top:none;}
+  .layout-new #main .client-row:hover{background:var(--paper);}
+  .layout-new #main .client-row .client-name{font-size:15px; font-weight:500;}
+  .layout-new #main .client-row .client-missing{width:66px; text-align:right;}
+  .layout-new #main .search-empty, .layout-new #main .sidebar-empty{padding:28px 18px;}
+  .client-last{flex-shrink:0; font-size:13px; color:var(--muted);}
+  @media (min-width: 769px){
+    .layout-new .back-to-list{display:none;}
+    .layout-new.on-detail .back-to-list{display:flex;}
+    .client-last:not(:has(+ .client-missing)){margin-right:76px;}
+  }
+
+  .nl-tasks{max-width:980px;}
+  .nl-tasks .todo-add-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)) auto; gap:8px;}
   .nl-tasks .todo-add-row > *{width:100%; min-width:0;}
+  .nl-tasks .home-todo-text{grid-column:1 / 4; order:-2; padding:11px 12px;}
+  .nl-tasks .home-todo-add-btn{grid-column:4; order:-1;}
   .nl-tasks .client-picker, .nl-tasks .new-task-extras{grid-column:1 / -1;}
+  .nl-tasks .todo-add-row.team .client-picker{display:none;}
   .nl-tasks .todo-add-row:not(.expanded) > :not(.home-todo-text):not(.home-todo-add-btn){display:none;}
-  .nl-tasks .home-sort-row{margin-bottom:12px;}
+  .nl-tasks .home-sort-row{float:right; margin:0 0 0 12px;}
+  .nl-filters{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:6px;}
+  .nl-filters span{margin-left:3px; font-weight:500; opacity:.75;}
+  .nl-group h3{margin:20px 0 4px; font-family:'IBM Plex Sans',sans-serif; font-size:14px; font-weight:600;}
+  .nl-group h3 span{margin-left:4px; color:var(--muted); font-weight:500;}
+  .nl-group.late h3{color:#a63f51;}
+  .nl-group .home-task-row{margin:0; padding:10px 4px; border:none; border-top:1px solid var(--card-line); border-radius:0; background:none;}
+  .nl-group .home-task-row:hover{background:var(--paper);}
+  .nl-group .home-task-row[data-id] .home-task-meta::before{content:'Yönetim'; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, var(--grad-start), var(--grad-end)); font-size:12px; font-weight:600;}
+  .nl-done-toggle{display:block; width:100%; margin-top:18px; padding:12px 4px 4px; border:none; border-top:1px solid var(--card-line); background:none; color:var(--muted); font-family:inherit; font-size:13.5px; font-weight:600; text-align:left; cursor:pointer;}
+
+  .nl-mini{display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid var(--card-line);}
+  .nl-mini input{width:17px; height:17px; margin:0; flex-shrink:0; accent-color:var(--green);}
+  .nl-mini-title{flex:1; min-width:0; padding:0; border:none; background:none; color:var(--ink); font-family:inherit; font-size:14px; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer;}
+  .nl-mini-title:hover{text-decoration:underline;}
+  .nl-mini-when{flex-shrink:0; font-size:12.5px; color:var(--muted);}
+  .nl-mini-when.late{color:#a63f51; font-weight:600;}
+  .nl-mini-all{display:block; width:100%; margin-top:4px; padding-top:11px; border-top:1px solid var(--card-line); text-align:left;}
 
   .nl-missing{width:100%; border-collapse:collapse;}
   .nl-missing th{padding:0 6px 8px 0; text-align:left; font-size:12.5px; font-weight:500; color:var(--muted);}
@@ -2453,19 +2495,39 @@
     .nl-calendar-page .nl-mday{min-height:max(96px, calc((100vh - 330px) / 6));}
   }
   @media (max-width: 1240px){
-    .nl-home, .nl-tasks-page{grid-template-columns:minmax(0,1fr);}
+    .nl-home{grid-template-columns:minmax(0,1fr);}
   }
   @media (max-width: 768px){
-    .layout-new #sidebar .nav-row{flex-direction:row; gap:4px;}
-    .layout-new #sidebar .nav-row button{flex:1 1 0; flex-direction:column; justify-content:center; gap:4px; padding:8px 1px;}
-    .layout-new #sidebar .nav-row .nav-label{font-size:10.5px;}
+    /* Phone: settings/notifications on top, the page, and the menu as a bottom bar. */
+    body.layout-new #sidebar{display:contents;}
+    .layout-new #sidebar .brand, .layout-new #fileStatus{display:none;}
+    body.layout-new #main{display:block; order:1;}
+    .layout-new #sidebarFooter{order:0; margin:0; padding:8px 14px; padding-top:max(8px, env(safe-area-inset-top)); border-top:none; border-bottom:1px solid var(--card-line); background:linear-gradient(165deg, var(--grad-start), var(--grad-end));}
+    .layout-new .footer-btn-row #settingsNavBtn{flex:none; width:auto; margin-right:auto;}
+    .layout-new #notifPanel{top:100%; bottom:auto; left:auto; right:14px;}
+    .layout-new #sidebar .nav-row{order:2; flex-direction:row; gap:0; padding:5px 4px; padding-bottom:max(5px, env(safe-area-inset-bottom)); border-top:1px solid var(--card-line); background:var(--card);}
+    .layout-new #sidebar .nav-row button{position:relative; flex:1 1 0; flex-direction:column; justify-content:center; gap:3px; padding:6px 0;}
+    .layout-new #sidebar .nav-row button.active{background:var(--highlight);}
+    .layout-new #sidebar .nav-row .nav-label{font-size:10px; letter-spacing:-.1px;}
+    .layout-new #sidebar .nav-count:not(:empty){position:absolute; top:1px; left:calc(50% + 5px); min-width:16px; margin:0; padding:0 4px; font-size:10px; line-height:16px;}
+    .layout-new .back-to-list{display:none;}
+    .layout-new.on-detail .back-to-list{display:flex;}
+    .layout-new #main .client-row{flex-wrap:wrap; gap:4px 10px; padding:12px;}
+    .layout-new #main .client-row .client-last{order:1; flex:1 0 100%; padding-left:22px;}
+    .layout-new #main .client-row .client-missing{width:auto;}
+    .nl-tasks .todo-add-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;}
+    .nl-tasks .home-todo-dest{grid-column:1 / -1;}
+    .nl-tasks .home-todo-duedate{grid-column:2 / -1;}
+    .nl-tasks .home-sort-row{float:none; margin:0 0 12px;}
     .nl-head-actions{margin-left:0;}
+    .layout-new .inline-note-input{min-width:0; width:0;}
     .nl-card{padding:14px;}
     .nl-home .nl-card{display:none;}
-    .nl-tasks .todo-add-row .home-todo-text, .nl-tasks .todo-add-row .home-todo-add-btn{grid-column:auto;}
+    .nl-tasks .todo-add-row .home-todo-text{grid-column:1 / 3;}
+    .nl-tasks .todo-add-row .home-todo-add-btn{grid-column:3;}
     .nl-col{gap:14px;}
     .nl-home{gap:0;}
-    .nl-tab-tasks .nl-tasks, .nl-tab-tasks .nl-practice, .nl-tab-calendar .nl-calendar, .nl-tab-missing .nl-missing-card{display:block;}
+    .nl-tab-tasks .nl-due, .nl-tab-calendar .nl-calendar, .nl-tab-missing .nl-missing-card{display:block;}
     .nl-missing thead{display:none;}
     .nl-missing tbody tr{display:grid; grid-template-columns:1fr 1fr; gap:6px 10px; padding:12px 0; border-top:1px solid var(--card-line);}
     .nl-missing td{border:none; padding:0; display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:12.5px;}
@@ -2524,11 +2586,13 @@
     </div>
     <div class="nav-row">
       <button id="homeNavBtn" type="button" title="Ana Sayfa"><span class="nav-icon">🏠</span><svg class="nav-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg><span class="nav-label">Ana Sayfa</span></button>
+      <button id="clientsNavBtn" type="button" title="Danışanlar"><span class="nav-icon">👥</span><svg class="nav-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg><span class="nav-label">Danışanlar</span><span class="nav-count" id="clientsNavCount"></span></button>
       <button id="calendarNavBtn" type="button" title="Takvim"><span class="nav-icon">📅</span><svg class="nav-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /> </svg><span class="nav-label">Takvim</span></button>
-      <button id="tasksNavBtn" type="button" title="Yapılacaklar"><span class="nav-icon">✅</span><svg class="nav-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="m16 9-5.5 5.5L8 12" /> </svg><span class="nav-label">Yapılacaklar</span></button>
+      <button id="tasksNavBtn" type="button" title="Yapılacaklar"><span class="nav-icon">✅</span><svg class="nav-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="m16 9-5.5 5.5L8 12" /> </svg><span class="nav-label">Yapılacaklar</span><span class="nav-count" id="tasksNavCount"></span></button>
       <button id="practiceNavBtn" type="button" title="Yönetim"><span class="nav-icon">🏢</span><svg class="nav-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /> </svg><span class="nav-label">Yönetim</span></button>
       <button id="invoicesNavBtn" type="button" title="Faturalar"><span class="nav-icon">🧾</span><svg class="nav-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 16H8" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /> </svg><span class="nav-label">Faturalar</span></button>
     </div>
+    <div id="clientListPane">
     <div class="sidebar-list-toggle">
       <button class="sidebar-list-toggle-btn" id="clientsListToggleBtn" data-mode="clients">Danışanlar</button>
       <button class="sidebar-list-toggle-btn" id="prospectsListToggleBtn" data-mode="prospects">Danışan Adayları</button>
@@ -2566,6 +2630,7 @@
     </div>
     <ul id="clientList"></ul>
     <ul id="prospectList" style="display:none;"></ul>
+    </div>
     <div id="sidebarFooter">
       <div id="fileStatus"></div>
       <div class="footer-btn-row">
@@ -3642,7 +3707,7 @@ function renderProspectList(){
       ev.stopPropagation();
       if(!confirm(`"${p.name}" silinsin mi?`)) return;
       state.prospects = state.prospects.filter(x=>x.id!==p.id);
-      if(activeProspectId === p.id){ activeProspectId = null; mainView = 'home'; document.body.classList.remove('mobile-detail'); }
+      if(activeProspectId === p.id){ activeProspectId = null; if(mainView !== 'clients') mainView = 'home'; document.body.classList.remove('mobile-detail'); }
       saveState();
       render();
     });
@@ -4014,7 +4079,7 @@ function renderProspectPage(){
     if(!confirm(`"${prospect.name}" silinsin mi?`)) return;
     state.prospects = state.prospects.filter(x=>x.id!==prospect.id);
     activeProspectId = null;
-    mainView = 'home';
+    mainView = isNewLayout() ? 'clients' : 'home';
     document.body.classList.remove('mobile-detail');
     saveState();
     render();
@@ -4142,13 +4207,34 @@ function isNewLayout(){
   return !(state && state.layoutMode === 'classic');
 }
 
+// The client/prospect list (search, sorting, rows) is one element: it sits in the sidebar in the classic
+// layout and on the Danışanlar page in the new one. It must leave #main before another page replaces it.
+function placeClientListPane(){
+  const pane = document.getElementById('clientListPane');
+  const main = document.getElementById('main');
+  const inMain = main.contains(pane);
+  if(mainView === 'clients'){
+    if(inMain) return; // already shown: keep the search box focus and scroll position
+    main.innerHTML = `<div id="clientHeader"><h2>Danışanlar</h2></div>`;
+    main.appendChild(pane);
+    main.scrollTop = 0;
+  }else if(inMain || pane.parentElement.id !== 'sidebar'){
+    const sidebar = document.getElementById('sidebar');
+    sidebar.insertBefore(pane, document.getElementById('sidebarFooter'));
+  }
+}
+
 function render(){
   document.body.classList.toggle('layout-new', isNewLayout());
-  // The separate calendar / to-do pages only exist in the new layout.
-  if(!isNewLayout() && (mainView === 'calendar' || mainView === 'tasks')) mainView = 'home';
+  document.body.classList.toggle('on-detail', mainView === 'client' || mainView === 'prospect');
+  // These pages only exist in the new layout.
+  if(!isNewLayout() && ['calendar','tasks','clients'].includes(mainView)) mainView = 'home';
+  placeClientListPane();
   saveViewState();
   renderSidebar();
-  if(mainView === 'home' || mainView === 'calendar' || mainView === 'tasks'){
+  if(mainView === 'clients'){
+    return; // placeClientListPane() and renderSidebar() did the work
+  }else if(mainView === 'home' || mainView === 'calendar' || mainView === 'tasks'){
     renderHome();
   }else if(mainView === 'settings'){
     renderSettingsPage();
@@ -4164,10 +4250,12 @@ function render(){
 }
 
 function renderSidebar(){
-  const isMobileBrowsingList = window.matchMedia('(max-width: 768px)').matches && !document.body.classList.contains('mobile-detail');
+  const isMobileBrowsingList = !isNewLayout() && window.matchMedia('(max-width: 768px)').matches && !document.body.classList.contains('mobile-detail');
   document.getElementById('homeNavBtn').classList.toggle('active', !isMobileBrowsingList && mainView==='home');
-  document.getElementById('calendarNavBtn').classList.toggle('active', !isMobileBrowsingList && mainView==='calendar');
-  document.getElementById('tasksNavBtn').classList.toggle('active', !isMobileBrowsingList && mainView==='tasks');
+  document.getElementById('calendarNavBtn').classList.toggle('active', mainView==='calendar');
+  document.getElementById('tasksNavBtn').classList.toggle('active', mainView==='tasks');
+  document.getElementById('clientsNavBtn').classList.toggle('active', ['clients','client','prospect'].includes(mainView));
+  updateNavCounts();
   document.getElementById('practiceNavBtn').classList.toggle('active', !isMobileBrowsingList && mainView==='practice');
   document.getElementById('invoicesNavBtn').classList.toggle('active', !isMobileBrowsingList && mainView==='invoices');
 
@@ -4247,6 +4335,7 @@ function renderSidebar(){
       <span class="seal ${status}" title="${sealTitle}"></span>
       <span class="client-name">${escapeHtml(clientDisplayName(client))}</span>
       ${pendingCount ? `<span class="todo-badge ${hasOverdueTodo?'overdue':''}" title="${pendingCount} tamamlanmamış iş${hasOverdueTodo?' — süresi geçmiş iş var':''}">${pendingCount}</span>` : ''}
+      ${isNewLayout() ? `<span class="client-last">${lastSessionDate(client) ? `Son seans ${formatShortDate(lastSessionDate(client))}` : 'Seans yok'}</span>` : ''}
       ${missingCount ? `<span class="client-missing" title="Seanslarda ${missingCount} eksik iş">${missingCount} eksik</span>` : ''}
       <button class="client-edit" title="Adını düzenle">✎</button>
       <button class="client-del" title="Danışanı sil">✕</button>
@@ -7531,7 +7620,7 @@ document.getElementById('homeNavBtn').addEventListener('click', ()=>{
   render();
 });
 
-['calendar','tasks'].forEach(view=>{
+['clients','calendar','tasks'].forEach(view=>{
   document.getElementById(view + 'NavBtn').addEventListener('click', ()=>{
     mainView = view;
     document.body.classList.add('mobile-detail');
@@ -7626,7 +7715,7 @@ let practiceTaskSortMode = 'due';
 let practiceDoneCollapsed = true;
 let editingPracticeTaskId = null;
 let editingPracticeNoteId = null;
-let practiceSectionCollapsed = { tasks:false, notes:false, stats:false, activity:false, owed:false, provider:false, ifhpNumbers:false };
+let practiceSectionCollapsed = { tasks:false, notes:false, stats:false, activity:true, owed:false, provider:false, ifhpNumbers:false };
 
 function currentPersonId(){
   if(!currentUser) return null;
@@ -9356,6 +9445,13 @@ function formAlertsBannerHtml(){
 }
 
 let formsPanelOpenNext = false;
+// New layout: "← Danışanlar" leads to the Danışanlar page.
+document.addEventListener('click', (ev)=>{
+  if(!isNewLayout() || !ev.target.closest || !ev.target.closest('#backToListBtn')) return;
+  sidebarListMode = mainView === 'prospect' ? 'prospects' : 'clients';
+  mainView = 'clients';
+  render();
+});
 document.addEventListener('click', (ev)=>{
   const b = ev.target.closest && ev.target.closest('.form-alert-open');
   if(!b) return;
@@ -10563,7 +10659,11 @@ function renderPracticeContent(){
     <div id="clientHeader"><h2>🏢 Yönetim</h2></div>
     <div id="clientSub">İki Therapy ekip yönetim alanı — görev takibi, ortak duyurular ve performans özeti.</div>
 
-    <div class="settings-section">
+    <div class="settings-section practice-tasks-moved">
+      <span>Yönetim işleri artık Yapılacaklar listesinde.</span>
+      <button type="button" class="settings-btn" id="practiceOpenTasksBtn">Yapılacaklar'ı aç</button>
+    </div>
+    <div class="settings-section practice-tasks-section">
       <h3 class="practice-section-toggle" data-section="tasks">
         <span>📋 İşler</span>
         <span class="practice-section-arrow">${practiceSectionCollapsed.tasks ? '▸' : '▾'}</span>
@@ -10675,6 +10775,21 @@ function rerenderPracticeTasks(){
   else refreshHomePracticeTasks(true);
 }
 
+function addPracticeTask(task){
+  const me = currentPersonId();
+  const { title, assignedTo } = task;
+  if(!practiceState.tasks) practiceState.tasks = [];
+  practiceState.tasks.push({ id: uid(), ...task, assignedBy: me, done:false, createdAt: Date.now() });
+  logPracticeActivity(`${personLabel(me)}, ${personLabel(assignedTo)}'a bir iş atadı: "${title}"`);
+  notifyTaskEvent('assigned', { title, assignedTo, assignedBy: me });
+  if(assignedTo === 'both'){
+    const target = me === 'kubilay' ? 'duygu' : 'kubilay';
+    pushInAppNotification(target, `${personLabel(me)}, ortak bir iş atadı: "${title}"`, 'taskAssigned');
+  }else if(assignedTo !== me){
+    pushInAppNotification(assignedTo, `${personLabel(me)}, sana bir iş atadı: "${title}"`, 'taskAssigned');
+  }
+}
+
 function wirePracticeTasks(){
   document.querySelectorAll('.practice-task-check').forEach(cb=>{
     cb.addEventListener('change', async (ev)=>{
@@ -10700,7 +10815,7 @@ function wirePracticeTasks(){
     });
   });
 
-  document.querySelectorAll('#practiceTaskList .home-task-del, #practiceDoneTaskList .home-task-del').forEach(btn=>{
+  document.querySelectorAll('.home-task-row[data-id] .home-task-del').forEach(btn=>{
     btn.addEventListener('click', async (ev)=>{
       const row = ev.target.closest('[data-id]');
       const id = row.getAttribute('data-id');
@@ -10724,7 +10839,7 @@ function wirePracticeTasks(){
     });
   });
 
-  document.querySelectorAll('#practiceTaskList .home-task-row, #practiceDoneTaskList .home-task-row').forEach(row=>{
+  document.querySelectorAll('.home-task-row[data-id]').forEach(row=>{
     const id = row.getAttribute('data-id');
     const task = (practiceState.tasks||[]).find(t=>t.id===id);
     if(task){
@@ -10833,6 +10948,8 @@ function wirePracticePage(){
     document.body.classList.remove('mobile-detail');
   });
 
+  document.getElementById('practiceOpenTasksBtn').addEventListener('click', ()=>{ taskFilter = 'team'; mainView = 'tasks'; render(); });
+
   document.querySelectorAll('.practice-section-toggle').forEach(header=>{
     header.addEventListener('click', (ev)=>{
       if(ev.target.closest('.practice-activity-clear-btn')) return; // don't toggle when clicking the clear button
@@ -10877,18 +10994,7 @@ function wirePracticePage(){
     const assignedTo = document.querySelector('.practice-task-assignee').value;
     const importance = Number(document.querySelector('.practice-task-importance').value);
     const dueDate = document.querySelector('.practice-task-duedate').value;
-    const me = currentPersonId();
-    const extras = takeNewTaskExtras('practice');
-    if(!practiceState.tasks) practiceState.tasks = [];
-    practiceState.tasks.push({ id: uid(), title, assignedTo, assignedBy: me, importance, dueDate, done:false, createdAt: Date.now(), ...extras });
-    logPracticeActivity(`${personLabel(me)}, ${personLabel(assignedTo)}'a bir iş atadı: "${title}"`);
-    notifyTaskEvent('assigned', { title, assignedTo, assignedBy: me });
-    if(assignedTo === 'both'){
-      const target = me === 'kubilay' ? 'duygu' : 'kubilay';
-      pushInAppNotification(target, `${personLabel(me)}, ortak bir iş atadı: "${title}"`, 'taskAssigned');
-    }else if(assignedTo !== me){
-      pushInAppNotification(assignedTo, `${personLabel(me)}, sana bir iş atadı: "${title}"`, 'taskAssigned');
-    }
+    addPracticeTask({ title, assignedTo, importance, dueDate, ...takeNewTaskExtras('practice') });
     await savePracticeShared();
     renderPracticeContent();
   });
@@ -11439,7 +11545,7 @@ function renderSettingsPage(){
       <h3>🖥️ Görünüm</h3>
       <p>Bu seçim yalnızca senin hesabını etkiler. İstediğin zaman değiştirebilirsin, verilerin aynı kalır.</p>
       <div class="layout-options">
-        ${[['new','Yeni görünüm','Menü solda alt alta. Ana sayfada takvim, yapılacaklar ve eksik işler birlikte; Takvim ve Yapılacaklar için ayrı sayfalar.'],
+        ${[['new','Yeni görünüm','Menü solda alt alta. Ana sayfada takvim, eksik işler ve bugünün işleri; Danışanlar, Takvim ve Yapılacaklar için ayrı sayfalar.'],
            ['classic','Klasik görünüm','Uygulamanın önceki hali. Ana sayfada yapılacaklar ve takvim.']].map(([id,title,text])=>`
         <label class="layout-option"><input type="radio" name="layoutMode" value="${id}" ${(isNewLayout() ? 'new' : 'classic') === id ? 'checked' : ''}><span><strong>${title}</strong><small>${text}</small></span></label>`).join('')}
       </div>
@@ -12382,6 +12488,14 @@ function wireHomeTasks(){
     const importance = Number(document.querySelector('.home-todo-importance').value);
     const dueDate = document.querySelector('.home-todo-duedate').value;
     const clientId = document.querySelector('.home-todo-client-id').value;
+    const destination = document.querySelector('.home-todo-dest'); // new layout: own list or Yönetim
+    if(destination && destination.value){
+      if(!practiceState){ alert('Yönetim işleri henüz yüklenmedi. Birazdan tekrar dene.'); return; }
+      addPracticeTask({ title: text, assignedTo: destination.value, importance, dueDate, ...takeNewTaskExtras('home') });
+      savePracticeShared();
+      renderHome();
+      return;
+    }
     const newTodo = { id: uid(), text, importance, dueDate, done:false, doneAt:null, ...takeNewTaskExtras('home') };
     if(clientId){
       const client = state.clients.find(c=>c.id===clientId);
@@ -12394,7 +12508,11 @@ function wireHomeTasks(){
     renderHome();
   });
 
-  document.querySelectorAll('#homeTaskList .home-task-row, #homeDoneTaskList .home-task-row').forEach(row=>{
+  if(!isNewLayout()) wireOwnTaskRows(); // the new layout wires them with the rest of its list
+}
+
+function wireOwnTaskRows(){
+  document.querySelectorAll('.home-task-row[data-todo-id]').forEach(row=>{
     const clientId = row.getAttribute('data-client-id');
     const todoId = row.getAttribute('data-todo-id');
     row.querySelector('.home-task-check').addEventListener('change', (ev)=>{
@@ -12530,22 +12648,143 @@ function wireMissingWork(rows){
   if(more) more.addEventListener('click', ()=>{ missingShowAll = !missingShowAll; renderHome(); });
 }
 
-// Yönetim tasks: the same rows (and handlers) as on the Yönetim page.
-function homePracticeTasksHtml(){
-  if(!practiceState) return `<div class="todo-empty">${practiceLoadFailed ? 'Yönetim işleri yüklenemedi.' : 'Yükleniyor…'}</div>`;
-  const pending = (practiceState.tasks||[]).filter(t=>!t.done).sort((a,b)=> homeSortMode === 'importance'
-    ? (b.importance||0) - (a.importance||0) || (a.dueDate||'9999').localeCompare(b.dueDate||'9999')
-    : (a.dueDate||'9999').localeCompare(b.dueDate||'9999') || (b.importance||0) - (a.importance||0));
-  return `<div id="practiceTaskList">${pending.length ? pending.map(practiceTaskRowHtml).join('') : '<div class="todo-empty">Bekleyen iş yok.</div>'}</div>`;
+/* One to-do list: own/client/prospect to-dos (private) and Yönetim tasks (shared) keep their own storage
+   and handlers, but are filtered, grouped and shown together. */
+let taskFilter = 'all';
+const HOME_TASKS_SHOWN = 6;
+
+function isMyTeamTask(t){
+  const me = currentPersonId();
+  return !me || t.assignedTo === me || t.assignedTo === 'both';
 }
 
-// force=false (background refresh) leaves the list alone while someone is typing in it.
+function unifiedTasks(){
+  const { tasks, doneTasks } = collectHomeTasks();
+  const own = ({ clientId, clientName, todo })=> ({ team:false, mine:true, clientId, title: todo.text, label: clientName || 'Genel',
+    due: todo.dueDate || '', importance: todo.importance || 0, id: todo.id, doneAt: todo.done ? Date.parse(todo.doneAt || '') || 0 : 0,
+    html: ()=> homeTaskRowHtml(clientId, clientName, todo) });
+  const team = t => ({ team:true, mine: isMyTeamTask(t), clientId:null, title: t.title, label:'Yönetim',
+    due: t.dueDate || '', importance: t.importance || 0, id: t.id, assignedTo: t.assignedTo, doneAt: Number(t.doneAt) || 0,
+    html: ()=> practiceTaskRowHtml(t) });
+  const shared = (practiceState && practiceState.tasks) || [];
+  const order = homeSortMode === 'importance'
+    ? (a,b)=> b.importance - a.importance || (a.due||'9999').localeCompare(b.due||'9999')
+    : (a,b)=> (a.due||'9999').localeCompare(b.due||'9999') || b.importance - a.importance;
+  return {
+    pending: [...tasks.map(own), ...shared.filter(t=>!t.done).map(team)].sort(order),
+    done: [...doneTasks.map(own), ...shared.filter(t=>t.done).map(team)].sort((a,b)=> b.doneAt - a.doneAt)
+  };
+}
+
+function taskFilters(){
+  const me = currentPersonId();
+  const other = me === 'kubilay' ? 'duygu' : me === 'duygu' ? 'kubilay' : null;
+  return [
+    ['all', 'Tümü', ()=> true],
+    ['mine', 'Benim işlerim', t=> t.mine],
+    ['client', 'Danışan işleri', t=> !!t.clientId],
+    ['team', 'Yönetim', t=> t.team],
+    ...(other ? [['other', `${personLabel(other)}'da`, t=> t.team && t.assignedTo === other]] : [])
+  ];
+}
+
+function taskGroups(items){
+  if(homeSortMode === 'importance'){
+    return [[3,'Yüksek önem'],[2,'Orta önem'],[1,'Düşük önem']].map(([n,label])=> [label, items.filter(t=> (t.importance || 1) === n), '']);
+  }
+  const today = todayIso(), week = isoDate(addDaysLocal(new Date(), 7));
+  return [
+    ['Gecikmiş', items.filter(t=> t.due && t.due < today), 'late'],
+    ['Bugün', items.filter(t=> t.due === today), ''],
+    ['Önümüzdeki 7 gün', items.filter(t=> t.due > today && t.due <= week), ''],
+    ['Daha sonra', items.filter(t=> t.due > week), ''],
+    ['Tarihi yok', items.filter(t=> !t.due), '']
+  ];
+}
+
+function taskListHtml(){
+  const { pending, done } = unifiedTasks();
+  const filters = taskFilters();
+  const match = (filters.find(([id])=> id === taskFilter) || filters[0])[2];
+  const shown = pending.filter(match), shownDone = done.filter(match);
+  const loadNote = practiceState ? '' : `<div class="todo-empty">${practiceLoadFailed ? 'Yönetim işleri yüklenemedi.' : 'Yönetim işleri yükleniyor…'}</div>`;
+  return `
+    <div class="nl-filters">${filters.map(([id,label,fn])=> `<button type="button" class="practice-task-filter-btn ${taskFilter===id?'active':''}" data-task-filter="${id}">${label} <span>${pending.filter(fn).length}</span></button>`).join('')}</div>
+    ${loadNote}
+    ${shown.length ? taskGroups(shown).filter(([,items])=> items.length).map(([label,items,cls])=> `<div class="nl-group ${cls}"><h3>${label} <span>${items.length}</span></h3>${items.map(t=> t.html()).join('')}</div>`).join('') : (practiceState ? '<div class="todo-empty">Bu listede bekleyen iş yok.</div>' : '')}
+    ${shownDone.length ? `<button type="button" class="nl-done-toggle" id="taskDoneToggle" aria-expanded="${!homeDoneCollapsed}">Tamamlananlar (${shownDone.length}) ${homeDoneCollapsed ? '▸' : '▾'}</button>
+      ${homeDoneCollapsed ? '' : `<div class="nl-group">${shownDone.map(t=> t.html()).join('')}</div>`}` : ''}`;
+}
+
+function wireTaskList(){
+  document.querySelectorAll('[data-task-filter]').forEach(btn=> btn.addEventListener('click', ()=>{
+    taskFilter = btn.getAttribute('data-task-filter');
+    refreshHomePracticeTasks(true);
+  }));
+  const doneToggle = document.getElementById('taskDoneToggle');
+  if(doneToggle) doneToggle.addEventListener('click', ()=>{ homeDoneCollapsed = !homeDoneCollapsed; refreshHomePracticeTasks(true); });
+  wireOwnTaskRows();
+  if(practiceState) wirePracticeTasks();
+}
+
+// Ana Sayfa: only what is due (late or today), one line each. Everything else is one click away.
+function dueTasksHtml(){
+  const today = todayIso(), week = isoDate(addDaysLocal(new Date(), 7));
+  const mine = unifiedTasks().pending.filter(t=> t.mine);
+  const due = mine.filter(t=> t.due && t.due <= today)
+    .sort((a,b)=> a.due.localeCompare(b.due) || b.importance - a.importance);
+  const soon = mine.filter(t=> t.due > today && t.due <= week).length;
+  const when = t => t.due === today ? 'Bugün' : `${daysBetweenIso(t.due, today)} gün gecikti`;
+  return `
+    <div class="nl-card-head"><h3>Bugünün işleri</h3><button type="button" class="nl-link" data-open-tasks="add">+ İş ekle</button></div>
+    ${due.length ? due.slice(0, HOME_TASKS_SHOWN).map(t=> `<div class="nl-mini" ${t.team ? `data-id="${escapeAttr(String(t.id))}"` : `data-todo-id="${escapeAttr(String(t.id))}" data-client-id="${escapeAttr(String(t.clientId || ''))}"`}>
+        <input type="checkbox" class="${t.team ? 'practice-task-check' : 'nl-mini-check'}" aria-label="${escapeAttr(`${t.title} tamamlandı`)}">
+        <button type="button" class="nl-mini-title" data-open-tasks="mine" title="${escapeAttr(`${t.title} (${t.label})`)}">${escapeHtml(t.title)}</button>
+        <span class="nl-mini-when ${t.due < today ? 'late' : ''}">${when(t)}</span>
+      </div>`).join('') : '<div class="todo-empty">Bugün için bekleyen iş yok.</div>'}
+    <button type="button" class="nl-link nl-mini-all" data-open-tasks="mine">${due.length > HOME_TASKS_SHOWN ? `${due.length - HOME_TASKS_SHOWN} iş daha, tümünü gör` : 'Tüm yapılacaklar'}${soon ? ` • önümüzdeki 7 günde ${soon}` : ''}</button>`;
+}
+
+function wireDueTasks(){
+  document.querySelectorAll('[data-open-tasks]').forEach(btn=> btn.addEventListener('click', ()=>{
+    const mode = btn.getAttribute('data-open-tasks');
+    taskFilter = mode === 'add' ? 'all' : 'mine';
+    mainView = 'tasks';
+    render();
+    if(mode === 'add') document.querySelector('.home-todo-text').focus();
+  }));
+  document.querySelectorAll('.nl-mini-check').forEach(cb=> cb.addEventListener('change', ()=>{
+    const row = cb.closest('[data-todo-id]');
+    const clientId = row.getAttribute('data-client-id');
+    const list = clientId ? (todoOwnerById(clientId).todos || []) : state.generalTodos;
+    const todo = list.find(t=> t.id === row.getAttribute('data-todo-id'));
+    if(!todo) return;
+    todo.done = true;
+    todo.doneAt = todayIso();
+    saveState();
+    render();
+  }));
+  if(practiceState) wirePracticeTasks();
+}
+
+// Redraws whichever task list is on screen. force=false (background refresh) leaves it alone while it is being used.
 function refreshHomePracticeTasks(force){
-  const box = document.getElementById('homePracticeTasks');
+  updateNavCounts();
+  const box = document.getElementById('unifiedTaskList') || document.getElementById('dueTaskList');
   if(!box) return;
   if(!force && box.contains(document.activeElement)) return;
-  box.innerHTML = homePracticeTasksHtml();
-  if(practiceState) wirePracticeTasks();
+  const full = box.id === 'unifiedTaskList';
+  box.innerHTML = full ? taskListHtml() : dueTasksHtml();
+  if(full) wireTaskList(); else wireDueTasks();
+}
+
+// Menu badges: clients with missing session work, and my to-dos that are late or due today.
+function updateNavCounts(){
+  if(!isNewLayout() || !state) return;
+  const set = (id, n, title)=>{ const el = document.getElementById(id); el.textContent = n || ''; el.title = n ? title : ''; };
+  const today = todayIso();
+  set('clientsNavCount', missingWorkRows().length, 'Eksik işi olan danışan');
+  set('tasksNavCount', unifiedTasks().pending.filter(t=> t.mine && t.due && t.due <= today).length, 'Bugün ya da gecikmiş iş');
 }
 
 function calEventChipHtml({ ev, client }){
@@ -12591,26 +12830,48 @@ function renderRoomyMonthGrid(monthStart, byDate){
 
 function renderNewHome(){
   const main = document.getElementById('main');
-  const { tasks, doneTasks } = collectHomeTasks();
   const today = todayIso();
   const dateLine = `${turkishDayName(today)}, ${formatShortDate(today)}`;
   const back = `<button class="back-to-list" id="backToListBtn">← Danışanlar</button>`;
   const calendarCard = `<section class="nl-card nl-calendar"><div id="homeCalendarList">Yükleniyor…</div></section>`;
-  const tasksCard = `<section class="nl-card nl-tasks">
-      <div class="nl-card-head"><h3>Yapılacaklar</h3><span>${tasks.length} bekleyen iş</span></div>
-      ${homeTasksHtml(tasks, doneTasks)}
-    </section>`;
-  const practiceCard = `<section class="nl-card nl-practice">
-      <div class="nl-card-head"><h3>Yönetim işleri</h3><button type="button" class="nl-link" id="openPracticeBtn">Yönetim'i aç</button></div>
-      <div id="homePracticeTasks">${homePracticeTasksHtml()}</div>
-    </section>`;
+  const me = currentPersonId();
+  const other = me === 'duygu' ? 'kubilay' : 'duygu';
 
   if(mainView === 'calendar'){
     main.innerHTML = `${back}<div id="clientHeader"><h2>Takvim</h2></div><div id="clientSub">${dateLine}</div>
       <div class="nl-calendar-page">${calendarCard}</div>`;
   }else if(mainView === 'tasks'){
     main.innerHTML = `${back}<div id="clientHeader"><h2>Yapılacaklar</h2></div><div id="clientSub">${dateLine}</div>
-      <div class="nl-tasks-page">${tasksCard}${practiceCard}</div>`;
+      <section class="nl-card nl-tasks">
+        <div class="todo-add-row">
+          <input type="text" class="home-todo-text" placeholder="Yeni iş yaz…">
+          <select class="home-todo-dest" title="Hangi listeye eklensin?">
+            <option value="">Kişisel (yalnızca ben görürüm)</option>
+            ${me ? `<option value="${me}">Yönetim: bana</option><option value="${other}">Yönetim: ${personDative(other)}</option><option value="both">Yönetim: ikimize</option>` : ''}
+          </select>
+          <select class="home-todo-importance" title="Önem">
+            <option value="1">⭐ Düşük</option>
+            <option value="2" selected>⭐⭐ Orta</option>
+            <option value="3">⭐⭐⭐ Yüksek</option>
+          </select>
+          <input type="date" class="home-todo-duedate" title="Son tarih">
+          <div class="client-picker">
+            <input type="text" class="home-todo-client-search" placeholder="Danışan ara (opsiyonel)…" autocomplete="off">
+            <input type="hidden" class="home-todo-client-id" value="">
+            <div class="client-picker-list"></div>
+          </div>
+          ${newTaskExtrasHtml('home')}
+          <button class="home-todo-add-btn" type="button">Ekle</button>
+        </div>
+        <div class="home-sort-row">
+          <label for="homeSortSelect">Sırala</label>
+          <select id="homeSortSelect">
+            <option value="due" ${homeSortMode==='due'?'selected':''}>Son tarihe göre</option>
+            <option value="importance" ${homeSortMode==='importance'?'selected':''}>Öneme göre</option>
+          </select>
+        </div>
+        <div id="unifiedTaskList">${taskListHtml()}</div>
+      </section>`;
   }else{
     const missing = missingWorkRows();
     const tab = (id,label)=> `<button class="home-tab-btn ${homeMobileTab===id?'active':''}" data-tab="${id}">${label}</button>`;
@@ -12624,7 +12885,7 @@ function renderNewHome(){
       <div id="clientSub">${dateLine}${missing.length ? ` • ${missing.length} danışanda eksik iş var` : ''}</div>
       ${formAlertsBannerHtml()}
       ${birthdayBannerHtml()}
-      <div class="home-mobile-tabs">${tab('tasks','Yapılacaklar')}${tab('calendar','Takvim')}${tab('missing','Eksik işler')}</div>
+      <div class="home-mobile-tabs">${tab('tasks','Bugün')}${tab('calendar','Takvim')}${tab('missing','Eksik işler')}</div>
       <div class="nl-home nl-tab-${homeMobileTab}">
         <div class="nl-col">
           ${calendarCard}
@@ -12633,7 +12894,7 @@ function renderNewHome(){
             ${missingWorkHtml(missing)}
           </section>
         </div>
-        <div class="nl-col">${tasksCard}${practiceCard}</div>
+        <div class="nl-col"><section class="nl-card nl-due" id="dueTaskList">${dueTasksHtml()}</section></div>
       </div>`;
     wireMissingWork(missing);
     document.getElementById('homeNewApptBtn').addEventListener('click', ()=> openHomeAppointmentDialog(todayIso()));
@@ -12642,12 +12903,16 @@ function renderNewHome(){
 
   wireHomePage();
   if(mainView !== 'tasks') loadHomeCalendarView();
-  if(mainView !== 'calendar'){
+  if(mainView === 'home') wireDueTasks();
+  if(mainView === 'tasks'){
     wireHomeTasks();
-    // Importance, date and client appear once the to-do text is being written.
-    document.querySelector('.home-todo-text').addEventListener('focus', (ev)=> ev.target.closest('.todo-add-row').classList.add('expanded'));
-    if(practiceState) wirePracticeTasks();
-    document.getElementById('openPracticeBtn').addEventListener('click', ()=>{ mainView = 'practice'; render(); });
+    wireTaskList();
+    const addRow = document.querySelector('.nl-tasks .todo-add-row');
+    // The other fields appear once a to-do is being written.
+    addRow.querySelector('.home-todo-text').addEventListener('focus', ()=> addRow.classList.add('expanded'));
+    addRow.querySelector('.home-todo-text').addEventListener('keydown', (ev)=>{ if(ev.key === 'Enter') addRow.querySelector('.home-todo-add-btn').click(); });
+    // Yönetim tasks are shared, so they are never linked to a client.
+    addRow.querySelector('.home-todo-dest').addEventListener('change', (ev)=> addRow.classList.toggle('team', !!ev.target.value));
   }
 }
 
