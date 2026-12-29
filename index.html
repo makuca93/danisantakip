@@ -2401,6 +2401,7 @@
   .nl-card-head span{font-size:13px; color:var(--muted);}
   #clientHeader.nl-home-head{display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; margin-bottom:18px;}
   .nl-home-head > span{color:var(--muted); font-size:14px;}
+  #syncNote:not(:empty){margin-left:10px;}
   .nl-sync{padding:0; border:none; background:none; color:var(--muted); font-family:inherit; font-size:inherit; white-space:nowrap;}
   button.nl-sync{position:relative; cursor:pointer;}
   button.nl-sync::after{content:''; position:absolute; inset:-10px -8px;}
@@ -2577,6 +2578,7 @@
     /* Takvim fits the screen: the grid takes the height that is left, a very full day scrolls inside its own column. */
     .layout-new.on-calendar #main{display:flex; flex-direction:column; padding-bottom:18px;}
     .layout-new.on-calendar #main > *{flex-shrink:0;}
+    .layout-new.on-calendar #clientSub{margin-bottom:14px; line-height:26px;}
     .layout-new.on-calendar #main .nl-calendar-page{flex:1 1 0; min-height:0; display:flex;}
     .nl-calendar-page .nl-calendar, .nl-calendar-page #homeCalendarList{flex:1; min-width:0; min-height:0; display:flex; flex-direction:column;}
     .nl-calendar-page .nl-calendar{padding-bottom:8px;}
@@ -2649,6 +2651,8 @@
     #clientHeader.nl-home-head h2{flex:none; width:auto; font-size:22px;}
     #clientHeader.nl-home-head > *{width:auto;}
     .nl-home-head > span{font-size:12.5px;}
+    .nl-home-head #syncNote:not(:empty){display:block; margin:1px 0 0;}
+    .nl-home-head .nl-sync.late{padding:1px 9px; font-size:12px;}
     .nl-home-head #homeNewClientBtn{display:none;}
     .nl-home-head .nl-head-actions{margin-left:auto;}
     .nl-strip{gap:4px; margin-bottom:9px;}
@@ -13620,14 +13624,14 @@ function renderNewHome(){
   const calendarCard = `<section class="nl-card nl-calendar"><div id="homeCalendarList">Yükleniyor…</div></section>`;
 
   if(mainView === 'calendar'){
-    main.innerHTML = `${back}<div id="clientHeader" class="nl-home-head"><h2>Takvim</h2><span id="syncNote">${syncNoteHtml()}</span></div>
+    main.innerHTML = `${back}<div id="clientHeader"><h2>Takvim</h2></div><div id="clientSub">${dateLine}<span id="syncNote">${syncNoteHtml()}</span></div>
       <div class="nl-calendar-page">${calendarCard}</div>`;
   }else if(mainView === 'tasks'){
     main.innerHTML = `${back}<div id="clientHeader"><h2>Yapılacaklar</h2></div><div id="clientSub">${dateLine}</div>
       ${taskPageHtml(false)}`;
   }else{
     main.innerHTML = `${back}
-      <div id="clientHeader" class="nl-home-head"><h2>Ana Sayfa</h2><span id="syncNote">${syncNoteHtml()}</span>
+      <div id="clientHeader" class="nl-home-head"><h2>Ana Sayfa</h2><span>${dateLine}<span id="syncNote">${syncNoteHtml()}</span></span>
         <div class="nl-head-actions">
           <button type="button" id="homeNewApptBtn">+ Randevu</button>
           <button type="button" id="homeNewClientBtn">+ Yeni danışan</button>
