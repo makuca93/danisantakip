@@ -2379,13 +2379,16 @@
   .nl-week button.today{border-color:var(--green);}
   .nl-week button.active{border-color:var(--green); background:var(--highlight); color:var(--ink);}
   .nl-home{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px;}
-  .nl-home .nl-card{display:flex; flex-direction:column; padding:18px 20px 0; cursor:pointer; transition:border-color .15s, box-shadow .15s;}
-  .nl-home .nl-card:hover{border-color:var(--highlight-line); box-shadow:0 3px 14px rgba(43,45,51,.07);}
+  .nl-home .nl-card{display:flex; flex-direction:column; padding:18px 20px 0;}
+  .nl-home [hidden]{display:none !important;}
   .nl-home .nl-card-head{justify-content:flex-start; gap:9px; margin-bottom:8px;}
   .nl-home .nl-card-head .nl-link{margin-left:auto;}
   .nl-card-link{padding:0; border:none; background:none; color:inherit; font:inherit; cursor:pointer;}
+  .nl-card-link:hover, .nl-open-client:hover, .nl-card-foot:hover{text-decoration:underline;}
+  .nl-open-client{padding:6px 0; border:none; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer;}
   .nl-row{display:flex; align-items:center; gap:11px; flex:1 0 auto; min-height:50px; max-height:max(50px, 7.6vh); border-top:1px solid var(--card-line); font-size:14.5px;}
   .nl-card-head + .nl-row, .nl-more-rows h4 + .nl-row{border-top:none;}
+  .nl-row.first{border-top-color:transparent;}
   .nl-row time{flex-shrink:0; min-width:66px; font-size:13.5px; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums;}
   .nl-row-name{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   .nl-row-side{flex-shrink:0; font-size:12.5px; color:var(--muted);}
@@ -2395,12 +2398,12 @@
   .nl-row.next + .nl-row{border-top-color:transparent;}
   .nl-row.next .nl-row-side{color:var(--ink); font-weight:600;}
   .nl-row-missing{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:1px 11px; align-content:center; min-height:58px; max-height:max(58px, 8.6vh);}
-  .nl-row-what{grid-column:2; grid-row:2; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12.5px; color:#a63f51;}
+  .nl-row-what{grid-column:2 / -1; grid-row:2; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12.5px; color:#a63f51;}
   .nl-row-missing .nl-row-side{grid-column:3; grid-row:1;}
   .nl-more-rows{display:flex; flex-direction:column; flex:1 0 auto; max-height:max-content; margin-top:14px;}
   .nl-more-rows h4{margin:0; padding-bottom:2px; font-family:'IBM Plex Sans',sans-serif; font-size:13px; font-weight:600; color:var(--muted);}
   .nl-more-rows .nl-row{min-height:max(42px, 5.6vh); font-size:14px;}
-  .nl-card-foot{display:flex; align-items:center; gap:10px; margin:auto -20px 0; padding:12px 20px; border-top:1px solid var(--card-line); font-size:13px; font-weight:600; color:#3b6b9c;}
+  .nl-card-foot{display:flex; align-items:center; gap:10px; margin:auto -20px 0; padding:12px 20px; border:none; border-top:1px solid var(--card-line); background:none; font-family:inherit; text-align:left; cursor:pointer; font-size:13px; font-weight:600; color:#3b6b9c;}
   .nl-link{background:none; border:none; padding:4px 0; color:#3f6f9f; font-family:inherit; font-size:13px; font-weight:600; cursor:pointer;}
   .nl-link:hover{text-decoration:underline;}
 
@@ -12612,7 +12615,7 @@ function wireOwnTaskRows(){
 /* ---------- New layout: Ana Sayfa, Takvim and Yapılacaklar pages ---------- */
 const SESSION_CHECKS = [['paymentDone','Ödeme'], ['invoiceDone','Fatura'], ['notesDone','Seans notları'], ['nextDone','Sonraki seans']];
 // Ana Sayfa cards list the first rows; the page behind each card has the rest.
-function homeRowsShown(){ return phoneQuery.matches ? 4 : 8; }
+function homeRowsShown(){ return phoneQuery.matches ? 4 : 12; } // the most a card can list; fitHome() hides what does not fit
 let practiceLoadFailed = false;
 
 // On phones the compact calendar is used in both layouts; seven columns of names would not fit.
@@ -12647,9 +12650,50 @@ function homeCardHead(title, count, action){
   return `<div class="nl-card-head"><h3><button type="button" class="nl-card-link">${title}</button></h3><span>${count || ''}</span>${action || ''}</div>`;
 }
 
-function homeCardFoot(text){
-  return `<div class="nl-card-foot">${text}</div>`;
+// The foot says how many are left out ("3 iş daha"); fitHome() fills that in.
+function homeCardFoot(text, total = 0, unit = ''){
+  return `<button type="button" class="nl-card-foot" data-total="${total}" data-unit="${unit}"><span class="nl-foot-all">${text}</span><span class="nl-foot-more" hidden></span></button>`;
 }
+
+function homeClientName(client){
+  const name = escapeHtml(clientDisplayName(client));
+  return client.isProspect ? `<span class="nl-row-name">${name}</span>`
+    : `<button type="button" class="nl-row-name nl-open-client" data-client-id="${escapeAttr(String(client.id))}">${name}</button>`;
+}
+
+// Ana Sayfa never scrolls because of its lists: rows are hidden until the page fits the screen. The fullest card gives
+// way first; within a card the "coming up" rows go first, then appointments that are over, then the last rows.
+function fitHome(){
+  const main = document.getElementById('main');
+  if(mainView !== 'home' || !isNewLayout() || !main.querySelector('.nl-home')) return;
+  const cards = [...main.querySelectorAll('.nl-home .nl-card')];
+  const list = (card, sel)=> [...card.querySelectorAll(sel)].filter(row=> !row.hidden);
+  const showLeftOut = card => {
+    const foot = card.querySelector('.nl-card-foot');
+    const shown = list(card, ':scope > .nl-row');
+    shown.forEach((row, i)=> row.classList.toggle('first', i === 0));
+    const left = Number(foot.dataset.total) - shown.length;
+    foot.querySelector('.nl-foot-all').hidden = left > 0;
+    foot.querySelector('.nl-foot-more').hidden = left <= 0;
+    foot.querySelector('.nl-foot-more').textContent = left > 0 ? `${left} ${foot.dataset.unit} daha` : '';
+  };
+  cards.forEach(card=> card.querySelectorAll('.nl-row, .nl-more-rows').forEach(el=>{ el.hidden = false; }));
+  const need = card => list(card, ':scope > .nl-row, .nl-more-rows:not([hidden]) .nl-row, .nl-more-rows h4')
+    .reduce((sum, el)=> sum + (parseFloat(getComputedStyle(el).minHeight) || 30), 0);
+  while(main.scrollHeight > main.clientHeight){
+    const options = cards.map(card=>{
+      const extra = list(card, '.nl-more-rows:not([hidden]) .nl-row'), rows = list(card, ':scope > .nl-row');
+      const row = extra.length ? extra[extra.length - 1] : rows.length > 1 ? (rows[0].classList.contains('past') ? rows[0] : rows[rows.length - 1]) : null;
+      return row && { row, last: extra.length === 1, size: need(card) };
+    }).filter(Boolean).sort((a,b)=> b.size - a.size);
+    if(!options.length) break; // a very small screen
+    options[0].row.hidden = true;
+    if(options[0].last) options[0].row.closest('.nl-more-rows').hidden = true;
+  }
+  cards.filter(card=> card.querySelector('.nl-card-foot')).forEach(showLeftOut);
+}
+window.addEventListener('resize', fitHome);
+if(document.fonts) document.fonts.ready.then(()=>{ if(state) fitHome(); });
 
 function missingWorkHtml(){
   const rows = missingWorkRows();
@@ -12662,9 +12706,9 @@ function missingWorkHtml(){
   };
   return `${homeCardHead('Eksik işler', rows.length ? `${rows.length} danışan` : '')}
     ${rows.slice(0, limit).map(r=> `<div class="nl-row nl-row-missing"><span class="seal red"></span>
-      <span class="nl-row-name">${escapeHtml(clientDisplayName(r.client))}</span><span class="nl-row-what">${what(r)}</span>
+      ${homeClientName(r.client)}<span class="nl-row-what">${what(r)}</span>
       <span class="nl-row-side">${r.lastDate ? dueLabel(r.lastDate) : ''}</span></div>`).join('') || '<div class="todo-empty">Eksik iş yok.</div>'}
-    ${homeCardFoot(rows.length > limit ? `${rows.length - limit} danışan daha` : done ? `<span class="seal green"></span>${done} danışanın işleri tamam` : 'Tüm danışanlar')}`;
+    ${homeCardFoot(done ? `<span class="seal green"></span>${done} danışanın işleri tamam` : 'Tüm danışanlar', rows.length, 'danışan')}`;
 }
 
 // --- Ana Sayfa: week strip and the appointments of the chosen day ---
@@ -12678,12 +12722,21 @@ function openHomeCard(view){
   render();
 }
 
+function openHomeClient(clientId){
+  const row = missingWorkRows().find(r=> String(r.client.id) === clientId);
+  if(row) row.sessions.forEach(s=>{ sessionCollapseOverrides[s.id] = false; }); // open the sessions that need work
+  activeClientId = clientId;
+  mainView = 'client';
+  document.body.classList.add('mobile-detail');
+  render();
+}
+
 function homeAppointmentRow({ ev, client }, day){
   const start = ev.start.dateTime ? new Date(ev.start.dateTime) : null;
   const end = ev.end && ev.end.dateTime ? new Date(ev.end.dateTime) : null;
   const past = day === todayIso() && start && (end || start) < new Date();
   return `<div class="nl-row ${past ? 'past' : ''}" ${start ? `data-start="${start.getTime()}"` : ''}><time>${start ? formatEventTime(ev.start.dateTime) : 'Tüm gün'}</time>
-    <span class="nl-row-name">${escapeHtml(clientDisplayName(client))}</span><span class="nl-row-side"></span></div>`;
+    ${homeClientName(client)}<span class="nl-row-side"></span></div>`;
 }
 
 async function loadHomeAppointments(){
@@ -12719,7 +12772,7 @@ async function loadHomeAppointments(){
       : `${homeCardHead(title, items.length || '')}
         ${items.slice(from, from + limit).map(x=> homeAppointmentRow(x, day)).join('') || '<div class="todo-empty">Randevu yok.</div>'}
         ${after.length ? `<div class="nl-more-rows"><h4>${next === isoDate(addDaysLocal(new Date(), 1)) ? 'Yarın' : turkishDayName(next)}</h4>${after.slice(0, 5).map(x=> homeAppointmentRow(x, next)).join('')}</div>` : ''}
-        ${homeCardFoot(items.length > limit ? `${items.length - limit} randevu daha` : 'Takvimi aç')}`;
+        ${homeCardFoot('Takvimi aç', items.length, 'randevu')}`;
     if(day === today){
       const upcoming = card.querySelector('.nl-row[data-start]:not(.past)');
       if(upcoming && !upcoming.closest('.nl-more-rows')){
@@ -12727,6 +12780,7 @@ async function loadHomeAppointments(){
         upcoming.querySelector('.nl-row-side').textContent = Number(upcoming.getAttribute('data-start')) <= Date.now() ? 'Şimdi' : 'Sıradaki';
       }
     }
+    fitHome();
   };
 
   draw();
@@ -12912,7 +12966,7 @@ function dueTasksHtml(){
   return `${homeCardHead('Bugün yapılacaklar', due.length || '', '<button type="button" class="nl-link" data-add-task>+ Ekle</button>')}
     ${due.slice(0, limit).map(row).join('') || '<div class="todo-empty">Bugün için bekleyen iş yok.</div>'}
     ${soon.length ? `<div class="nl-more-rows"><h4>Önümüzdeki 7 gün</h4>${soon.slice(0, 5).map(row).join('')}</div>` : ''}
-    ${homeCardFoot(due.length > limit ? `${due.length - limit} iş daha` : 'Tüm yapılacaklar')}`;
+    ${homeCardFoot('Tüm yapılacaklar', due.length, 'iş')}`;
 }
 
 function wireDueTasks(){
@@ -12934,7 +12988,11 @@ function refreshHomePracticeTasks(force){
   if(!force && box.contains(document.activeElement)) return;
   const full = box.id === 'unifiedTaskList';
   box.innerHTML = full ? taskListHtml() : dueTasksHtml();
-  if(full) wireTaskList(); else wireDueTasks();
+  if(full) wireTaskList();
+  else{
+    wireDueTasks();
+    fitHome();
+  }
 }
 
 // Menu badges: clients with missing session work, and my to-dos that are late or due today.
@@ -13067,7 +13125,9 @@ function renderNewHome(){
     document.getElementById('homeNewApptBtn').addEventListener('click', ()=> openHomeAppointmentDialog(homeDay || todayIso()));
     document.getElementById('homeNewClientBtn').addEventListener('click', ()=> document.getElementById('newClientBtn').click());
     document.querySelectorAll('[data-go]').forEach(card=> card.addEventListener('click', (ev)=>{
-      if(!ev.target.closest('input, [data-add-task]')) openHomeCard(card.getAttribute('data-go'));
+      const name = ev.target.closest('.nl-open-client');
+      if(name) openHomeClient(name.getAttribute('data-client-id'));
+      else if(ev.target.closest('.nl-card-link, .nl-card-foot')) openHomeCard(card.getAttribute('data-go'));
     }));
   }
 
