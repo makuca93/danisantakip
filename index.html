@@ -3009,7 +3009,7 @@ let googleTrialResult = null; // 'ok' | 'failed'
   }
   if(trip.isTrial) googleTrialResult = 'failed';
   // Never came back from Google (its error page, for example): stop trying on this device.
-  else if(!answered) writeLocal('googleAutoRenew', null);
+  else if(!answered) writeLocal('googleAutoRenew', false);
 })();
 // True when the page is on its way to Google.
 function renewByRedirect(email){
@@ -3024,7 +3024,7 @@ function autoRenewSettingsHtml(){
   return `
     <div class="settings-section" id="autoRenewSection">
       <h3>🔄 Takvim iznini kendiliğinden yenile</h3>
-      <p>Google izni bir saatte doluyor. Bu ayar açıkken program açılışta kısa bir an Google'a gidip kendiliğinden döner, dokunman gerekmez. Bu cihaz için geçerlidir.</p>
+      <p>Google izni bir saatte doluyor. Bu ayar açıkken program açılışta kısa bir an Google'a gidip kendiliğinden döner, dokunman gerekmez. Bir cihazda açman yeter, diğer cihazlarında da çalışır.</p>
       ${googleTrialResult === 'failed' ? '<p class="auto-renew-failed">Deneme tamamlanmadı, ayar kapalı kaldı. Aşağıdaki adresi kontrol edip yeniden dene.</p>' : ''}
       ${on ? `<p><strong>Açık.</strong></p><button class="settings-btn" id="autoRenewOffBtn" type="button">Kapat</button>` : `
       <p>Önce bir kez, Google Cloud'da bu adresin izinli dönüş adreslerine eklenmesi gerekir: <strong>${escapeHtml(address)}</strong></p>
@@ -3037,7 +3037,7 @@ function wireAutoRenewSettings(){
     if(!confirm('Google sayfası açılacak ve kendiliğinden geri dönecek. Hata sayfası görürsen geri tuşuyla ya da adresi yeniden açarak dön, bir şey bozulmaz.')) return;
     if(!goToGoogleForToken(currentUser.email, true)) alert('Bu tarayıcı ayarı saklamaya izin vermiyor (gizli pencere olabilir).');
   });
-  if(offBtn) offBtn.addEventListener('click', ()=>{ writeLocal('googleAutoRenew', null); renderSettingsPage(); });
+  if(offBtn) offBtn.addEventListener('click', ()=>{ writeLocal('googleAutoRenew', false); renderSettingsPage(); });
 }
 
 let gisErrorHandler = null;
@@ -3349,6 +3349,13 @@ function finishSetup(){
 }
 
 function proceedToApp(){
+  if(googleTrialResult === 'ok' && !state.googleAutoRenew){ state.googleAutoRenew = true; saveState(); }
+  // It worked on another device of this person, so the return address is known to Google: use it here too.
+  if(state.googleAutoRenew && readLocal('googleAutoRenew') === null){
+    writeLocal('googleAutoRenew', currentUser.email);
+    if(renewByRedirect(currentUser.email)) return;
+  }
+  recallCalendar();
   document.getElementById('fileSetup').style.display = 'none';
   document.getElementById('appShell').classList.add('visible');
   document.getElementById('fileStatus').innerHTML = `<span class="dot"></span>${escapeHtml(currentUser.email || currentUser.displayName || 'Google hesabı')}`;
@@ -3875,6 +3882,9 @@ async function signOutAccount(){
 
 async function silentSignOut(){
   forgetGoogleAccessToken();
+  writeLocal('calendarMemory', null);
+  calendarViewCache = {};
+  staleCalendarCache = {};
   try{ sessionStorage.removeItem('viewState'); }catch(e){}
   try{ await window.FB.signOut(window.FB.auth); }catch(e){ console.error(e); }
 }
@@ -12267,6 +12277,38 @@ async function fetchViewEvents(start, end){
   drawSyncNote();
   return events;
 }
+// The last calendar read, kept on this device so that opening the app never starts empty.
+// Only times and ids are written down, no names; the names come from the person's own data after sign-in.
+function rememberCalendar(){
+  if(!currentUser) return;
+  const all = { ...staleCalendarCache, ...calendarViewCache }, ranges = {};
+  const nearest = Object.keys(all).sort((a,b)=> Math.abs(new Date(a.split(':')[1]) - Date.now()) - Math.abs(new Date(b.split(':')[1]) - Date.now())).slice(0, 8);
+  nearest.forEach(key => {
+    ranges[key] = all[key].map(({ ev, client }) => ({ c: client.id, id: ev.id, r: ev.recurringEventId, k: ev._calendarId,
+      s: { date: ev.start && ev.start.date, dateTime: ev.start && ev.start.dateTime }, e: { date: ev.end && ev.end.date, dateTime: ev.end && ev.end.dateTime } }));
+  });
+  writeLocal('calendarMemory', { email: currentUser.email, ranges });
+}
+function recallCalendar(){
+  const kept = readLocal('calendarMemory');
+  if(!kept || kept.email !== currentUser.email) return;
+  const people = {};
+  (state.prospects || []).forEach(p => { people[p.id] = { id: p.id, name: `${p.name || '(isimsiz aday)'} (aday)`, profile: {}, isProspect: true }; });
+  (state.clients || []).forEach(c => { people[c.id] = c; });
+  Object.keys(kept.ranges || {}).forEach(key => {
+    staleCalendarCache[key] = kept.ranges[key].filter(x => people[x.c])
+      .map(x => ({ client: people[x.c], ev: { id: x.id, recurringEventId: x.r, _calendarId: x.k, start: x.s, end: x.e } }));
+  });
+}
+// Next week is read along, so that Monday does not start empty either.
+async function readNextWeek(start){
+  const next = addDaysLocal(start, 7), key = `home:${isoDate(next)}`;
+  const events = await fetchEventsInRange(next, addDaysLocal(next, 8));
+  if(!events || !currentUser) return;
+  staleCalendarCache[key] = matchClientEvents(events);
+  rememberCalendar();
+}
+
 // Only says something when the calendar on screen is not up to date.
 function syncNoteHtml(){
   if(!calendarSync.failed) return '';
@@ -12590,6 +12632,7 @@ async function refreshCalendarView(){
       matched = matchClientEvents(events);
       calendarViewCache[cacheKey] = matched;
       delete staleCalendarCache[cacheKey];
+      rememberCalendar();
     }
     // The page was drawn again or another range was chosen meanwhile.
     if(!gridBox.isConnected || cacheKey !== `${calendarViewMode}:${isoDate(getCalendarRangeForView().start)}`) return;
@@ -13324,6 +13367,8 @@ async function loadHomeAppointments(){
   if(events){
     matched = calendarViewCache[cacheKey] = matchClientEvents(events);
     delete staleCalendarCache[cacheKey];
+    rememberCalendar();
+    if(day === today) readNextWeek(start);
   }else matched = before || null;
   draw();
 }
