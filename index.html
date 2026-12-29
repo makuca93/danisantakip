@@ -2368,16 +2368,16 @@
   .nl-card-head span{font-size:13px; color:var(--muted);}
   #clientHeader.nl-home-head{display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; margin-bottom:18px;}
   .nl-home-head > span{color:var(--muted); font-size:14px;}
-  .nl-week{display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:9px; margin-bottom:16px;}
-  .nl-week button{display:flex; flex-wrap:wrap; align-items:baseline; align-content:flex-start; gap:7px; min-width:0; min-height:clamp(150px, 23vh, 270px); padding:11px 11px 9px; border:1px solid var(--card-line); border-radius:11px; background:var(--card); color:var(--muted); font-family:inherit; font-size:13.5px; white-space:nowrap; cursor:pointer;}
-  .nl-week button:hover{border-color:var(--green);}
-  .nl-week strong{font-size:17px; font-weight:600; color:var(--ink);}
-  .nl-week small{margin-left:auto; font-size:12.5px;}
-  .nl-week-names{flex:1 0 100%; min-width:0; max-width:100%; text-align:left; font-size:12.5px;}
-  .nl-week-names > span{display:block; padding:3px 0; overflow:hidden; text-overflow:ellipsis; color:var(--ink);}
-  .nl-week-names b{font-weight:600;}
-  .nl-week button.today{border-color:var(--green);}
-  .nl-week button.active{border-color:var(--green); background:var(--highlight); color:var(--ink);}
+  .nl-strip{display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:9px; margin-bottom:16px;}
+  .nl-strip button{display:flex; flex-wrap:wrap; align-items:baseline; align-content:flex-start; gap:7px; min-width:0; min-height:clamp(150px, 23vh, 270px); padding:11px 11px 9px; border:1px solid var(--card-line); border-radius:11px; background:var(--card); color:var(--muted); font-family:inherit; font-size:13.5px; white-space:nowrap; cursor:pointer;}
+  .nl-strip button:hover{border-color:var(--green);}
+  .nl-strip strong{font-size:17px; font-weight:600; color:var(--ink);}
+  .nl-strip small{margin-left:auto; font-size:12.5px;}
+  .nl-strip-names{flex:1 0 100%; min-width:0; max-width:100%; text-align:left; font-size:12.5px;}
+  .nl-strip-names > span{display:block; padding:3px 0; overflow:hidden; text-overflow:ellipsis; color:var(--ink);}
+  .nl-strip-names b{font-weight:600;}
+  .nl-strip button.today{border-color:var(--green);}
+  .nl-strip button.active{border-color:var(--green); background:var(--highlight); color:var(--ink);}
   .nl-home{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px;}
   .nl-home .nl-card{display:flex; flex-direction:column; padding:18px 20px 0;}
   .nl-home [hidden]{display:none !important;}
@@ -2433,6 +2433,7 @@
   .nl-more{padding-left:5px; font-size:11.5px; color:var(--muted);}
   .nl-calendar .home-new-appt-btn{width:auto; margin:4px auto 10px;}
   .nl-calendar .cal-day-empty{text-align:center;}
+  .nl-calendar .cal-day-event-time{width:auto; min-width:72px; white-space:nowrap;}
 
   .layout-new #sidebar .nav-count:not(:empty){display:block; margin-left:auto; min-width:21px; padding:1px 6px; border-radius:11px; background:var(--red); color:#fff; font-size:12px; font-weight:600; text-align:center;}
   .layout-new #sidebar #clientListPane{display:none;}
@@ -2504,10 +2505,6 @@
   .nl-task .home-task-row[data-id] .home-task-meta::before{content:'Yönetim'; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, var(--grad-start), var(--grad-end)); font-size:12px; font-weight:600;}
   .nl-done-toggle{display:block; width:100%; margin:18px 0 8px; padding:8px 4px; border:none; background:none; color:var(--muted); font-family:inherit; font-size:13.5px; font-weight:600; text-align:left; cursor:pointer;}
 
-  @media (min-width: 1100px){
-    .nl-calendar-page .nl-day{min-height:calc(100vh - 330px);}
-    .nl-calendar-page .nl-mday{min-height:max(96px, calc((100vh - 330px) / 6));}
-  }
   @media (max-width: 1240px){
     .nl-home{grid-template-columns:repeat(2, minmax(0,1fr));}
     #homeAppointments{grid-column:1 / -1;}
@@ -2517,6 +2514,33 @@
     .layout-new.on-home #main{display:flex; flex-direction:column;}
     .layout-new.on-home #main > *{flex-shrink:0;}
     .layout-new.on-home .nl-home{flex:1 0 auto;}
+  }
+  @media (min-width: 769px) and (min-height: 560px){
+    /* Takvim fits the screen: the grid takes the height that is left, a very full day scrolls inside its own column. */
+    .layout-new.on-calendar #main{display:flex; flex-direction:column; padding-bottom:18px;}
+    .layout-new.on-calendar #main > *{flex-shrink:0;}
+    .layout-new.on-calendar #clientSub{margin-bottom:14px;}
+    .layout-new.on-calendar #main .nl-calendar-page{flex:1 1 0; min-height:0; display:flex;}
+    .nl-calendar-page .nl-calendar, .nl-calendar-page #homeCalendarList{flex:1; min-width:0; min-height:0; display:flex; flex-direction:column;}
+    .nl-calendar-page .nl-calendar{padding-bottom:8px;}
+    .nl-calendar-page #homeCalendarList > *{flex-shrink:0;}
+    .nl-calendar-page #calGridContainer{flex:1 1 0; min-height:0; margin-bottom:10px;}
+    .nl-calendar-page #calSelectedList{max-height:27vh; overflow-y:auto;}
+    .nl-calendar-page .nl-week{height:100%;}
+    .nl-calendar-page .nl-day{min-height:0; overflow-y:auto; scrollbar-width:thin;}
+    .nl-calendar-page .nl-month{height:100%; display:flex; flex-direction:column;}
+    .nl-calendar-page .nl-month-cells{flex:1 1 0; min-height:0; grid-auto-rows:minmax(0,1fr);}
+    .nl-calendar-page .nl-mday{min-height:0; overflow:hidden;}
+    .nl-calendar-page.by-day #calGridContainer{flex:none;}
+    .nl-calendar-page.by-day #calSelectedList{flex:1 1 0; min-height:0; max-height:none;}
+    .nl-calendar-page:not(.by-day) .agenda-day-group{display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:0 22px; margin:0;}
+    .nl-calendar-page:not(.by-day) .cal-day-event-row{padding:5px 0; border:none; font-size:14px;}
+    .nl-week.tight .nl-event{display:flex; gap:6px; margin-bottom:3px; padding:4px 7px; font-size:12.5px;}
+    .nl-week.tight .nl-event-name{display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+    .nl-week.tight .nl-event-time{font-size:12px;}
+    .nl-mday .nl-event{display:flex; gap:5px;}
+    .nl-mday .nl-event-name{min-width:0; overflow:hidden;}
+    .nl-calendar [hidden]{display:none !important;}
   }
   @media (max-width: 768px){
     /* Phone: brand colours behind the whole screen, the menu as a bottom bar, the rest in a sheet above it. */
@@ -2561,7 +2585,6 @@
     .nl-calendar .cal-gran-btn{flex:1;}
     .nl-calendar .cal-nav-row{justify-content:center;}
     .nl-calendar .cal-nav-label{flex:0 1 auto; min-width:190px;}
-    .nl-calendar .cal-day-event-time{width:auto; min-width:68px; white-space:nowrap;}
     .layout-new.on-home #main{padding:12px 12px 14px; padding-top:max(12px, env(safe-area-inset-top));}
     #clientHeader.nl-home-head{flex-direction:row; align-items:center; gap:4px 9px; margin-bottom:10px;}
     #clientHeader.nl-home-head h2{flex:none; width:auto; font-size:22px;}
@@ -2569,12 +2592,12 @@
     .nl-home-head > span{font-size:12.5px;}
     .nl-home-head #homeNewClientBtn{display:none;}
     .nl-home-head .nl-head-actions{margin-left:auto;}
-    .nl-week{gap:4px; margin-bottom:9px;}
-    .nl-week button{flex-direction:column; flex-wrap:nowrap; align-items:center; gap:1px; min-height:0; padding:6px 0; font-size:11.5px;}
-    .nl-week button.active, .nl-week button.active strong{background:#437c6c; color:#fff;}
-    .nl-week-names{display:none;}
-    .nl-week strong{font-size:15.5px;}
-    .nl-week small{margin:0; font-size:11.5px;}
+    .nl-strip{gap:4px; margin-bottom:9px;}
+    .nl-strip button{flex-direction:column; flex-wrap:nowrap; align-items:center; gap:1px; min-height:0; padding:6px 0; font-size:11.5px;}
+    .nl-strip button.active, .nl-strip button.active strong{background:#437c6c; color:#fff;}
+    .nl-strip-names{display:none;}
+    .nl-strip strong{font-size:15.5px;}
+    .nl-strip small{margin:0; font-size:11.5px;}
     .nl-home{grid-template-columns:minmax(0,1fr); gap:9px;}
     .nl-home .nl-card{padding:9px 13px 0;}
     .nl-home .nl-card-head{margin-bottom:0;}
@@ -4286,6 +4309,7 @@ function placeClientListPane(){
 function render(){
   document.body.classList.toggle('layout-new', isNewLayout());
   document.body.classList.toggle('on-home', mainView === 'home');
+  document.body.classList.toggle('on-calendar', mainView === 'calendar');
   document.body.classList.toggle('on-detail', mainView === 'client' || mainView === 'prospect');
   // These pages only exist in the new layout.
   if(!isNewLayout() && ['calendar','tasks','clients'].includes(mainView)) mainView = 'home';
@@ -12280,6 +12304,7 @@ function renderCalendarSelectedList(byDate){
   addBtn.innerHTML = `<span class="plus">+</span><span class="txt"><span>Yeni randevu</span><span class="sub">${escapeHtml(turkishDayName(calendarSelectedDate))}, ${escapeHtml(formatShortDate(calendarSelectedDate))}</span></span>`;
   addBtn.addEventListener('click', ()=> openHomeAppointmentDialog(calendarSelectedDate));
   listBox.insertBefore(addBtn, listBox.firstChild);
+  fitCalendar();
   if(getExtraCalendars().length && !(calendarViewMode === 'week' && weekShowFullWeek && !useRoomyCalendar())){
     const day = calendarSelectedDate;
     const holder = document.createElement('div');
@@ -12287,6 +12312,7 @@ function renderCalendarSelectedList(byDate){
     fetchExtraEventsForDay(day).then(items => {
       if(day !== calendarSelectedDate || !holder.isConnected) return;
       holder.innerHTML = items === null ? '<div class="extra-cal-block"><div class="extra-cal-head">Diğer takvimler yüklenemedi (Google bağlantısı gerekebilir)</div></div>' : extraEventsHtml(items);
+      fitCalendar();
     }).catch(()=>{});
   }
 }
@@ -12694,7 +12720,7 @@ function fitHome(){
   cards.filter(card=> card.querySelector('.nl-card-foot')).forEach(showLeftOut);
 }
 window.addEventListener('resize', fitHome);
-if(document.fonts) document.fonts.ready.then(()=>{ if(state) fitHome(); });
+if(document.fonts) document.fonts.ready.then(()=>{ if(state){ fitHome(); fitCalendar(); } });
 
 function missingWorkHtml(){
   const rows = missingWorkRows();
@@ -12756,7 +12782,7 @@ async function loadHomeAppointments(){
       const iso = isoDate(d), list = on(iso), n = list.length;
       return `<button type="button" data-day="${iso}" class="${iso === day ? 'active' : ''} ${iso === today ? 'today' : ''}" aria-pressed="${iso === day}">
         <span>${['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'][d.getDay()]}</span><strong>${d.getDate()}</strong><small>${n || (matched ? '–' : '&nbsp;')}</small>
-        <span class="nl-week-names">${list.slice(0, n > 5 ? 4 : 5).map(({ev,client})=> `<span><b>${ev.start.dateTime ? formatEventTime(ev.start.dateTime).replace(' ', '\u00a0') : 'Tüm gün'}</b> ${escapeHtml(clientDisplayName(client))}</span>`).join('')}${n > 5 ? `<span>${n - 4} randevu daha</span>` : ''}</span></button>`;
+        <span class="nl-strip-names">${list.slice(0, n > 5 ? 4 : 5).map(({ev,client})=> `<span><b>${ev.start.dateTime ? formatEventTime(ev.start.dateTime).replace(' ', '\u00a0') : 'Tüm gün'}</b> ${escapeHtml(clientDisplayName(client))}</span>`).join('')}${n > 5 ? `<span>${n - 4} randevu daha</span>` : ''}</span></button>`;
     }).join('');
     week.querySelectorAll('button').forEach(btn=> btn.addEventListener('click', ()=>{
       const iso = btn.getAttribute('data-day');
@@ -13018,6 +13044,31 @@ function eventsByTime(items){
   return (items||[]).slice().sort((a,b)=> (a.ev.start.dateTime||'').localeCompare(b.ev.start.dateTime||''));
 }
 
+// Week: when a day does not fit, appointments go on one line. Month: each day shows what fits and counts the rest.
+function fitCalendar(){
+  if(mainView !== 'calendar' || !useRoomyCalendar()) return;
+  const page = document.querySelector('.nl-calendar-page');
+  if(!page) return;
+  page.classList.toggle('by-day', calendarViewMode === 'day');
+  const over = el => el.scrollHeight > el.clientHeight + 1;
+  const week = page.querySelector('.nl-week');
+  if(week){
+    week.classList.remove('tight');
+    if([...week.children].some(over)) week.classList.add('tight');
+  }
+  page.querySelectorAll('.nl-mday:not(.empty)').forEach(cell=>{
+    const events = [...cell.querySelectorAll('.nl-event')], more = cell.querySelector('.nl-more');
+    events.forEach(ev=>{ ev.hidden = false; });
+    more.hidden = true;
+    for(let shown = events.length - 1; shown >= 0 && over(cell); shown--){
+      events[shown].hidden = true;
+      more.hidden = false;
+      more.textContent = `+${events.length - shown}${shown ? ' randevu' : ''}`;
+    }
+  });
+}
+window.addEventListener('resize', fitCalendar);
+
 function renderRoomyWeekGrid(weekStart, byDate){
   const names = ['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
   let cols = '';
@@ -13035,13 +13086,12 @@ function renderRoomyMonthGrid(monthStart, byDate){
   const names = mondayFirst ? ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'] : ['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
   const year = monthStart.getFullYear(), month = monthStart.getMonth();
   const offset = (new Date(year, month, 1).getDay() + (mondayFirst ? 6 : 0)) % 7;
-  const max = mainView === 'calendar' ? 3 : 1;
   let cells = '<div class="nl-mday empty"></div>'.repeat(offset);
   for(let day=1; day<=new Date(year, month+1, 0).getDate(); day++){
     const iso = `${year}-${pad2(month+1)}-${pad2(day)}`;
     const items = eventsByTime(byDate[iso]);
     cells += `<div class="nl-mday ${iso === todayIso() ? 'today' : ''} ${iso === calendarSelectedDate ? 'selected' : ''}" data-date="${iso}">
-      <button type="button" class="nl-day-head">${day}</button>${items.slice(0, max).map(calEventChipHtml).join('')}${items.length > max ? `<span class="nl-more">+${items.length - max} randevu</span>` : ''}</div>`;
+      <button type="button" class="nl-day-head">${day}</button>${items.map(calEventChipHtml).join('')}<span class="nl-more" hidden></span></div>`;
   }
   return `<div class="nl-month"><div class="nl-month-names">${names.map(n=>`<span>${n}</span>`).join('')}</div><div class="nl-month-cells">${cells}</div></div>`;
 }
@@ -13117,7 +13167,7 @@ function renderNewHome(){
       </div>
       ${formAlertsBannerHtml()}
       ${birthdayBannerHtml()}
-      <div class="nl-week" id="homeWeek"></div>
+      <div class="nl-strip" id="homeWeek"></div>
       <div class="nl-home">
         <section class="nl-card" id="homeAppointments" data-go="calendar"></section>
         <section class="nl-card" id="dueTaskList" data-go="tasks">${dueTasksHtml()}</section>
