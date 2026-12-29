@@ -2526,6 +2526,80 @@
   .nl-practice-stats > p:first-child{margin-top:0 !important;}
 
   .nl-tasks{max-width:980px;}
+  /* Client and prospect pages: buttons in the style of the rest of the app */
+  .layout-new.on-detail #main button svg, .layout-new.on-detail #main a svg, .layout-new.on-detail #main .session-link-badge svg{width:16px; height:16px; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;}
+  .layout-new.on-detail #main button:focus-visible, .layout-new.on-detail #main a:focus-visible{outline:2px solid var(--green); outline-offset:2px;}
+  .layout-new.on-detail .header-icon-btn{width:36px; height:36px; box-sizing:border-box; background:var(--card); border-color:var(--card-line); color:var(--ink);}
+  .layout-new.on-detail .header-icon-btn.wa{color:#1c8a4b;}
+  .layout-new.on-detail .header-icon-btn:hover{background:var(--highlight); filter:none;}
+  .layout-new.on-detail .header-profile-btn, .layout-new.on-detail .action-row .add-session-toggle, .layout-new.on-detail #main .contact-btn, .layout-new.on-detail #main .settings-btn, .layout-new.on-detail .invoice-actions button, .layout-new.on-detail .session-noshow-btn, .layout-new.on-detail .session-late-btn, .layout-new.on-detail .session-resync-btn, .layout-new.on-detail .form-actions button, .layout-new.on-detail .prospect-convert-btn, .layout-new.on-detail #todoPanel .todo-add-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px; box-sizing:border-box; min-height:36px; padding:0 14px; border:1px solid var(--card-line); border-radius:999px; background:var(--card); color:var(--ink); font-size:13px; font-weight:500; line-height:1.25; text-align:center;}
+  .layout-new.on-detail .header-profile-btn:hover, .layout-new.on-detail .action-row .add-session-toggle:hover, .layout-new.on-detail #main .contact-btn:hover, .layout-new.on-detail #main .settings-btn:hover, .layout-new.on-detail .invoice-actions button:hover, .layout-new.on-detail .session-noshow-btn:hover, .layout-new.on-detail .session-late-btn:hover, .layout-new.on-detail .session-resync-btn:hover, .layout-new.on-detail #cancelSessionBtn:hover{border-color:var(--highlight-line); background:var(--highlight); filter:none;}
+  .layout-new.on-detail .action-row{flex-wrap:wrap; gap:8px;}
+  .layout-new.on-detail .action-row .add-session-toggle{min-height:40px; padding:0 16px;}
+  /* The button of the section that is open stands out. */
+  .layout-new.on-detail #main:has(#profilePanel.open) #toggleProfileBtn, .layout-new.on-detail #main:has(#todoPanel.open) #toggleTodoBtn, .layout-new.on-detail #main:has(#calendarPanel.open) #toggleCalendarBtn, .layout-new.on-detail #main:has(#clientHistoryPanel.open) #toggleHistoryBtn, .layout-new.on-detail #main:has(#formsPanel.open) #toggleFormsBtn, .layout-new.on-detail .prospect-action-row .add-session-toggle.active{background:var(--highlight); border-color:var(--highlight-line); font-weight:600;}
+  .layout-new.on-detail #toggleFormBtn{margin-left:auto;}
+  .layout-new.on-detail #main #toggleFormBtn, .layout-new.on-detail #main #saveSessionBtn, .layout-new.on-detail #main .cal-create-btn, .layout-new.on-detail #main .prospect-convert-btn, .layout-new.on-detail #main .consult-create, .layout-new.on-detail #main #sendFormsBtn, .layout-new.on-detail #main .todo-add-btn{background:var(--green); border-color:var(--green); color:#fff; font-weight:600;}
+  .layout-new.on-detail #main #toggleFormBtn:hover, .layout-new.on-detail #main #saveSessionBtn:hover, .layout-new.on-detail #main .cal-create-btn:hover, .layout-new.on-detail #main .prospect-convert-btn:hover, .layout-new.on-detail #main .consult-create:hover, .layout-new.on-detail #main #sendFormsBtn:hover, .layout-new.on-detail #main .todo-add-btn:hover{background:var(--green); border-color:var(--green); filter:brightness(1.08);}
+  .layout-new.on-detail #main .settings-btn.danger{background:none; border-color:transparent; color:var(--red);}
+  .layout-new.on-detail #main .settings-btn.danger:hover{background:var(--red-bg);}
+  .layout-new.on-detail #main button:disabled{opacity:.6; cursor:default;}
+  .layout-new.on-detail .session-card-top{gap:8px;}
+  .layout-new.on-detail .session-card-top .session-datetime-btn, .layout-new.on-detail .cal-datetime-btn{display:flex; align-items:center; gap:8px; min-height:36px; padding:0 12px; border-radius:8px;}
+  .layout-new.on-detail .session-card-top .session-datetime-btn{border-color:transparent; font-size:15px; font-weight:600;}
+  .layout-new.on-detail .session-card-top .session-datetime-btn:hover{border-color:var(--card-line);}
+  .layout-new.on-detail .session-noshow-btn, .layout-new.on-detail .session-late-btn, .layout-new.on-detail .session-resync-btn{min-height:32px; padding:0 12px; font-size:12.5px; color:#5d636d;}
+  .layout-new.on-detail .session-noshow-btn.active, .layout-new.on-detail .session-noshow-btn.active:hover{background:var(--red); border-color:var(--red); color:#fff;}
+  .layout-new.on-detail .session-late-btn.active, .layout-new.on-detail .session-late-btn.active:hover{background:#fdf0dc; border-color:#e6bf86; color:#7a4a12;}
+  .layout-new.on-detail .session-link-badge{display:inline-flex; align-items:center; gap:5px; padding:3px 9px;}
+  .layout-new.on-detail #main .session-link-badge svg{width:13px; height:13px;}
+  .layout-new.on-detail .session-collapse-toggle, .layout-new.on-detail .session-del, .layout-new.on-detail .item-disable-toggle{display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; padding:0; border-radius:50%; color:#666b74;}
+  .layout-new.on-detail .session-collapse-toggle:hover, .layout-new.on-detail .item-disable-toggle:hover{background:var(--neutral-bg);}
+  .layout-new.on-detail .session-del:hover{background:var(--red-bg); color:var(--red);}
+  .layout-new.on-detail .item-disable-toggle{height:20px;}
+  .layout-new.on-detail #main .session-collapse-toggle svg{width:20px; height:20px;}
+  .layout-new.on-detail #main .item-disable-toggle svg{width:15px; height:15px;}
+  .layout-new.on-detail .invoice-actions{flex-wrap:wrap;}
+  .layout-new.on-detail .invoice-actions button, .layout-new.on-detail .invoice-email-group{flex:0 1 auto;}
+  .layout-new.on-detail .invoice-gmail-btn{background:var(--card) !important; border-color:var(--card-line) !important;}
+  .layout-new.on-detail .invoice-gmail-btn:hover{background:var(--highlight) !important; border-color:var(--highlight-line) !important;}
+  .layout-new.on-detail .invoice-actions .invoice-drive-btn.saved{background:var(--green-bg); border-color:var(--green); color:#2f6b52;}
+  .layout-new.on-detail #main .contact-btn{text-decoration:none;}
+  .nl-prospect-end{display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;}
+  .layout-new.on-detail .field-block > button{align-self:flex-start;}
+  .layout-new.on-detail #main button{font-family:inherit;}
+  .layout-new.on-detail #main .field-block > input[type="text"], .layout-new.on-detail #main .field-block > input[type="number"], .layout-new.on-detail #main .field-block > select, .layout-new.on-detail #main .field-block input.profile-rate{box-sizing:border-box; min-height:38px; padding:8px 10px; border:1px solid var(--card-line); border-radius:6px; background:#fdfcfd; color:var(--ink); font-family:inherit; font-size:14px;}
+  .layout-new.on-detail #todoPanel .new-task-extras{display:contents;}
+  .layout-new.on-detail #todoPanel .new-task-extras-body{order:9; flex:1 0 100%; box-sizing:border-box; margin-top:0;}
+  .layout-new.on-detail #todoPanel .todo-add-row input, .layout-new.on-detail #todoPanel .todo-add-row select{min-height:36px; box-sizing:border-box; border-radius:8px;}
+  .layout-new.on-detail #todoPanel .new-task-extras-toggle{display:inline-flex; align-items:center; gap:7px; min-height:34px; padding:0 14px; border:1px solid var(--card-line); border-radius:999px; background:var(--paper); color:var(--ink); font-weight:500;}
+  @media (max-width: 768px){
+    .layout-new.on-detail .header-icon-btn, .layout-new.on-detail .header-profile-btn{height:42px; min-height:42px;}
+    .layout-new.on-detail .header-icon-btn{width:42px;}
+    .layout-new.on-detail .header-profile-btn{background:var(--card);}
+    /* Four sections side by side with the icon on top, the main action below */
+    .layout-new.on-detail .action-row{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;}
+    .layout-new.on-detail .action-row .add-session-toggle{position:relative; flex-direction:column; gap:5px; min-height:62px; padding:8px 2px; border-radius:12px; font-size:12.5px;}
+    .layout-new.on-detail #main .action-row .add-session-toggle svg{width:20px; height:20px;}
+    .layout-new.on-detail #main .action-row .add-session-toggle svg ~ svg{position:absolute; top:6px; right:8px; width:15px; height:15px;}
+    .layout-new.on-detail .action-row #toggleFormBtn{grid-column:1 / -1; flex-direction:row; gap:7px; min-height:46px; margin:0; border-radius:999px; font-size:15px;}
+    .layout-new.on-detail .action-row.prospect-action-row{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .layout-new.on-detail #main .contact-btn, .layout-new.on-detail #main .settings-btn, .layout-new.on-detail .form-actions button, .layout-new.on-detail .prospect-convert-btn{min-height:42px; padding:0 16px; font-size:14px;}
+    .layout-new.on-detail .form-actions button:first-child{flex:1;}
+    .layout-new.on-detail .invoice-actions{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;}
+    .layout-new.on-detail .invoice-actions button{width:100%; min-height:42px; padding:4px 8px; font-size:13.5px;}
+    .layout-new.on-detail .session-card-top .session-datetime-btn{flex:1 1 40%; min-height:40px;}
+    .layout-new.on-detail .session-collapse-toggle, .layout-new.on-detail .session-del{width:38px; height:38px;}
+    .layout-new.on-detail .item-disable-toggle{width:36px; height:32px; margin-top:-6px;}
+    .layout-new.on-detail .session-card-top .session-noshow-btn, .layout-new.on-detail .session-card-top .session-late-btn{min-height:38px; font-size:13px;}
+    .layout-new.on-detail #todoPanel .new-task-extras-toggle{justify-content:center; min-height:42px;}
+    .layout-new.on-detail #todoPanel .todo-add-btn{min-height:44px;}
+    .layout-new.on-detail #todoPanel .new-task-extras-toggle, .layout-new.on-detail #todoPanel .new-task-extras-body{grid-column:1 / -1;}
+    .layout-new.on-detail .contact-row input{flex:1 0 100%;}
+    .layout-new.on-detail .contact-row .contact-btn{flex:1;}
+    .layout-new.on-detail #main .field-block > input, .layout-new.on-detail #main .field-block > select, .layout-new.on-detail #main .field-block input.profile-rate{font-size:16px;}
+  }
   .nl-composer{margin-bottom:16px; background:var(--card); border:1px solid var(--card-line); border-radius:10px;}
   .nl-composer:hover{border-color:var(--highlight-line);}
   .nl-composer.expanded{border-color:var(--highlight-line); box-shadow:0 3px 14px rgba(43,45,51,.08);}
@@ -4312,9 +4386,9 @@ function renderProspectPage(){
           ${consultationPanelHtml(prospect)}
           ${todoPanelHtml(prospect)}
         </div>
-        <div class="field-block full">
+        <div class="field-block full ${isNewLayout() ? 'nl-prospect-end' : ''}">
           <button class="prospect-convert-btn" type="button">→ Danışan Yap</button>
-          <button class="settings-btn danger prospect-page-del-btn" type="button" style="width:auto; margin-left:10px;">Adayı Sil</button>
+          <button class="settings-btn danger prospect-page-del-btn" type="button" style="width:auto; ${isNewLayout() ? '' : 'margin-left:10px;'}">Adayı Sil</button>
         </div>
       </div>
     </div>
@@ -13647,6 +13721,85 @@ function renderRoomyMonthGrid(monthStart, byDate){
 }
 
 // The to-do page: everything on Yapılacaklar, only the shared Yönetim tasks on the Yönetim page.
+// ---- Client pages, new layout: line icons instead of the emoji in the buttons ----
+const buttonIcons = {
+  '✅': '<path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <rect x="3" y="4" width="6" height="6" rx="1" />',
+  '📅': '<path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" />',
+  '🕐': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" />',
+  '📋': '<rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" />',
+  '👤': '<circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" />',
+  '📞': '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />',
+  '💬': '<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />',
+  '✉️': '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" />',
+  '📇': '<path d="M16 2v2" /> <path d="M17.915 21a6 6 0 1 0-12 0" /> <path d="M8 2v2" /> <circle cx="12" cy="11" r="4" /> <rect x="3" y="3" width="18" height="18" rx="2" />',
+  '💻': '<path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" />',
+  '☁️': '<path d="M12 13v8" /> <path d="M5 16.75A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742" /> <path d="m9 16 3-3 3 3" />',
+  '📤': '<path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" />',
+  '📨': '<path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" />',
+  '📧': '<path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z" />',
+  '🚫': '<circle cx="12" cy="12" r="10" /> <path d="M4.929 4.929 19.07 19.071" />',
+  '⏱': '<path d="M12 6v6l4 2" /> <path d="M20 12v5" /> <path d="M20 21h.01" /> <path d="M21.25 8.2A10 10 0 1 0 16 21.16" />',
+  '⏳': '<path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" />',
+  '⚠️': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" />',
+  '🔄': '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" />',
+  '↺': '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" />',
+  '📝': '<path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z" />',
+  '+': '<path d="M5 12h14" /> <path d="M12 5v14" />',
+  '←': '<path d="m12 19-7-7 7-7" /> <path d="M19 12H5" />',
+  '→': '<path d="M2 21a8 8 0 0 1 13.292-6" /> <circle cx="10" cy="8" r="5" /> <path d="m16 19 2 2 4-4" />',
+  '▸': '<path d="m9 18 6-6-6-6" />',
+  '▾': '<path d="m6 9 6 6 6-6" />',
+  sms: '<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" />',
+  del: '<path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />',
+  gelmedi: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <line x1="17" x2="22" y1="8" y2="13" /> <line x1="22" x2="17" y1="8" y2="13" />'
+};
+const buttonIconPattern = /(✅|📅|🕐|📋|👤|📞|💬|✉️|📇|💻|☁️|📤|📨|📧|🚫|⏱|⏳|⚠️|🔄|↺|📝|^\s*[+←→▸▾])\s*/u;
+const contactIcons = { wa: '💬', sms: 'sms', call: '📞', gmail: '✉️' };
+function iconSvg(key){
+  const span = document.createElement('span');
+  span.className = 'nl-ico';
+  span.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${buttonIcons[key]}</svg>`;
+  return span.firstChild;
+}
+function drawButtonIcons(){
+  if(!isNewLayout() || (mainView !== 'client' && mainView !== 'prospect')) return;
+  document.querySelectorAll('#main button, #main a.contact-btn, #main .session-link-badge').forEach(btn => {
+    [...btn.childNodes].forEach(node => {
+      if(node.nodeType !== Node.TEXT_NODE || !buttonIconPattern.test(node.data)) return;
+      const parts = document.createDocumentFragment();
+      let rest = node.data.replace(/^\s+/, ''), m;
+      while((m = rest.match(buttonIconPattern))){
+        if(m.index) parts.append(rest.slice(0, m.index).trimEnd());
+        // The character itself stays in the button, hidden: code that reads a label and puts it back still works.
+        const kept = document.createElement('span');
+        kept.hidden = true;
+        kept.textContent = m[0];
+        const mark = m[1].trim();
+        const key = btn.classList.contains('session-noshow-btn') ? 'gelmedi' : mark === '✅' && !/Yapılacak/.test(btn.textContent) ? null : mark;
+        parts.append(kept);
+        if(key) parts.append(iconSvg(key)); else kept.hidden = false;
+        rest = rest.slice(m.index + m[0].length);
+        if(!key) break;
+      }
+      if(rest) parts.append(rest);
+      node.replaceWith(parts);
+    });
+  });
+  document.querySelectorAll('#main .header-icon-btn[data-kind]:not([data-drawn])').forEach(btn => {
+    btn.setAttribute('data-drawn', '');
+    btn.setAttribute('aria-label', btn.title);
+    btn.replaceChildren(iconSvg(contactIcons[btn.getAttribute('data-kind')]));
+  });
+  document.querySelectorAll('#main .session-del:not([data-drawn])').forEach(btn => {
+    btn.setAttribute('data-drawn', '');
+    btn.setAttribute('aria-label', 'Seans kaydını sil');
+    btn.title = 'Seans kaydını sil';
+    btn.replaceChildren(iconSvg('del'));
+  });
+}
+// Labels change in many places (saving, sending, opening a card), so the icons follow the page itself.
+new MutationObserver(drawButtonIcons).observe(document.getElementById('main'), { childList: true, subtree: true });
+
 const taskIcons = {
   plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg>',
   calendar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></svg>',
