@@ -2317,6 +2317,39 @@
     cursor:pointer;
   }
   .reschedule-cancel-btn:hover{background:var(--neutral-bg);}
+  .reschedule-popover.with-day{display:flex; flex-direction:column; max-width:660px; max-height:calc(100vh - 40px); max-height:calc(100dvh - 40px); box-sizing:border-box;}
+  .rp-cols{display:grid; grid-template-columns:256px minmax(0,1fr); gap:24px; min-height:0;}
+  .rp-day{display:flex; flex-direction:column; min-width:0; height:0; min-height:100%;}
+  .rp-day h4{margin:4px 0 8px; font-family:'IBM Plex Sans',sans-serif; font-size:13.5px; font-weight:600; color:var(--ink);}
+  .rp-status{margin-bottom:8px; padding:8px 11px; border-radius:8px; background:var(--neutral-bg); color:var(--ink); font-size:13px; font-weight:500;}
+  .rp-status.free{background:#e3efe9; color:#2c614e;}
+  .rp-status.busy{background:#f8e3e6; color:#963546;}
+  .rp-list{flex:1 1 auto; min-height:0; overflow-y:auto; font-size:13px; color:var(--ink);}
+  .rp-row{display:flex; gap:10px; padding:8px 9px; border-bottom:1px solid var(--card-line);}
+  .rp-row:last-child{border-bottom:none;}
+  .rp-row.clash{border-radius:8px; border-bottom-color:transparent; background:#f8e3e6;}
+  .rp-row.moving{opacity:.6;}
+  .rp-time{flex:0 0 132px; font-weight:600; font-variant-numeric:tabular-nums;}
+  .rp-what{flex:1; min-width:0; overflow-wrap:anywhere;}
+  .rp-what small{display:block; color:#666b74; font-size:12px;}
+  .rp-sub{margin:10px 0 2px; padding:0 9px; font-size:12px; font-weight:600; color:#666b74;}
+  .rp-none{padding:8px 9px; color:#666b74;}
+  .rp-retry{margin-top:8px;}
+  .mini-cal-cell{position:relative;}
+  .mini-cal-cell.has-events::after{content:''; position:absolute; bottom:3px; left:50%; width:4px; height:4px; margin-left:-2px; border-radius:50%; background:var(--green);}
+  @media (max-width: 640px){
+    .reschedule-overlay{padding:12px;}
+    .reschedule-popover.with-day{max-width:400px; max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); padding:16px;}
+    .reschedule-popover.with-day > *{flex-shrink:0;}
+    .reschedule-popover.with-day .rp-cols{display:flex; flex-direction:column; flex:0 1 auto; gap:10px;}
+    .with-day .rp-pick{flex-shrink:0;}
+    .with-day .mini-cal-cell{aspect-ratio:auto; height:33px;}
+    .with-day .field-block{margin-top:8px !important;}
+    .with-day .form-actions{margin-top:12px;}
+    .with-day .form-actions button{min-height:42px;}
+    .rp-day{height:auto; min-height:104px; flex:0 1 auto;}
+    .rp-time{flex-basis:auto; min-width:64px;}
+  }
   .ifhp-recent-list{background:var(--neutral-bg); border-radius:8px; padding:10px 12px;}
   .ifhp-recent-title{font-size:11px; font-weight:600; color:var(--muted); text-transform:uppercase; margin:0 0 6px;}
   .ifhp-recent-row{display:flex; justify-content:space-between; gap:10px; font-size:12.5px; color:var(--ink); padding:3px 0;}
@@ -2957,7 +2990,13 @@ try{
   }
 }catch(e){ /* sessionStorage unavailable, ignore */ }
 
-async function ensureGoogleAccessToken(){
+// Several parts of the page may ask at the same moment; they share one request (a second one would cancel the first).
+let googleTokenRequest = null;
+function ensureGoogleAccessToken(){
+  if(!googleTokenRequest) googleTokenRequest = requestGoogleAccessToken().finally(()=>{ googleTokenRequest = null; });
+  return googleTokenRequest;
+}
+async function requestGoogleAccessToken(){
   if(googleAccessToken && (Date.now() - googleAccessTokenObtainedAt < 50*60*1000)){
     return googleAccessToken;
   }
@@ -4894,23 +4933,107 @@ function miniCalendarMonthHtml(year, month, selectedIso){
 // Opens a small popover with a mini month calendar (date) + 15-minute dropdown (time)
 // to replace the old prompt()-based reschedule flow.
 // `conflictCheck` ({ durationMinutes, skipEventId }) warns about clashes with the main and extra calendars on Kaydet.
-function openReschedulePopover({ initialDate, initialTimeLabel, onConfirm, title, conflictCheck }){
+// The chosen day's calendar entries and due tasks are listed next to it, and a taken time is pointed out right away.
+function openReschedulePopover({ initialDate, initialTimeLabel, onConfirm, title, conflictCheck, durationMinutes }){
   const overlay = document.createElement('div');
   overlay.className = 'reschedule-overlay';
 
   let selectedIso = initialDate || todayIso();
   let viewDate = new Date(`${selectedIso}T00:00:00`);
-  if(isNaN(viewDate)) viewDate = new Date();
-  const initialTime = nearestQuarterHourLabel(initialTimeLabel || '10:00 AM');
+  if(isNaN(viewDate)){ viewDate = new Date(); selectedIso = todayIso(); }
+  let selectedTime = nearestQuarterHourLabel(initialTimeLabel || '10:00 AM');
+  const minutes = durationMinutes || (conflictCheck && conflictCheck.durationMinutes) || 50;
+  const movingId = conflictCheck && conflictCheck.skipEventId;
+  let months = {}; // 'YYYY-MM' -> 'loading' | { items, failed }
+  let unreachable = false;
+
+  function loadMonth(iso){
+    const key = iso.slice(0, 7);
+    if(months[key] || unreachable) return;
+    months[key] = 'loading';
+    const current = months;
+    loadPickerMonth(Number(key.slice(0, 4)), Number(key.slice(5)) - 1).catch(()=> null).then(result => {
+      if(current !== months || !overlay.isConnected) return;
+      if(result) months[key] = result;
+      else{ delete months[key]; unreachable = true; }
+      drawEntries();
+    });
+  }
+  function entriesOn(iso){
+    const data = months[iso.slice(0, 7)];
+    if(!data || data === 'loading') return null;
+    const from = new Date(`${iso}T00:00:00`), to = addDaysLocal(from, 1).getTime();
+    return data.items.filter(e => e.from < to && e.to > from.getTime());
+  }
+  const timeMs = label => new Date(`${selectedIso}T${parseAmPmTime(label)}:00`).getTime();
+  const clashesAt = (entries, startMs) => entries.filter(e => e.ev.id !== movingId && eventClashes(e.ev, e.cal, startMs, startMs + minutes * 60000));
+  const isAllDay = e => !(e.ev.start && e.ev.start.dateTime);
+
+  // Fills in everything that depends on the calendars, without touching the choices already made.
+  function drawEntries(){
+    overlay.querySelectorAll('.mini-cal-cell[data-date]').forEach(cell => {
+      const count = (entriesOn(cell.getAttribute('data-date')) || []).length;
+      cell.classList.toggle('has-events', count > 0);
+      cell.title = count ? `${count} kayıt` : '';
+    });
+    const entries = entriesOn(selectedIso);
+    overlay.querySelectorAll('.reschedule-time-select option').forEach(opt => {
+      const taken = entries && clashesAt(entries, timeMs(opt.value)).some(e => !isAllDay(e));
+      opt.textContent = opt.value + (taken ? ' · dolu' : '');
+    });
+
+    const status = overlay.querySelector('.rp-status'), list = overlay.querySelector('.rp-list');
+    const start = timeMs(selectedTime);
+    const clashes = entries ? clashesAt(entries, start) : [];
+    const timed = clashes.filter(e => !isAllDay(e));
+    status.className = 'rp-status';
+    if(!entries){
+      status.textContent = unreachable ? 'Takvim yüklenemedi, bu günün doluluğu bilinmiyor.' : 'Takvim yükleniyor…';
+    }else{
+      const range = `${formatEventTime(new Date(start).toISOString())}–${formatEventTime(new Date(start + minutes * 60000).toISOString())}`;
+      status.classList.add(clashes.length ? 'busy' : 'free');
+      status.textContent = timed.length ? `${range} dolu${timed.length > 1 ? `, ${timed.length} kayıtla çakışıyor` : ''}`
+        : clashes.length ? 'Bu gün tüm gün süren bir kayıt var' : `${range} boş`;
+    }
+
+    const due = unifiedTasks().pending.filter(t => t.mine && t.due === selectedIso);
+    const failed = entries ? months[selectedIso.slice(0, 7)].failed : [];
+    list.innerHTML = (entries ? entries.map(e => {
+        const moving = !!movingId && e.ev.id === movingId;
+        return `<div class="rp-row ${clashes.includes(e) ? 'clash' : ''} ${moving ? 'moving' : ''}">
+          <span class="rp-time">${eventTimeRangeLabel(e.ev)}</span>
+          <span class="rp-what">${escapeHtml((e.ev.summary || '').replace(/\s*-\s*Psychotherapy Session$/i, '') || 'Meşgul')}${moving ? '<small>Taşıdığın randevu</small>' : ''}${e.cal.name ? `<small>${escapeHtml(e.cal.name)}</small>` : ''}</span></div>`;
+      }).join('') || '<div class="rp-none">Bu gün takvimde kayıt yok.</div>' : '')
+      + (unreachable && !entries ? '<button type="button" class="reschedule-cancel-btn rp-retry">Tekrar dene</button>' : '')
+      + (failed.length ? `<div class="rp-none">Okunamayan takvim: ${escapeHtml(failed.join(', '))}</div>` : '')
+      + (due.length ? `<div class="rp-sub">Son günü bu gün olan işler</div>${due.map(t => `<div class="rp-row"><span class="rp-what">${escapeHtml(t.title)}</span></div>`).join('')}` : '');
+    const clashRow = list.querySelector('.rp-row.clash');
+    list.scrollTop = clashRow ? clashRow.offsetTop - list.offsetTop : 0;
+    const retry = list.querySelector('.rp-retry');
+    if(retry) retry.addEventListener('click', ()=>{ unreachable = false; months = {}; loadVisible(); drawEntries(); });
+  }
+  function loadVisible(){
+    loadMonth(selectedIso);
+    loadMonth(isoDate(viewDate));
+  }
 
   function renderPopover(){
     overlay.innerHTML = `
-      <div class="reschedule-popover">
+      <div class="reschedule-popover with-day">
         <h3>${title || 'Randevuyu Yeniden Planla'}</h3>
-        <div class="mini-cal">${miniCalendarMonthHtml(viewDate.getFullYear(), viewDate.getMonth(), selectedIso)}</div>
-        <div class="field-block" style="margin-top:12px;">
-          <label>Saat</label>
-          <select class="reschedule-time-select">${timeSelectOptionsHtml(initialTime)}</select>
+        <div class="rp-cols">
+          <div class="rp-pick">
+            <div class="mini-cal">${miniCalendarMonthHtml(viewDate.getFullYear(), viewDate.getMonth(), selectedIso)}</div>
+            <div class="field-block" style="margin-top:12px;">
+              <label>Saat</label>
+              <select class="reschedule-time-select">${timeSelectOptionsHtml(selectedTime)}</select>
+            </div>
+          </div>
+          <div class="rp-day">
+            <h4>${turkishDayName(selectedIso)}, ${formatShortDate(selectedIso)}</h4>
+            <div class="rp-status" role="status"></div>
+            <div class="rp-list"></div>
+          </div>
         </div>
         <div class="form-actions">
           <button type="button" class="reschedule-cancel-btn">Vazgeç</button>
@@ -4918,6 +5041,8 @@ function openReschedulePopover({ initialDate, initialTimeLabel, onConfirm, title
         </div>
       </div>`;
     wirePopover();
+    loadVisible();
+    drawEntries();
   }
 
   function wirePopover(){
@@ -4934,7 +5059,11 @@ function openReschedulePopover({ initialDate, initialTimeLabel, onConfirm, title
         renderPopover();
       });
     });
-    overlay.querySelector('.reschedule-cancel-btn').addEventListener('click', ()=>{
+    overlay.querySelector('.reschedule-time-select').addEventListener('change', (ev)=>{
+      selectedTime = ev.target.value;
+      drawEntries();
+    });
+    overlay.querySelector('.form-actions .reschedule-cancel-btn').addEventListener('click', ()=>{
       overlay.remove();
     });
     overlay.querySelector('.reschedule-confirm-btn').addEventListener('click', async (ev)=>{
@@ -6362,6 +6491,7 @@ function wireCalendarPanel(client){
   dtBtn.addEventListener('click', ()=>{
     openReschedulePopover({
       title: 'Randevu Tarih ve Saati Seç',
+      durationMinutes: Number(panel.querySelector('.cal-duration').value) || 50,
       initialDate: dtBtn.getAttribute('data-date'),
       initialTimeLabel: dtBtn.getAttribute('data-time') || '10:00 AM',
       onConfirm: (newDate, newTimeLabel)=>{
@@ -8020,10 +8150,12 @@ const CANADA_HOLIDAY_CAL_ID = 'en.canadian#holiday@group.v.calendar.google.com';
 function getExtraCalendars(){ return Array.isArray(state && state.extraCalendars) ? state.extraCalendars : []; }
 function setExtraCalendars(list){ state.extraCalendars = list; saveState(); extraDayCache = {}; }
 
-async function fetchCalendarEventsForDay(token, calId, dateStr){
+function fetchCalendarEventsForDay(token, calId, dateStr){
   const start = new Date(`${dateStr}T00:00:00`);
-  const end = addDaysLocal(start, 1);
-  const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calId)}/events?timeMin=${encodeURIComponent(start.toISOString())}&timeMax=${encodeURIComponent(end.toISOString())}&singleEvents=true&orderBy=startTime&maxResults=100`;
+  return fetchCalendarEventsBetween(token, calId, start, addDaysLocal(start, 1), 100);
+}
+async function fetchCalendarEventsBetween(token, calId, start, end, maxResults){
+  const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calId)}/events?timeMin=${encodeURIComponent(start.toISOString())}&timeMax=${encodeURIComponent(end.toISOString())}&singleEvents=true&orderBy=startTime&maxResults=${maxResults}`;
   const res = await fetch(url, { headers: { 'Authorization': `Bearer ${token}` } });
   if(!res.ok) throw new Error('HTTP ' + res.status);
   return ((await res.json()).items || []).filter(ev => ev.status !== 'cancelled');
@@ -8067,6 +8199,37 @@ function extraEventsHtml(items, heading){
     <div class="extra-cal-row"><span class="extra-cal-time">${eventTimeRangeLabel(ev)}</span><span class="extra-cal-title">${escapeHtml(ev.summary || 'Meşgul')}</span><span class="extra-cal-name">${escapeHtml(cal.name || cal.id)}</span></div>`).join('')}</div>`;
 }
 
+// Busy events that overlap [start, end), plus any all-day event of an extra calendar (e.g. a statutory holiday).
+function eventClashes(ev, cal, start, end){
+  const iv = eventIntervalMs(ev);
+  if(!iv) return false;
+  const allDay = !(ev.start && ev.start.dateTime);
+  return (allDay && cal.id !== 'primary' && !cal.own) || (eventIsBusy(ev) && iv[0] < end && iv[1] > start);
+}
+
+// Everything in the person's calendars for one month, for the date and time picker:
+// { items: [{ ev, cal, from, to }], failed: [names] }, or null when Google cannot be reached.
+async function loadPickerMonth(year, month){
+  const token = await ensureGoogleAccessToken();
+  if(!token) return null;
+  const other = otherPersonEmail();
+  const cals = [{ id: 'primary', name: '' }, ...(other ? [{ id: other, name: '', own: true }] : []), ...getExtraCalendars()];
+  const failed = [], seen = new Set(), items = [];
+  const lists = await Promise.all(cals.map(cal => fetchCalendarEventsBetween(token, cal.id, new Date(year, month, 1), new Date(year, month + 1, 1), 2500)
+    .then(evs => evs.map(ev => ({ ev, cal })))
+    .catch(e => { if(cal.id === 'primary') throw e; if(!cal.own) failed.push(cal.name || cal.id); return []; })));
+  lists.flat().forEach(({ ev, cal }) => {
+    const iv = eventIntervalMs(ev);
+    if(!iv) return;
+    const key = (ev.iCalUID || ev.id) + '|' + iv[0];
+    if(seen.has(key)) return; // the same event can sit in two calendars
+    seen.add(key);
+    items.push({ ev, cal, from: iv[0], to: iv[1] });
+  });
+  items.sort((a,b)=> a.from - b.from || a.to - b.to);
+  return { items, failed };
+}
+
 // What clashes with dateStr timeStr (+duration): busy events in the main calendar and the extra calendars,
 // plus any all-day event of an extra calendar (e.g. a statutory holiday).
 async function calendarConflictIssues(dateStr, timeStr, durationMinutes, skipEventId){
@@ -8086,8 +8249,7 @@ async function calendarConflictIssues(dateStr, timeStr, durationMinutes, skipEve
     const iv = eventIntervalMs(ev);
     if(!iv) return;
     const allDay = !(ev.start && ev.start.dateTime);
-    const flagged = (allDay && cal.id !== 'primary') || (eventIsBusy(ev) && iv[0] < end && iv[1] > start);
-    if(!flagged) return;
+    if(!eventClashes(ev, cal, start, end)) return;
     const key = (ev.iCalUID || ev.id) + '|' + iv[0];
     if(seen.has(key)) return; // the same event can sit in two calendars
     seen.add(key);
