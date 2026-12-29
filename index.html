@@ -2362,12 +2362,45 @@
   .nl-head-actions{display:flex; gap:8px; margin-left:auto;}
   .nl-head-actions button{padding:9px 14px; border:1px solid var(--card-line); border-radius:8px; background:var(--card); color:var(--ink); font-family:inherit; font-size:13.5px; font-weight:600; cursor:pointer;}
   .nl-head-actions button:hover{border-color:var(--highlight-line); background:var(--highlight);}
-  .nl-home{display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:18px; align-items:start;}
-  .nl-col{display:grid; grid-template-columns:minmax(0,1fr); gap:18px;}
   .nl-card{min-width:0; background:var(--card); border:1px solid var(--card-line); border-radius:13px; padding:18px 20px;}
   .nl-card-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:12px;}
   .nl-card-head h3{margin:0; font-size:19px;}
   .nl-card-head span{font-size:13px; color:var(--muted);}
+  #clientHeader.nl-home-head{display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; margin-bottom:18px;}
+  .nl-home-head > span{color:var(--muted); font-size:14px;}
+  .nl-week{display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:9px; margin-bottom:16px;}
+  .nl-week button{display:flex; flex-wrap:wrap; align-items:baseline; align-content:flex-start; gap:7px; min-width:0; min-height:clamp(150px, 23vh, 270px); padding:11px 11px 9px; border:1px solid var(--card-line); border-radius:11px; background:var(--card); color:var(--muted); font-family:inherit; font-size:13.5px; white-space:nowrap; cursor:pointer;}
+  .nl-week button:hover{border-color:var(--green);}
+  .nl-week strong{font-size:17px; font-weight:600; color:var(--ink);}
+  .nl-week small{margin-left:auto; font-size:12.5px;}
+  .nl-week-names{flex:1 0 100%; min-width:0; max-width:100%; text-align:left; font-size:12.5px;}
+  .nl-week-names > span{display:block; padding:3px 0; overflow:hidden; text-overflow:ellipsis; color:var(--ink);}
+  .nl-week-names b{font-weight:600;}
+  .nl-week button.today{border-color:var(--green);}
+  .nl-week button.active{border-color:var(--green); background:var(--highlight); color:var(--ink);}
+  .nl-home{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px;}
+  .nl-home .nl-card{display:flex; flex-direction:column; padding:18px 20px 0; cursor:pointer; transition:border-color .15s, box-shadow .15s;}
+  .nl-home .nl-card:hover{border-color:var(--highlight-line); box-shadow:0 3px 14px rgba(43,45,51,.07);}
+  .nl-home .nl-card-head{justify-content:flex-start; gap:9px; margin-bottom:8px;}
+  .nl-home .nl-card-head .nl-link{margin-left:auto;}
+  .nl-card-link{padding:0; border:none; background:none; color:inherit; font:inherit; cursor:pointer;}
+  .nl-row{display:flex; align-items:center; gap:11px; flex:1 0 auto; min-height:50px; max-height:max(50px, 7.6vh); border-top:1px solid var(--card-line); font-size:14.5px;}
+  .nl-card-head + .nl-row, .nl-more-rows h4 + .nl-row{border-top:none;}
+  .nl-row time{flex-shrink:0; min-width:66px; font-size:13.5px; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .nl-row-name{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .nl-row-side{flex-shrink:0; font-size:12.5px; color:var(--muted);}
+  .nl-row-side.late{color:#a63f51; font-weight:600;}
+  .nl-row.past{color:var(--muted);}
+  .nl-row.next{margin:0 -10px; padding:0 10px; border-top-color:transparent; border-radius:9px; background:var(--highlight);}
+  .nl-row.next + .nl-row{border-top-color:transparent;}
+  .nl-row.next .nl-row-side{color:var(--ink); font-weight:600;}
+  .nl-row-missing{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:1px 11px; align-content:center; min-height:58px; max-height:max(58px, 8.6vh);}
+  .nl-row-what{grid-column:2; grid-row:2; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12.5px; color:#a63f51;}
+  .nl-row-missing .nl-row-side{grid-column:3; grid-row:1;}
+  .nl-more-rows{display:flex; flex-direction:column; flex:1 0 auto; max-height:max-content; margin-top:14px;}
+  .nl-more-rows h4{margin:0; padding-bottom:2px; font-family:'IBM Plex Sans',sans-serif; font-size:13px; font-weight:600; color:var(--muted);}
+  .nl-more-rows .nl-row{min-height:max(42px, 5.6vh); font-size:14px;}
+  .nl-card-foot{display:flex; align-items:center; gap:10px; margin:auto -20px 0; padding:12px 20px; border-top:1px solid var(--card-line); font-size:13px; font-weight:600; color:#3b6b9c;}
   .nl-link{background:none; border:none; padding:4px 0; color:#3f6f9f; font-family:inherit; font-size:13px; font-weight:600; cursor:pointer;}
   .nl-link:hover{text-decoration:underline;}
 
@@ -2446,9 +2479,9 @@
   .nl-group h3{margin-bottom:8px;}
   .nl-task{display:flex; align-items:center; gap:12px; margin-bottom:6px; padding:0 14px; background:var(--card); border:1px solid var(--card-line); border-radius:8px;}
   .nl-task:hover{border-color:var(--highlight-line);}
-  .nl-task input[type="checkbox"].nl-mini-check, .nl-task input.practice-task-check, .nl-task input.home-task-check, .nl-mini input{appearance:none; -webkit-appearance:none; flex-shrink:0; width:21px; height:21px; margin:0; border:1.8px solid #7f858f; border-radius:50%; background:var(--card); cursor:pointer;}
-  .nl-task input[type="checkbox"].nl-mini-check:checked, .nl-task input.practice-task-check:checked, .nl-task input.home-task-check:checked, .nl-mini input:checked{border-color:var(--green); background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat;}
-  .nl-task input[type="checkbox"]:hover, .nl-mini input:hover{border-color:var(--green);}
+  .nl-task input[type="checkbox"].nl-mini-check, .nl-task input.practice-task-check, .nl-task input.home-task-check, .nl-row input{appearance:none; -webkit-appearance:none; flex-shrink:0; width:21px; height:21px; margin:0; border:1.8px solid #7f858f; border-radius:50%; background:var(--card); cursor:pointer;}
+  .nl-task input[type="checkbox"].nl-mini-check:checked, .nl-task input.practice-task-check:checked, .nl-task input.home-task-check:checked, .nl-row input:checked{border-color:var(--green); background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat;}
+  .nl-task input[type="checkbox"]:hover, .nl-row input:hover{border-color:var(--green);}
   .nl-task-main{flex:1; min-width:0; padding:10px 0; border:none; background:none; color:var(--ink); font-family:inherit; text-align:left; cursor:pointer;}
   .nl-task-title{display:block; font-size:14.5px; line-height:1.35; overflow-wrap:anywhere;}
   .nl-task.done .nl-task-title{text-decoration:line-through; color:var(--muted);}
@@ -2467,31 +2500,19 @@
   .nl-task .home-task-row[data-id] .home-task-meta::before{content:'Yönetim'; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, var(--grad-start), var(--grad-end)); font-size:12px; font-weight:600;}
   .nl-done-toggle{display:block; width:100%; margin:18px 0 8px; padding:8px 4px; border:none; background:none; color:var(--muted); font-family:inherit; font-size:13.5px; font-weight:600; text-align:left; cursor:pointer;}
 
-  .nl-mini{display:flex; align-items:center; gap:10px; margin-bottom:6px; padding:8px 11px; border:1px solid var(--card-line); border-radius:8px;}
-  .nl-mini-title{flex:1; min-width:0; padding:0; border:none; background:none; color:var(--ink); font-family:inherit; font-size:14px; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer;}
-  .nl-mini-title:hover{text-decoration:underline;}
-  .nl-mini-when{flex-shrink:0; font-size:12.5px; color:var(--muted);}
-  .nl-mini-when.late{color:#a63f51; font-weight:600;}
-  .nl-mini-all{display:block; width:100%; margin-top:4px; padding-top:7px; text-align:left;}
-
-  .nl-missing{width:100%; border-collapse:collapse;}
-  .nl-missing th{padding:0 6px 8px 0; text-align:left; font-size:12.5px; font-weight:500; color:var(--muted);}
-  .nl-missing td{padding:9px 6px 9px 0; border-top:1px solid var(--card-line);}
-  .nl-missing tbody tr{cursor:pointer;}
-  .nl-missing tbody tr:hover{background:var(--paper);}
-  .nl-missing-name{display:flex; align-items:center; gap:11px; padding:0 0 0 4px; border:none; background:none; color:var(--ink); font-family:inherit; text-align:left; cursor:pointer;}
-  .nl-missing-name strong{display:block; font-size:14px; font-weight:600;}
-  .nl-missing-name small{font-size:12.5px; color:var(--muted);}
-  .nl-chip{display:inline-block; padding:3px 9px; border-radius:7px; font-size:12.5px; font-weight:500; white-space:nowrap; color:var(--ink);}
-  .nl-chip.bad{background:var(--red-bg);} .nl-chip.ok{background:var(--green-bg);} .nl-chip.off{background:var(--neutral-bg); color:var(--muted);}
-  .nl-missing-done{display:flex; align-items:center; gap:11px; margin-top:4px; padding:12px 0 0 4px; border-top:1px solid var(--card-line); font-size:13px;}
-
   @media (min-width: 1100px){
     .nl-calendar-page .nl-day{min-height:calc(100vh - 330px);}
     .nl-calendar-page .nl-mday{min-height:max(96px, calc((100vh - 330px) / 6));}
   }
   @media (max-width: 1240px){
-    .nl-home{grid-template-columns:minmax(0,1fr);}
+    .nl-home{grid-template-columns:repeat(2, minmax(0,1fr));}
+    #homeAppointments{grid-column:1 / -1;}
+  }
+  @media (min-width: 769px){
+    /* The cards reach the bottom of the screen, so a quiet day does not leave the page half empty. */
+    .layout-new.on-home #main{display:flex; flex-direction:column;}
+    .layout-new.on-home #main > *{flex-shrink:0;}
+    .layout-new.on-home .nl-home{flex:1 0 auto;}
   }
   @media (max-width: 768px){
     /* Phone: brand colours behind the whole screen, the menu as a bottom bar, the rest in a sheet above it. */
@@ -2537,17 +2558,32 @@
     .nl-calendar .cal-nav-row{justify-content:center;}
     .nl-calendar .cal-nav-label{flex:0 1 auto; min-width:190px;}
     .nl-calendar .cal-day-event-time{width:auto; min-width:68px; white-space:nowrap;}
-    .nl-home .nl-card{display:none;}
+    .layout-new.on-home #main{padding:12px 12px 14px; padding-top:max(12px, env(safe-area-inset-top));}
+    #clientHeader.nl-home-head{flex-direction:row; align-items:center; gap:4px 9px; margin-bottom:10px;}
+    #clientHeader.nl-home-head h2{flex:none; width:auto; font-size:22px;}
+    #clientHeader.nl-home-head > *{width:auto;}
+    .nl-home-head > span{font-size:12.5px;}
+    .nl-home-head #homeNewClientBtn{display:none;}
+    .nl-home-head .nl-head-actions{margin-left:auto;}
+    .nl-week{gap:4px; margin-bottom:9px;}
+    .nl-week button{flex-direction:column; flex-wrap:nowrap; align-items:center; gap:1px; min-height:0; padding:6px 0; font-size:11.5px;}
+    .nl-week button.active, .nl-week button.active strong{background:#437c6c; color:#fff;}
+    .nl-week-names{display:none;}
+    .nl-week strong{font-size:15.5px;}
+    .nl-week small{margin:0; font-size:11.5px;}
+    .nl-home{grid-template-columns:minmax(0,1fr); gap:9px;}
+    .nl-home .nl-card{padding:9px 13px 0;}
+    .nl-home .nl-card-head{margin-bottom:0;}
+    .nl-home .nl-card-head h3{font-size:16px;}
+    .nl-row{min-height:36px; font-size:14px;}
+    .nl-row time{min-width:62px; font-size:13px;}
+    .nl-row-missing{display:flex; min-height:36px;}
+    .nl-row-missing .nl-row-name{flex:1 0 auto; max-width:52%;}
+    .nl-row-missing .nl-row-side, .nl-more-rows{display:none;}
+    .nl-card-foot{margin:0 -13px; padding:7px 13px; font-size:12.5px;}
+    .nl-home .todo-empty{padding:6px 0 10px;}
     .nl-tasks .todo-add-row .home-todo-text{grid-column:1 / 3;}
     .nl-tasks .todo-add-row .home-todo-add-btn{grid-column:3;}
-    .nl-col{gap:14px;}
-    .nl-home{gap:0;}
-    .nl-tab-tasks .nl-due, .nl-tab-calendar .nl-calendar, .nl-tab-missing .nl-missing-card{display:block;}
-    .nl-missing thead{display:none;}
-    .nl-missing tbody tr{display:grid; grid-template-columns:1fr 1fr; gap:6px 10px; padding:12px 0; border-top:1px solid var(--card-line);}
-    .nl-missing td{border:none; padding:0; display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:12.5px;}
-    .nl-missing td:first-child{grid-column:1 / -1;}
-    .nl-missing td[data-label]::before{content:attr(data-label); color:var(--muted);}
   }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -4245,6 +4281,7 @@ function placeClientListPane(){
 
 function render(){
   document.body.classList.toggle('layout-new', isNewLayout());
+  document.body.classList.toggle('on-home', mainView === 'home');
   document.body.classList.toggle('on-detail', mainView === 'client' || mainView === 'prospect');
   // These pages only exist in the new layout.
   if(!isNewLayout() && ['calendar','tasks','clients'].includes(mainView)) mainView = 'home';
@@ -12387,7 +12424,6 @@ function renderHome(){
   requestAnimationFrame(sizeHomeCalendar);
   const main = document.getElementById('main');
   const { tasks, doneTasks } = collectHomeTasks();
-  if(homeMobileTab === 'missing') homeMobileTab = 'tasks'; // that tab only exists in the new layout
 
   main.innerHTML = `
     <button class="back-to-list" id="backToListBtn">← Danışanlar</button>
@@ -12575,8 +12611,8 @@ function wireOwnTaskRows(){
 
 /* ---------- New layout: Ana Sayfa, Takvim and Yapılacaklar pages ---------- */
 const SESSION_CHECKS = [['paymentDone','Ödeme'], ['invoiceDone','Fatura'], ['notesDone','Seans notları'], ['nextDone','Sonraki seans']];
-const MISSING_ROWS_SHOWN = 8;
-let missingShowAll = false;
+// Ana Sayfa cards list the first rows; the page behind each card has the rest.
+function homeRowsShown(){ return phoneQuery.matches ? 4 : 8; }
 let practiceLoadFailed = false;
 
 // On phones the compact calendar is used in both layouts; seven columns of names would not fit.
@@ -12584,6 +12620,7 @@ const phoneQuery = window.matchMedia('(max-width: 768px)');
 function useRoomyCalendar(){ return isNewLayout() && !phoneQuery.matches; }
 phoneQuery.addEventListener('change', ()=>{
   if(state && isNewLayout() && document.getElementById('calGridContainer')) refreshCalendarView();
+  if(state && isNewLayout() && mainView === 'home') renderHome();
 });
 
 // Same rule as the red dot in the client list (clientStatus), split into the four checks.
@@ -12606,44 +12643,104 @@ function missingWorkRows(){
   return rows.sort((a,b)=> (b.lastDate||'').localeCompare(a.lastDate||'') || b.total - a.total);
 }
 
-function missingWorkHtml(rows){
-  const done = state.clients.filter(c=> !(c.profile && c.profile.terminated) && clientStatus(c) === 'green').length;
-  const doneLine = done ? `<div class="nl-missing-done"><span class="seal green"></span>${done} danışanın işleri tamam</div>` : '';
-  if(!rows.length) return `<div class="todo-empty">Eksik iş yok.</div>${doneLine}`;
-  const shown = missingShowAll ? rows : rows.slice(0, MISSING_ROWS_SHOWN);
-  const cell = (n, label)=> `<td data-label="${label}">${n === null ? '<span class="nl-chip off">Yok</span>'
-    : n ? `<span class="nl-chip bad">! Eksik${n > 1 ? ` (${n})` : ''}</span>` : '<span class="nl-chip ok">✓ Tamam</span>'}</td>`;
-  return `<table class="nl-missing">
-    <thead><tr><th>Danışan ve seans</th>${SESSION_CHECKS.map(([,label])=>`<th>${label}</th>`).join('')}</tr></thead>
-    <tbody>${shown.map(r=>`<tr data-client-id="${escapeAttr(String(r.client.id))}">
-      <td><button type="button" class="nl-missing-name"><span class="seal red"></span><span><strong>${escapeHtml(clientDisplayName(r.client))}</strong><small>${r.sessions.length > 1 ? `${r.sessions.length} seansta eksik` : r.lastDate ? `${formatShortDate(r.lastDate)} seansı` : 'Tarihsiz seans'}</small></span></button></td>
-      ${SESSION_CHECKS.map(([key,label])=> cell(r.counts[key], label)).join('')}
-    </tr>`).join('')}</tbody></table>
-    ${rows.length > MISSING_ROWS_SHOWN ? `<button type="button" class="nl-link" id="missingShowAllBtn">${missingShowAll ? 'Daha az göster' : `Tümünü göster (${rows.length})`}</button>` : ''}
-    ${doneLine}`;
+function homeCardHead(title, count, action){
+  return `<div class="nl-card-head"><h3><button type="button" class="nl-card-link">${title}</button></h3><span>${count || ''}</span>${action || ''}</div>`;
 }
 
-function wireMissingWork(rows){
-  document.querySelectorAll('.nl-missing tbody tr').forEach(tr=>{
-    tr.addEventListener('click', ()=>{
-      const row = rows.find(r=> String(r.client.id) === tr.getAttribute('data-client-id'));
-      if(!row) return;
-      row.sessions.forEach(s=>{ sessionCollapseOverrides[s.id] = false; }); // open the sessions that need work
-      activeClientId = row.client.id;
-      mainView = 'client';
-      document.body.classList.add('mobile-detail');
-      render();
-    });
-  });
-  const more = document.getElementById('missingShowAllBtn');
-  if(more) more.addEventListener('click', ()=>{ missingShowAll = !missingShowAll; renderHome(); });
+function homeCardFoot(text){
+  return `<div class="nl-card-foot">${text}</div>`;
+}
+
+function missingWorkHtml(){
+  const rows = missingWorkRows();
+  const done = state.clients.filter(c=> !(c.profile && c.profile.terminated) && clientStatus(c) === 'green').length;
+  const limit = homeRowsShown();
+  const names = { paymentDone:'ödeme', invoiceDone:'fatura', notesDone:'seans notu', nextDone:'sonraki seans' };
+  const what = r => {
+    const text = SESSION_CHECKS.filter(([key])=> r.counts[key]).map(([key])=> `${r.counts[key] > 1 ? `${r.counts[key]} ` : ''}${names[key]}`).join(', ');
+    return text.charAt(0).toLocaleUpperCase('tr') + text.slice(1);
+  };
+  return `${homeCardHead('Eksik işler', rows.length ? `${rows.length} danışan` : '')}
+    ${rows.slice(0, limit).map(r=> `<div class="nl-row nl-row-missing"><span class="seal red"></span>
+      <span class="nl-row-name">${escapeHtml(clientDisplayName(r.client))}</span><span class="nl-row-what">${what(r)}</span>
+      <span class="nl-row-side">${r.lastDate ? dueLabel(r.lastDate) : ''}</span></div>`).join('') || '<div class="todo-empty">Eksik iş yok.</div>'}
+    ${homeCardFoot(rows.length > limit ? `${rows.length - limit} danışan daha` : done ? `<span class="seal green"></span>${done} danışanın işleri tamam` : 'Tüm danışanlar')}`;
+}
+
+// --- Ana Sayfa: week strip and the appointments of the chosen day ---
+let homeDay = null; // null = today, also after midnight
+
+function openHomeCard(view){
+  if(view === 'calendar') calendarAnchorDate = calendarSelectedDate = homeDay || todayIso();
+  if(view === 'tasks') taskFilter = 'mine';
+  if(view === 'clients') sidebarListMode = 'clients';
+  mainView = view;
+  render();
+}
+
+function homeAppointmentRow({ ev, client }, day){
+  const start = ev.start.dateTime ? new Date(ev.start.dateTime) : null;
+  const end = ev.end && ev.end.dateTime ? new Date(ev.end.dateTime) : null;
+  const past = day === todayIso() && start && (end || start) < new Date();
+  return `<div class="nl-row ${past ? 'past' : ''}" ${start ? `data-start="${start.getTime()}"` : ''}><time>${start ? formatEventTime(ev.start.dateTime) : 'Tüm gün'}</time>
+    <span class="nl-row-name">${escapeHtml(clientDisplayName(client))}</span><span class="nl-row-side"></span></div>`;
+}
+
+async function loadHomeAppointments(){
+  const today = todayIso(), day = homeDay || today;
+  const base = new Date(day + 'T00:00:00');
+  const start = addDaysLocal(base, -((base.getDay() + (getCalendarPrefs().weekStartsMonday ? 6 : 0)) % 7));
+  const next = isoDate(addDaysLocal(base, 1));
+  const cacheKey = `home:${isoDate(start)}`;
+  let matched = calendarViewCache[cacheKey];
+
+  const draw = ()=>{
+    const week = document.getElementById('homeWeek'), card = document.getElementById('homeAppointments');
+    if(!week || !card || day !== (homeDay || todayIso())) return;
+    const on = iso => (matched || []).filter(({ev})=> ev.start && (ev.start.dateTime || ev.start.date || '').slice(0,10) === iso);
+    week.innerHTML = Array.from({ length:7 }, (_,i)=> addDaysLocal(start, i)).map(d=>{
+      const iso = isoDate(d), list = on(iso), n = list.length;
+      return `<button type="button" data-day="${iso}" class="${iso === day ? 'active' : ''} ${iso === today ? 'today' : ''}" aria-pressed="${iso === day}">
+        <span>${['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'][d.getDay()]}</span><strong>${d.getDate()}</strong><small>${n || (matched ? '–' : '&nbsp;')}</small>
+        <span class="nl-week-names">${list.slice(0, n > 5 ? 4 : 5).map(({ev,client})=> `<span><b>${ev.start.dateTime ? formatEventTime(ev.start.dateTime).replace(' ', '\u00a0') : 'Tüm gün'}</b> ${escapeHtml(clientDisplayName(client))}</span>`).join('')}${n > 5 ? `<span>${n - 4} randevu daha</span>` : ''}</span></button>`;
+    }).join('');
+    week.querySelectorAll('button').forEach(btn=> btn.addEventListener('click', ()=>{
+      const iso = btn.getAttribute('data-day');
+      homeDay = iso === todayIso() ? null : iso;
+      loadHomeAppointments();
+    }));
+    const items = on(day), after = on(next), limit = homeRowsShown();
+    // On a busy day the list starts at the current appointment rather than with the ones that are over.
+    const isOver = ({ev})=> day === today && ev.start.dateTime && new Date((ev.end && ev.end.dateTime) || ev.start.dateTime) < new Date();
+    const from = Math.max(0, Math.min(items.filter(isOver).length, items.length - limit));
+    const title = day === today ? 'Randevular' : `${turkishDayName(day)} randevuları`;
+    card.innerHTML = matched === undefined || matched === null
+      ? `${homeCardHead(title, '')}<div class="todo-empty">${matched === null ? 'Randevular yüklenemedi.' : 'Yükleniyor…'}</div>${homeCardFoot('Takvimi aç')}`
+      : `${homeCardHead(title, items.length || '')}
+        ${items.slice(from, from + limit).map(x=> homeAppointmentRow(x, day)).join('') || '<div class="todo-empty">Randevu yok.</div>'}
+        ${after.length ? `<div class="nl-more-rows"><h4>${next === isoDate(addDaysLocal(new Date(), 1)) ? 'Yarın' : turkishDayName(next)}</h4>${after.slice(0, 5).map(x=> homeAppointmentRow(x, next)).join('')}</div>` : ''}
+        ${homeCardFoot(items.length > limit ? `${items.length - limit} randevu daha` : 'Takvimi aç')}`;
+    if(day === today){
+      const upcoming = card.querySelector('.nl-row[data-start]:not(.past)');
+      if(upcoming && !upcoming.closest('.nl-more-rows')){
+        upcoming.classList.add('next');
+        upcoming.querySelector('.nl-row-side').textContent = Number(upcoming.getAttribute('data-start')) <= Date.now() ? 'Şimdi' : 'Sıradaki';
+      }
+    }
+  };
+
+  draw();
+  if(matched) return;
+  const events = await fetchEventsInRange(start, addDaysLocal(start, 8)); // one extra day for "Yarın"
+  matched = events === null ? null : matchClientEvents(events);
+  if(matched) calendarViewCache[cacheKey] = matched;
+  draw();
 }
 
 /* One to-do list: own/client/prospect to-dos (private) and Yönetim tasks (shared) keep their own storage
    and handlers, but are filtered, grouped and shown together. */
 let taskFilter = 'all';
 let teamTaskFilter = 'all';
-const HOME_TASKS_SHOWN = 6;
 
 function isMyTeamTask(t){
   const me = currentPersonId();
@@ -12799,32 +12896,32 @@ function wireTaskList(){
   if(practiceState) wirePracticeTasks();
 }
 
-// Ana Sayfa: only what is due (late or today), one line each. Everything else is one click away.
+// Ana Sayfa: what is late or due today, then (where there is room) the coming week.
 function dueTasksHtml(){
   const today = todayIso(), week = isoDate(addDaysLocal(new Date(), 7));
-  const mine = unifiedTasks().pending.filter(t=> t.mine);
-  const due = mine.filter(t=> t.due && t.due <= today)
-    .sort((a,b)=> a.due.localeCompare(b.due) || b.importance - a.importance);
-  const soon = mine.filter(t=> t.due > today && t.due <= week).length;
-  const when = t => t.due === today ? 'Bugün' : `${daysBetweenIso(t.due, today)} gün gecikti`;
-  return `
-    <div class="nl-card-head"><h3>Bugünün işleri</h3><button type="button" class="nl-link" data-open-tasks="add">+ İş ekle</button></div>
-    ${due.length ? due.slice(0, HOME_TASKS_SHOWN).map(t=> `<div class="nl-mini" ${t.team ? `data-id="${escapeAttr(String(t.id))}"` : `data-todo-id="${escapeAttr(String(t.id))}" data-client-id="${escapeAttr(String(t.clientId || ''))}"`}>
-        <input type="checkbox" class="${t.team ? 'practice-task-check' : 'nl-mini-check'}" aria-label="${escapeAttr(`${t.title} tamamlandı`)}">
-        <button type="button" class="nl-mini-title" data-open-tasks="mine" title="${escapeAttr(`${t.title} (${t.label})`)}">${escapeHtml(t.title)}</button>
-        <span class="nl-mini-when ${t.due < today ? 'late' : ''}">${when(t)}</span>
-      </div>`).join('') : '<div class="todo-empty">Bugün için bekleyen iş yok.</div>'}
-    <button type="button" class="nl-link nl-mini-all" data-open-tasks="mine">${due.length > HOME_TASKS_SHOWN ? `${due.length - HOME_TASKS_SHOWN} iş daha, tümünü gör` : 'Tüm yapılacaklar'}${soon ? ` • önümüzdeki 7 günde ${soon}` : ''}</button>`;
+  const byDate = (a,b)=> a.due.localeCompare(b.due) || b.importance - a.importance;
+  const mine = unifiedTasks().pending.filter(t=> t.mine && t.due).sort(byDate);
+  const due = mine.filter(t=> t.due <= today), soon = mine.filter(t=> t.due > today && t.due <= week);
+  const limit = homeRowsShown();
+  const when = t => t.due < today ? `${daysBetweenIso(t.due, today)} gün gecikti` : dueLabel(t.due);
+  const row = t => `<div class="nl-row" ${t.team ? `data-id="${escapeAttr(String(t.id))}"` : `data-todo-id="${escapeAttr(String(t.id))}" data-client-id="${escapeAttr(String(t.clientId || ''))}"`}>
+      <input type="checkbox" class="${t.team ? 'practice-task-check' : 'nl-mini-check'}" aria-label="${escapeAttr(`${t.title} tamamlandı`)}">
+      <span class="nl-row-name" title="${escapeAttr(`${t.title} (${t.label})`)}">${escapeHtml(t.title)}</span>
+      <span class="nl-row-side ${t.due < today ? 'late' : ''}">${when(t)}</span>
+    </div>`;
+  return `${homeCardHead('Bugün yapılacaklar', due.length || '', '<button type="button" class="nl-link" data-add-task>+ Ekle</button>')}
+    ${due.slice(0, limit).map(row).join('') || '<div class="todo-empty">Bugün için bekleyen iş yok.</div>'}
+    ${soon.length ? `<div class="nl-more-rows"><h4>Önümüzdeki 7 gün</h4>${soon.slice(0, 5).map(row).join('')}</div>` : ''}
+    ${homeCardFoot(due.length > limit ? `${due.length - limit} iş daha` : 'Tüm yapılacaklar')}`;
 }
 
 function wireDueTasks(){
-  document.querySelectorAll('[data-open-tasks]').forEach(btn=> btn.addEventListener('click', ()=>{
-    const mode = btn.getAttribute('data-open-tasks');
-    taskFilter = mode === 'add' ? 'all' : 'mine';
+  document.querySelector('[data-add-task]').addEventListener('click', ()=>{
+    taskFilter = 'all';
     mainView = 'tasks';
     render();
-    if(mode === 'add') document.querySelector('.home-todo-text').focus();
-  }));
+    document.querySelector('.home-todo-text').focus();
+  });
   wireOwnChecks();
   if(practiceState) wirePracticeTasks();
 }
@@ -12952,37 +13049,34 @@ function renderNewHome(){
     main.innerHTML = `${back}<div id="clientHeader"><h2>Yapılacaklar</h2></div><div id="clientSub">${dateLine}</div>
       ${taskPageHtml(false)}`;
   }else{
-    const missing = missingWorkRows();
-    const tab = (id,label)=> `<button class="home-tab-btn ${homeMobileTab===id?'active':''}" data-tab="${id}">${label}</button>`;
     main.innerHTML = `${back}
-      <div id="clientHeader"><h2>Ana Sayfa</h2>
+      <div id="clientHeader" class="nl-home-head"><h2>Ana Sayfa</h2><span>${dateLine}</span>
         <div class="nl-head-actions">
           <button type="button" id="homeNewApptBtn">+ Randevu</button>
           <button type="button" id="homeNewClientBtn">+ Yeni danışan</button>
         </div>
       </div>
-      <div id="clientSub">${dateLine}${missing.length ? ` • ${missing.length} danışanda eksik iş var` : ''}</div>
       ${formAlertsBannerHtml()}
       ${birthdayBannerHtml()}
-      <div class="home-mobile-tabs">${tab('tasks','Bugün')}${tab('calendar','Takvim')}${tab('missing','Eksik işler')}</div>
-      <div class="nl-home nl-tab-${homeMobileTab}">
-        <div class="nl-col">
-          ${calendarCard}
-          <section class="nl-card nl-missing-card">
-            <div class="nl-card-head"><h3>Eksik işler</h3><span>${missing.length ? `${missing.length} danışan, ${missing.reduce((n,r)=>n+r.total,0)} eksik` : ''}</span></div>
-            ${missingWorkHtml(missing)}
-          </section>
-        </div>
-        <div class="nl-col"><section class="nl-card nl-due" id="dueTaskList">${dueTasksHtml()}</section></div>
+      <div class="nl-week" id="homeWeek"></div>
+      <div class="nl-home">
+        <section class="nl-card" id="homeAppointments" data-go="calendar"></section>
+        <section class="nl-card" id="dueTaskList" data-go="tasks">${dueTasksHtml()}</section>
+        <section class="nl-card" data-go="clients">${missingWorkHtml()}</section>
       </div>`;
-    wireMissingWork(missing);
-    document.getElementById('homeNewApptBtn').addEventListener('click', ()=> openHomeAppointmentDialog(todayIso()));
+    document.getElementById('homeNewApptBtn').addEventListener('click', ()=> openHomeAppointmentDialog(homeDay || todayIso()));
     document.getElementById('homeNewClientBtn').addEventListener('click', ()=> document.getElementById('newClientBtn').click());
+    document.querySelectorAll('[data-go]').forEach(card=> card.addEventListener('click', (ev)=>{
+      if(!ev.target.closest('input, [data-add-task]')) openHomeCard(card.getAttribute('data-go'));
+    }));
   }
 
   wireHomePage();
-  if(mainView !== 'tasks') loadHomeCalendarView();
-  if(mainView === 'home') wireDueTasks();
+  if(mainView === 'calendar') loadHomeCalendarView();
+  if(mainView === 'home'){
+    wireDueTasks();
+    loadHomeAppointments();
+  }
   if(mainView === 'tasks'){
     wireTaskPage();
   }
