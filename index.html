@@ -2326,13 +2326,13 @@
   .rp-status.busy{background:#f8e3e6; color:#963546;}
   .rp-list{flex:1 1 auto; min-height:0; overflow-y:auto; font-size:13px; color:var(--ink);}
   .rp-row{display:flex; gap:10px; padding:8px 9px; border-bottom:1px solid var(--card-line);}
-  .rp-row:last-child{border-bottom:none;}
+  .rp-row:last-child, .rp-row:has(+ .rp-sub){border-bottom:none;}
   .rp-row.clash{border-radius:8px; border-bottom-color:transparent; background:#f8e3e6;}
   .rp-row.moving{opacity:.6;}
   .rp-time{flex:0 0 132px; font-weight:600; font-variant-numeric:tabular-nums;}
   .rp-what{flex:1; min-width:0; overflow-wrap:anywhere;}
   .rp-what small{display:block; color:#666b74; font-size:12px;}
-  .rp-sub{margin:10px 0 2px; padding:0 9px; font-size:12px; font-weight:600; color:#666b74;}
+  .rp-sub{margin:10px 0 2px; padding:10px 9px 0; border-top:1px dashed var(--card-line); font-size:12px; font-weight:600; color:#666b74;}
   .rp-none{padding:8px 9px; color:#666b74;}
   .rp-retry{margin-top:8px;}
   .mini-cal-cell{position:relative;}
@@ -4998,12 +4998,17 @@ function openReschedulePopover({ initialDate, initialTimeLabel, onConfirm, title
 
     const due = unifiedTasks().pending.filter(t => t.mine && t.due === selectedIso);
     const failed = entries ? months[selectedIso.slice(0, 7)].failed : [];
-    list.innerHTML = (entries ? entries.map(e => {
+    const rows = items => items.map(e => {
         const moving = !!movingId && e.ev.id === movingId;
         return `<div class="rp-row ${clashes.includes(e) ? 'clash' : ''} ${moving ? 'moving' : ''}">
           <span class="rp-time">${eventTimeRangeLabel(e.ev)}</span>
           <span class="rp-what">${escapeHtml((e.ev.summary || '').replace(/\s*-\s*Psychotherapy Session$/i, '') || 'Meşgul')}${moving ? '<small>Taşıdığın randevu</small>' : ''}${e.cal.name ? `<small>${escapeHtml(e.cal.name)}</small>` : ''}</span></div>`;
-      }).join('') || '<div class="rp-none">Bu gün takvimde kayıt yok.</div>' : '')
+      }).join('');
+    // As on the calendar page: the main calendar first, the extra calendars in their own block below.
+    const isExtra = e => e.cal.id !== 'primary' && !e.cal.own;
+    const extra = (entries || []).filter(isExtra);
+    list.innerHTML = (entries ? rows(entries.filter(e => !isExtra(e))) || '<div class="rp-none">Bu gün randevu yok.</div>' : '')
+      + (extra.length ? `<div class="rp-sub">Diğer takvimlerde bu gün</div>${rows(extra)}` : '')
       + (unreachable && !entries ? '<button type="button" class="reschedule-cancel-btn rp-retry">Tekrar dene</button>' : '')
       + (failed.length ? `<div class="rp-none">Okunamayan takvim: ${escapeHtml(failed.join(', '))}</div>` : '')
       + (due.length ? `<div class="rp-sub">Son günü bu gün olan işler</div>${due.map(t => `<div class="rp-row"><span class="rp-what">${escapeHtml(t.title)}</span></div>`).join('')}` : '');
