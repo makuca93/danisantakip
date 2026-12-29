@@ -2406,6 +2406,7 @@
   button.nl-sync{position:relative; cursor:pointer;}
   button.nl-sync::after{content:''; position:absolute; inset:-10px -8px;}
   button.nl-sync:hover{text-decoration:underline;}
+  .settings-section p.auto-renew-failed{color:#963546; font-weight:600;}
   .nl-sync.late{padding:3px 11px; border:1px solid var(--red); border-radius:999px; background:var(--card); color:#963546; font-size:13px; font-weight:600;}
   .nl-strip{display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:9px; margin-bottom:16px;}
   .nl-strip button{display:flex; flex-wrap:wrap; align-items:baseline; align-content:flex-start; gap:7px; min-width:0; min-height:clamp(150px, 23vh, 270px); padding:11px 11px 9px; border:1px solid var(--card-line); border-radius:11px; background:var(--card); color:var(--muted); font-family:inherit; font-size:13.5px; white-space:nowrap; cursor:pointer;}
@@ -2944,6 +2945,75 @@ function initGisTokenClient(){
     }
   });
 }
+
+/* ----- Renewing the Google permission without a tap -----
+   A popup needs a tap, a page change does not: when the permission has run out, the page goes to Google and comes
+   straight back with a new one. Google must know the return address (Google Cloud > the OAuth client > Authorized
+   redirect URIs). Without it Google shows an error page, so this stays off until a trial from Ayarlar has worked. */
+const AUTO_RENEW_PAUSE_MS = 10 * 60000;
+function readLocal(key){ try{ return JSON.parse(localStorage.getItem(key) || 'null'); }catch(e){ return null; } }
+function writeLocal(key, value){
+  try{ if(value === null) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(value)); return true; }catch(e){ return false; }
+}
+function goToGoogleForToken(email, isTrial){
+  const nonce = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+  if(!writeLocal('googleRenewTrip', { nonce, email, isTrial: !!isTrial, at: Date.now() })) return false;
+  const params = new URLSearchParams({ client_id: GIS_CLIENT_ID, redirect_uri: location.origin + '/', response_type: 'token',
+    scope: GOOGLE_API_SCOPES, state: nonce, login_hint: email });
+  if(!isTrial) params.set('prompt', 'none'); // never a question: either a new permission or straight back
+  const url = 'https://accounts.google.com/o/oauth2/v2/auth?' + params;
+  if(isTrial) location.assign(url); else location.replace(url);
+  return true;
+}
+// Back from Google, or opened normally. Runs before anything else reads the address.
+let googleTrialResult = null; // 'ok' | 'failed'
+(function finishGoogleTrip(){
+  const trip = readLocal('googleRenewTrip');
+  const answer = new URLSearchParams(location.hash.slice(1));
+  const fromGoogle = answer.has('state') && (answer.has('access_token') || answer.has('error'));
+  if(fromGoogle) history.replaceState(null, '', location.pathname + location.search); // the permission must not stay in the address
+  if(!trip) return;
+  writeLocal('googleRenewTrip', null);
+  writeLocal('googleRenewLast', Date.now());
+  const answered = fromGoogle && answer.get('state') === trip.nonce;
+  if(answered && answer.get('access_token')){
+    writeLocal('googleToken', { token: answer.get('access_token'), at: Date.now(), email: trip.email });
+    if(trip.isTrial){ writeLocal('googleAutoRenew', trip.email); googleTrialResult = 'ok'; }
+    return;
+  }
+  if(trip.isTrial) googleTrialResult = 'failed';
+  // Never came back from Google (its error page, for example): stop trying on this device.
+  else if(!answered) writeLocal('googleAutoRenew', null);
+})();
+// True when the page is on its way to Google.
+function renewByRedirect(email){
+  if(!email || readLocal('googleAutoRenew') !== email || !navigator.onLine) return false;
+  if(googleAccessToken && Date.now() - googleAccessTokenObtainedAt < 50*60*1000) return false;
+  if(Date.now() - (readLocal('googleRenewLast') || 0) < AUTO_RENEW_PAUSE_MS) return false; // Google just said no
+  return goToGoogleForToken(email, false);
+}
+function autoRenewSettingsHtml(){
+  const on = readLocal('googleAutoRenew') === currentUser.email;
+  const address = location.origin + '/';
+  return `
+    <div class="settings-section" id="autoRenewSection">
+      <h3>🔄 Takvim iznini kendiliğinden yenile</h3>
+      <p>Google izni bir saatte doluyor. Bu ayar açıkken program açılışta kısa bir an Google'a gidip kendiliğinden döner, dokunman gerekmez. Bu cihaz için geçerlidir.</p>
+      ${googleTrialResult === 'failed' ? '<p class="auto-renew-failed">Deneme tamamlanmadı, ayar kapalı kaldı. Aşağıdaki adresi kontrol edip yeniden dene.</p>' : ''}
+      ${on ? `<p><strong>Açık.</strong></p><button class="settings-btn" id="autoRenewOffBtn" type="button">Kapat</button>` : `
+      <p>Önce bir kez, Google Cloud'da bu adresin izinli dönüş adreslerine eklenmesi gerekir: <strong>${escapeHtml(address)}</strong></p>
+      <button class="settings-btn" id="autoRenewTryBtn" type="button">Dene ve aç</button>`}
+    </div>`;
+}
+function wireAutoRenewSettings(){
+  const tryBtn = document.getElementById('autoRenewTryBtn'), offBtn = document.getElementById('autoRenewOffBtn');
+  if(tryBtn) tryBtn.addEventListener('click', ()=>{
+    if(!confirm('Google sayfası açılacak ve kendiliğinden geri dönecek. Hata sayfası görürsen geri tuşuyla ya da adresi yeniden açarak dön, bir şey bozulmaz.')) return;
+    if(!goToGoogleForToken(currentUser.email, true)) alert('Bu tarayıcı ayarı saklamaya izin vermiyor (gizli pencere olabilir).');
+  });
+  if(offBtn) offBtn.addEventListener('click', ()=>{ writeLocal('googleAutoRenew', null); renderSettingsPage(); });
+}
+
 let gisErrorHandler = null;
 let lastGisError = null;
 initGisTokenClient();
@@ -3145,6 +3215,10 @@ function startAuthListener(){
       showingDenied = false;
       currentUser = user;
       if(!googleAccessToken) restoreGoogleAccessToken(user.email);
+      if(!hasLoadedOnce && renewByRedirect(user.email)){
+        setupBoxContent.innerHTML = '<p>Google bağlantısı yenileniyor…</p>';
+        return;
+      }
       hasLoadedOnce = false;
       if(unsubscribeSnapshot){ unsubscribeSnapshot(); unsubscribeSnapshot = null; }
       subscribeToData();
@@ -3260,6 +3334,8 @@ function proceedToApp(){
   saveBackupSnapshot(state);
   resetInactivityTimer();
   render();
+  if(googleTrialResult === 'ok') showToast('Takvim izni artık kendiliğinden yenilenecek.');
+  if(googleTrialResult === 'failed') document.getElementById('settingsNavBtn').click();
   loadPracticeSharedForNotifications();
   if(practicePollTimer) clearInterval(practicePollTimer);
   practicePollTimer = setInterval(loadPracticeSharedForNotifications, 3 * 60 * 1000); // her 3 dakikada bir yeni bildirim var mı kontrol et
@@ -11964,6 +12040,7 @@ function renderSettingsPage(){
     </div>
 
 
+    ${autoRenewSettingsHtml()}
     ${extraCalendarsSettingsHtml()}
     ${formsSettingsHtml()}
 
@@ -12056,6 +12133,7 @@ function renderSettingsPage(){
     state.calendarPrefs.weekStartsMonday = (ev.target.value === 'monday');
     saveState();
   });
+  wireAutoRenewSettings();
   document.getElementById('settingsTimeFormatSelect').addEventListener('change', (ev)=>{
     if(!state.calendarPrefs) state.calendarPrefs = { weekStartsMonday: true, use24HourTime: false };
     state.calendarPrefs.use24HourTime = (ev.target.value === '24');
@@ -12211,6 +12289,7 @@ document.addEventListener('click', (ev)=>{
 function onReturnToApp(){
   if(document.hidden || !currentUser) return;
   const away = Date.now() - lastRefreshAt;
+  if(away > 60000 && mainView === 'home' && !pageIsBusy() && renewByRedirect(currentUser.email)) return;
   if(away > 60000 || calendarSync.failed) refreshApp();
   if(away > 10 * 60000) reloadIfNewVersion();
 }
