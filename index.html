@@ -686,34 +686,6 @@
   }
   .practice-stat-num{font-size:22px; font-weight:700; color:var(--ink); font-family:'Fraunces',serif;}
   .practice-stat-label{font-size:11.5px; color:var(--muted); margin-top:4px;}
-  .practice-note-row{
-    display:flex;
-    align-items:flex-start;
-    gap:10px;
-    padding:10px 0;
-    border-bottom:1px dashed var(--card-line);
-  }
-  .practice-note-row:last-child{border-bottom:none;}
-  .practice-note-text{flex:1; font-size:13.5px; color:var(--ink); line-height:1.5;}
-  .practice-note-meta{font-size:11px; color:var(--muted); white-space:nowrap; margin-top:2px;}
-  .practice-note-del{background:none; border:none; color:var(--muted); cursor:pointer; font-size:12px; flex-shrink:0;}
-  .practice-note-del:hover{color:var(--red);}
-  .practice-note-edit-btn{background:none; border:none; color:var(--muted); cursor:pointer; font-size:12px; flex-shrink:0;}
-  .practice-note-edit-btn:hover{color:var(--ink);}
-  .practice-note-editing{background:var(--paper); border-radius:8px; padding:10px;}
-  .practice-note-edit-form{width:100%; display:flex; flex-direction:column; gap:8px;}
-  .practice-note-edit-text{
-    width:100%;
-    min-height:70px;
-    font-family:inherit;
-    font-size:13.5px;
-    padding:9px 10px;
-    border:1px solid var(--card-line);
-    border-radius:6px;
-    background:#fdfcfd;
-    color:var(--ink);
-    resize:vertical;
-  }
   .practice-activity-row{font-size:12.5px; color:var(--muted); padding:6px 0; border-bottom:1px dashed var(--card-line); display:flex; align-items:center; gap:8px;}
   .practice-activity-row:last-child{border-bottom:none;}
   .practice-activity-time{font-weight:600; color:var(--ink); flex-shrink:0;}
@@ -1126,7 +1098,7 @@
   #homeNavBtn:hover, #practiceNavBtn:hover, #invoicesNavBtn:hover{background:rgba(255,255,255,0.55);}
   #homeNavBtn.active, #practiceNavBtn.active, #invoicesNavBtn.active{background:var(--highlight); border-color:var(--highlight-line);}
 
-  .nav-svg, .nav-count, #calendarNavBtn, #tasksNavBtn, #clientsNavBtn{display:none;}
+  .nav-svg, .nav-count, #calendarNavBtn, #tasksNavBtn, #clientsNavBtn, #moreNavBtn, #moreMenuLinks{display:none;}
   #clientListPane{display:contents;}
 
   .home-sort-row{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); margin-bottom:18px;}
@@ -2422,11 +2394,8 @@
   .nl-mday .nl-event-time{font-size:11.5px;}
   .nl-mday .nl-event-name{display:block; white-space:nowrap; text-overflow:ellipsis;}
   .nl-more{padding-left:5px; font-size:11.5px; color:var(--muted);}
-  .nl-calendar .home-new-appt-btn{width:auto; margin-bottom:8px;}
-
-  .practice-tasks-moved{display:none;}
-  .layout-new .practice-tasks-section{display:none;}
-  .layout-new .practice-tasks-moved{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:14px;}
+  .nl-calendar .home-new-appt-btn{width:auto; margin:4px auto 10px;}
+  .nl-calendar .cal-day-empty{text-align:center;}
 
   .layout-new #sidebar .nav-count:not(:empty){display:block; margin-left:auto; min-width:21px; padding:1px 6px; border-radius:11px; background:var(--red); color:#fff; font-size:12px; font-weight:600; text-align:center;}
   .layout-new #sidebar #clientListPane{display:none;}
@@ -2446,10 +2415,18 @@
   .layout-new #main .search-empty, .layout-new #main .sidebar-empty{padding:28px 18px;}
   .client-last{flex-shrink:0; font-size:13px; color:var(--muted);}
   @media (min-width: 769px){
+    .layout-new #sidebar .nav-row #moreNavBtn{display:none;}
     .layout-new .back-to-list{display:none;}
     .layout-new.on-detail .back-to-list{display:flex;}
     .client-last:not(:has(+ .client-missing)){margin-right:76px;}
   }
+
+  .layout-new #sidebar .nav-row #invoicesNavBtn{display:none;}
+  .nl-subtabs{display:flex; gap:26px; margin:16px 0 20px; border-bottom:1px solid var(--highlight-line); overflow-x:auto;}
+  .nl-subtabs button{flex-shrink:0; margin-bottom:0; padding:9px 1px; border:none; border-bottom:3px solid transparent; background:none; color:var(--muted); font-family:inherit; font-size:15px; font-weight:500; cursor:pointer;}
+  .nl-subtabs button:hover{color:var(--ink);}
+  .nl-subtabs button.active{border-bottom-color:var(--green); color:var(--ink); font-weight:600;}
+  .nl-practice-stats > p:first-child{margin-top:0 !important;}
 
   .nl-tasks{max-width:980px;}
   .nl-tasks .todo-add-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)) auto; gap:8px;}
@@ -2465,18 +2442,37 @@
   .nl-group h3{margin:20px 0 4px; font-family:'IBM Plex Sans',sans-serif; font-size:14px; font-weight:600;}
   .nl-group h3 span{margin-left:4px; color:var(--muted); font-weight:500;}
   .nl-group.late h3{color:#a63f51;}
-  .nl-group .home-task-row{margin:0; padding:10px 4px; border:none; border-top:1px solid var(--card-line); border-radius:0; background:none;}
-  .nl-group .home-task-row:hover{background:var(--paper);}
-  .nl-group .home-task-row[data-id] .home-task-meta::before{content:'Yönetim'; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, var(--grad-start), var(--grad-end)); font-size:12px; font-weight:600;}
-  .nl-done-toggle{display:block; width:100%; margin-top:18px; padding:12px 4px 4px; border:none; border-top:1px solid var(--card-line); background:none; color:var(--muted); font-family:inherit; font-size:13.5px; font-weight:600; text-align:left; cursor:pointer;}
+  .nl-tasks{padding:0; border:none; background:none;}
+  .nl-group h3{margin-bottom:8px;}
+  .nl-task{display:flex; align-items:center; gap:12px; margin-bottom:6px; padding:0 14px; background:var(--card); border:1px solid var(--card-line); border-radius:8px;}
+  .nl-task:hover{border-color:var(--highlight-line);}
+  .nl-task input[type="checkbox"].nl-mini-check, .nl-task input.practice-task-check, .nl-task input.home-task-check, .nl-mini input{appearance:none; -webkit-appearance:none; flex-shrink:0; width:21px; height:21px; margin:0; border:1.8px solid #7f858f; border-radius:50%; background:var(--card); cursor:pointer;}
+  .nl-task input[type="checkbox"].nl-mini-check:checked, .nl-task input.practice-task-check:checked, .nl-task input.home-task-check:checked, .nl-mini input:checked{border-color:var(--green); background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat;}
+  .nl-task input[type="checkbox"]:hover, .nl-mini input:hover{border-color:var(--green);}
+  .nl-task-main{flex:1; min-width:0; padding:10px 0; border:none; background:none; color:var(--ink); font-family:inherit; text-align:left; cursor:pointer;}
+  .nl-task-title{display:block; font-size:14.5px; line-height:1.35; overflow-wrap:anywhere;}
+  .nl-task.done .nl-task-title{text-decoration:line-through; color:var(--muted);}
+  .nl-task-meta{display:flex; flex-wrap:wrap; align-items:center; margin-top:3px; font-size:12.5px; color:var(--muted);}
+  .nl-task-meta > span{display:inline-flex; align-items:center; gap:4px;}
+  .nl-task-meta > span + span::before{content:'•'; margin:0 4px 0 8px; color:var(--muted);}
+  .nl-task-meta .late{color:#a63f51; font-weight:600;}
+  .nl-task-meta svg{width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:2;}
+  .nl-task-star{flex-shrink:0; margin-right:-8px; padding:9px 8px; border:none; background:none; cursor:pointer; line-height:0;}
+  .nl-task-star svg{width:20px; height:20px; fill:none; stroke:#7f858f; stroke-width:1.6; stroke-linejoin:round;}
+  .nl-task-star.on svg{fill:#e8a94b; stroke:#c98a2b;}
+  .nl-task.open{display:block; padding:6px 14px 10px; border-color:var(--highlight-line); box-shadow:0 2px 10px rgba(43,45,51,.07);}
+  .nl-task.open .home-task-row{margin:0; padding:6px 0; border:none; background:none;}
+  .nl-task.open .task-extras-toggle{display:none;}
+  .nl-task-close{display:block; margin-left:auto;}
+  .nl-task .home-task-row[data-id] .home-task-meta::before{content:'Yönetim'; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, var(--grad-start), var(--grad-end)); font-size:12px; font-weight:600;}
+  .nl-done-toggle{display:block; width:100%; margin:18px 0 8px; padding:8px 4px; border:none; background:none; color:var(--muted); font-family:inherit; font-size:13.5px; font-weight:600; text-align:left; cursor:pointer;}
 
-  .nl-mini{display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid var(--card-line);}
-  .nl-mini input{width:17px; height:17px; margin:0; flex-shrink:0; accent-color:var(--green);}
+  .nl-mini{display:flex; align-items:center; gap:10px; margin-bottom:6px; padding:8px 11px; border:1px solid var(--card-line); border-radius:8px;}
   .nl-mini-title{flex:1; min-width:0; padding:0; border:none; background:none; color:var(--ink); font-family:inherit; font-size:14px; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer;}
   .nl-mini-title:hover{text-decoration:underline;}
   .nl-mini-when{flex-shrink:0; font-size:12.5px; color:var(--muted);}
   .nl-mini-when.late{color:#a63f51; font-weight:600;}
-  .nl-mini-all{display:block; width:100%; margin-top:4px; padding-top:11px; border-top:1px solid var(--card-line); text-align:left;}
+  .nl-mini-all{display:block; width:100%; margin-top:4px; padding-top:7px; text-align:left;}
 
   .nl-missing{width:100%; border-collapse:collapse;}
   .nl-missing th{padding:0 6px 8px 0; text-align:left; font-size:12.5px; font-weight:500; color:var(--muted);}
@@ -2498,17 +2494,28 @@
     .nl-home{grid-template-columns:minmax(0,1fr);}
   }
   @media (max-width: 768px){
-    /* Phone: settings/notifications on top, the page, and the menu as a bottom bar. */
+    /* Phone: brand colours behind the whole screen, the menu as a bottom bar, the rest in a sheet above it. */
+    .layout-new{--muted:#5a5e67;}
+    .layout-new #appShell{background:linear-gradient(165deg, var(--grad-start) 0%, var(--grad-end) 100%);}
+    .layout-new #main{background:none; padding-top:max(20px, env(safe-area-inset-top));}
     body.layout-new #sidebar{display:contents;}
     .layout-new #sidebar .brand, .layout-new #fileStatus{display:none;}
     body.layout-new #main{display:block; order:1;}
-    .layout-new #sidebarFooter{order:0; margin:0; padding:8px 14px; padding-top:max(8px, env(safe-area-inset-top)); border-top:none; border-bottom:1px solid var(--card-line); background:linear-gradient(165deg, var(--grad-start), var(--grad-end));}
-    .layout-new .footer-btn-row #settingsNavBtn{flex:none; width:auto; margin-right:auto;}
-    .layout-new #notifPanel{top:100%; bottom:auto; left:auto; right:14px;}
-    .layout-new #sidebar .nav-row{order:2; flex-direction:row; gap:0; padding:5px 4px; padding-bottom:max(5px, env(safe-area-inset-bottom)); border-top:1px solid var(--card-line); background:var(--card);}
+    .layout-new #sidebarFooter{display:none; position:fixed; z-index:70; left:10px; right:10px; bottom:calc(72px + env(safe-area-inset-bottom)); margin:0; padding:12px; border:1px solid var(--card-line); border-radius:16px; background:var(--card); box-shadow:0 10px 34px rgba(43,45,51,.22);}
+    .layout-new.more-open #sidebarFooter{display:flex;}
+    .layout-new.more-open #main::after{content:''; position:fixed; inset:0; z-index:60; background:rgba(43,45,51,.28);}
+    .layout-new.more-open #sidebar .nav-row{z-index:70;}
+    .layout-new #moreMenuLinks{display:grid;}
+    .layout-new #moreMenuLinks button, .layout-new .footer-btn-row button{min-height:46px; border:1px solid var(--card-line); border-radius:10px; background:var(--paper); color:var(--ink); font-family:inherit; font-size:14.5px; font-weight:500; cursor:pointer;}
+    .layout-new .footer-btn-row{gap:8px;}
+    .layout-new .footer-btn-row #notifBellBtn, .layout-new .footer-btn-row #refreshAppBtn{min-width:54px; font-size:17px;}
+    .layout-new #notifPanel{left:0; right:0; bottom:0; width:auto; max-height:60vh;}
+    .layout-new #sidebar .nav-row #practiceNavBtn{display:none;}
+    .layout-new #sidebar .nav-row #moreNavBtn{display:flex;}
+    .layout-new #sidebar .nav-row{order:2; flex-direction:row; gap:0; padding:5px 4px; padding-bottom:max(5px, env(safe-area-inset-bottom)); border-top:1px solid var(--highlight-line); background:rgba(255,255,255,.72); position:relative;}
     .layout-new #sidebar .nav-row button{position:relative; flex:1 1 0; flex-direction:column; justify-content:center; gap:3px; padding:6px 0;}
     .layout-new #sidebar .nav-row button.active{background:var(--highlight);}
-    .layout-new #sidebar .nav-row .nav-label{font-size:10px; letter-spacing:-.1px;}
+    .layout-new #sidebar .nav-row .nav-label{font-size:11px;}
     .layout-new #sidebar .nav-count:not(:empty){position:absolute; top:1px; left:calc(50% + 5px); min-width:16px; margin:0; padding:0 4px; font-size:10px; line-height:16px;}
     .layout-new .back-to-list{display:none;}
     .layout-new.on-detail .back-to-list{display:flex;}
@@ -2522,6 +2529,14 @@
     .nl-head-actions{margin-left:0;}
     .layout-new .inline-note-input{min-width:0; width:0;}
     .nl-card{padding:14px;}
+    .nl-tasks{padding:0;}
+    .nl-subtabs{gap:0; justify-content:space-between;}
+    .nl-subtabs button{font-size:14px;}
+    .nl-calendar .cal-view-controls{flex-direction:column; align-items:stretch;}
+    .nl-calendar .cal-gran-btn{flex:1;}
+    .nl-calendar .cal-nav-row{justify-content:center;}
+    .nl-calendar .cal-nav-label{flex:0 1 auto; min-width:190px;}
+    .nl-calendar .cal-day-event-time{width:auto; min-width:68px; white-space:nowrap;}
     .nl-home .nl-card{display:none;}
     .nl-tasks .todo-add-row .home-todo-text{grid-column:1 / 3;}
     .nl-tasks .todo-add-row .home-todo-add-btn{grid-column:3;}
@@ -2591,6 +2606,7 @@
       <button id="tasksNavBtn" type="button" title="Yapılacaklar"><span class="nav-icon">✅</span><svg class="nav-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="m16 9-5.5 5.5L8 12" /> </svg><span class="nav-label">Yapılacaklar</span><span class="nav-count" id="tasksNavCount"></span></button>
       <button id="practiceNavBtn" type="button" title="Yönetim"><span class="nav-icon">🏢</span><svg class="nav-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /> </svg><span class="nav-label">Yönetim</span></button>
       <button id="invoicesNavBtn" type="button" title="Faturalar"><span class="nav-icon">🧾</span><svg class="nav-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 16H8" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /> </svg><span class="nav-label">Faturalar</span></button>
+      <button id="moreNavBtn" type="button" title="Menü" aria-expanded="false" aria-controls="sidebarFooter"><svg class="nav-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg><span class="nav-label">Menü</span><span class="nav-count" id="moreNavCount"></span></button>
     </div>
     <div id="clientListPane">
     <div class="sidebar-list-toggle">
@@ -2633,6 +2649,9 @@
     </div>
     <div id="sidebarFooter">
       <div id="fileStatus"></div>
+      <div id="moreMenuLinks">
+        <button type="button" data-nav="practiceNavBtn">🏢 Yönetim</button>
+      </div>
       <div class="footer-btn-row">
         <button id="settingsNavBtn" type="button">⚙️ Ayarlar</button>
         <button id="notifBellBtn" type="button" title="Bildirimler">🔔<span id="notifBellBadge" style="display:none;"></span></button>
@@ -4255,8 +4274,9 @@ function renderSidebar(){
   document.getElementById('calendarNavBtn').classList.toggle('active', mainView==='calendar');
   document.getElementById('tasksNavBtn').classList.toggle('active', mainView==='tasks');
   document.getElementById('clientsNavBtn').classList.toggle('active', ['clients','client','prospect'].includes(mainView));
+  document.getElementById('moreNavBtn').classList.toggle('active', ['practice','invoices','settings'].includes(mainView));
   updateNavCounts();
-  document.getElementById('practiceNavBtn').classList.toggle('active', !isMobileBrowsingList && mainView==='practice');
+  document.getElementById('practiceNavBtn').classList.toggle('active', !isMobileBrowsingList && (mainView==='practice' || (isNewLayout() && mainView==='invoices')));
   document.getElementById('invoicesNavBtn').classList.toggle('active', !isMobileBrowsingList && mainView==='invoices');
 
   document.getElementById('clientsListToggleBtn').classList.toggle('active', sidebarListMode==='clients');
@@ -7628,7 +7648,23 @@ document.getElementById('homeNavBtn').addEventListener('click', ()=>{
   });
 });
 
+// Phone, new layout: Yönetim, Ayarlar, notifications and refresh open from "Menü" in the bottom bar.
+function setMoreMenuOpen(open){
+  document.body.classList.toggle('more-open', open);
+  document.getElementById('moreNavBtn').setAttribute('aria-expanded', String(open));
+}
+document.getElementById('moreNavBtn').addEventListener('click', ()=> setMoreMenuOpen(!document.body.classList.contains('more-open')));
+document.querySelectorAll('#moreMenuLinks button').forEach(btn=> btn.addEventListener('click', ()=> document.getElementById(btn.dataset.nav).click()));
+document.addEventListener('click', (ev)=>{
+  if(!document.body.classList.contains('more-open') || ev.target.closest('#moreNavBtn')) return;
+  // The notification list opens from inside the menu, so those clicks keep it open.
+  if(ev.target.closest('#sidebarFooter') && !ev.target.closest('#moreMenuLinks button, #settingsNavBtn')) return;
+  setMoreMenuOpen(false);
+});
+document.addEventListener('keydown', (ev)=>{ if(ev.key === 'Escape') setMoreMenuOpen(false); });
+
 document.getElementById('practiceNavBtn').addEventListener('click', ()=>{
+  practiceTab = 'tasks';
   mainView = 'practice';
   document.body.classList.add('mobile-detail');
   render();
@@ -7714,8 +7750,7 @@ let practiceTaskAssigneeFilter = 'all';
 let practiceTaskSortMode = 'due';
 let practiceDoneCollapsed = true;
 let editingPracticeTaskId = null;
-let editingPracticeNoteId = null;
-let practiceSectionCollapsed = { tasks:false, notes:false, stats:false, activity:true, owed:false, provider:false, ifhpNumbers:false };
+let practiceSectionCollapsed = { tasks:false, stats:false, activity:true, owed:false, provider:false, ifhpNumbers:null };
 
 function currentPersonId(){
   if(!currentUser) return null;
@@ -10033,6 +10068,7 @@ function updateNotificationBell(){
   const badge = document.getElementById('notifBellBadge');
   if(!badge) return;
   const unread = myNotifications().filter(n=>!n.read).length;
+  document.getElementById('moreNavCount').textContent = unread ? (unread > 9 ? '9+' : unread) : '';
   if(unread > 0){
     badge.textContent = unread > 9 ? '9+' : String(unread);
     badge.style.display = 'flex';
@@ -10588,40 +10624,16 @@ function practiceTaskRowHtml(t){
   </div>`;
 }
 
-function practiceNoteRowHtml(n){
-  if(n.id === editingPracticeNoteId){
-    return `
-    <div class="practice-note-row practice-note-editing" data-id="${n.id}">
-      <div class="practice-note-edit-form">
-        <textarea class="practice-note-edit-text">${escapeHtml(n.text)}</textarea>
-        <div class="practice-task-edit-actions">
-          <button class="practice-note-save-btn" type="button">Kaydet</button>
-          <button class="practice-note-cancel-btn" type="button">Vazgeç</button>
-        </div>
-      </div>
-    </div>`;
-  }
-  return `
-  <div class="practice-note-row" data-id="${n.id}">
-    <div class="practice-note-text">${escapeHtml(n.text)}</div>
-    <div class="practice-note-meta">${personLabel(n.author)} · ${formatBackupTime(n.createdAt)}</div>
-    <button class="practice-note-edit-btn" title="Düzenle">✏️</button>
-    <button class="practice-note-del" title="Sil">✕</button>
-  </div>`;
-}
-
 function practiceActivityRowHtml(a){
   return `<div class="practice-activity-row" data-id="${a.id}"><span class="practice-activity-time">${formatBackupTime(a.at)}</span> — ${escapeHtml(a.text)}<button class="practice-activity-del" title="Sil">✕</button></div>`;
 }
 
 async function renderPracticePage(){
   editingPracticeTaskId = null;
-  editingPracticeNoteId = null;
   const main = document.getElementById('main');
   main.innerHTML = `
     <button class="back-to-list" id="backToListBtn">← Danışanlar</button>
-    <div id="clientHeader"><h2>🏢 Yönetim</h2></div>
-    <div id="clientSub">İki Therapy ekip yönetim alanı — görev takibi, ortak duyurular ve performans özeti.</div>
+    ${practiceHeaderHtml('🏢 Yönetim', 'İki Therapy ekip yönetim alanı — görev takibi ve performans özeti.')}
     <div id="practiceLoadingBox" class="settings-section">Yükleniyor…</div>
   `;
   document.getElementById('backToListBtn').addEventListener('click', ()=>{
@@ -10640,7 +10652,78 @@ async function renderPracticePage(){
   renderPracticeContent();
 }
 
+function practiceStatsBodyHtml(){
+  return `        <p style="font-size:12.5px; color:var(--muted); margin:-6px 0 14px; line-height:1.5;">Her hesap kendi danışan verisinden özet sayılar hesaplayıp buraya paylaşır — ham danışan kayıtları birbirinize açılmıyor, sadece bu özet rakamlar.</p>
+        <div class="practice-stats-filter">
+          <button class="practice-stats-filter-btn ${practiceStatsFilter==='toplam'?'active':''}" data-filter="toplam">Toplam</button>
+          <button class="practice-stats-filter-btn ${practiceStatsFilter==='kubilay'?'active':''}" data-filter="kubilay">Kubilay</button>
+          <button class="practice-stats-filter-btn ${practiceStatsFilter==='duygu'?'active':''}" data-filter="duygu">Duygu</button>
+        </div>
+        ${practiceStatsHtml()}
+        <div class="revenue-chart-block">
+          <h4 class="revenue-chart-title">📈 Son 12 Ay Gelir (${practiceStatsFilter==='toplam'?'toplam':practiceStatsFilter==='kubilay'?'Kubilay':'Duygu'})</h4>
+          ${revenueChartSvg(practiceStatsFilter)}
+        </div>
+        <div class="revenue-chart-block">
+          <h4 class="revenue-chart-title">🚫 Son 12 Ay Gelmedi Oranı (${practiceStatsFilter==='toplam'?'toplam':practiceStatsFilter==='kubilay'?'Kubilay':'Duygu'})</h4>
+          ${noShowChartSvg(practiceStatsFilter)}
+        </div>
+        <div class="revenue-chart-block">
+          <h4 class="revenue-chart-title">⏱ Son 12 Ay Geç Değişiklik — son 24 saatte iptal / erteleme (${practiceStatsFilter==='toplam'?'toplam':practiceStatsFilter==='kubilay'?'Kubilay':'Duygu'})</h4>
+          ${lateChangeChartSvg(practiceStatsFilter)}
+        </div>
+`;
+}
+
+function practiceActivityListHtml(){
+  return `        <div id="practiceActivityList">
+          ${(practiceState.activity||[]).length ? practiceState.activity.map(practiceActivityRowHtml).join('') : '<div class="todo-empty">Henüz işlem yok.</div>'}
+        </div>
+`;
+}
+
+// New layout: one "Yönetim" menu entry with tabs. Faturalar keeps its own mainView and renderer behind its tab.
+let practiceTab = 'tasks';
+
+function practiceHeaderHtml(title, subtitle){
+  if(!isNewLayout()) return `<div id="clientHeader"><h2>${title}</h2></div>
+    <div id="clientSub">${subtitle}</div>`;
+  const current = mainView === 'invoices' ? 'invoices' : practiceTab;
+  return `<div id="clientHeader"><h2>Yönetim</h2></div>
+    <nav class="nl-subtabs" aria-label="Yönetim bölümleri">${[['tasks','Yapılacaklar'],['stats','İstatistikler'],['invoices','Faturalar'],['activity','Geçmiş']].map(([id,label])=> `<button type="button" data-practice-tab="${id}" ${current === id ? 'class="active" aria-current="page"' : ''}>${label}</button>`).join('')}</nav>`;
+}
+
+document.addEventListener('click', (ev)=>{
+  const btn = ev.target.closest && ev.target.closest('[data-practice-tab]');
+  if(!btn) return;
+  const tab = btn.getAttribute('data-practice-tab');
+  if(tab === 'invoices'){
+    mainView = 'invoices';
+    render();
+    return;
+  }
+  practiceTab = tab;
+  mainView = 'practice';
+  if(practiceState) renderPracticeContent(); // already loaded: switch without the loading screen
+  else render();
+});
+
+function renderPracticeTab(){
+  const body = practiceTab === 'stats'
+    ? `<div class="settings-section nl-practice-stats">${practiceStatsBodyHtml()}</div>`
+    : practiceTab === 'activity'
+    ? `<div class="settings-section"><div class="nl-card-head"><h3>İşlem geçmişi</h3>${(practiceState.activity||[]).length ? `<button class="practice-activity-clear-btn" type="button">Tümünü Temizle</button>` : ''}</div>${practiceActivityListHtml()}</div>`
+    : taskPageHtml(true);
+  document.getElementById('main').innerHTML = `<button class="back-to-list" id="backToListBtn">← Danışanlar</button>${practiceHeaderHtml()}${body}`;
+  wirePracticePage();
+  if(practiceTab === 'tasks') wireTaskPage();
+}
+
 function renderPracticeContent(){
+  if(isNewLayout()){
+    renderPracticeTab();
+    return;
+  }
   const main = document.getElementById('main');
   const allTasks = practiceState.tasks || [];
   const filteredTasks = practiceTaskAssigneeFilter === 'all' ? allTasks : allTasks.filter(t=>{
@@ -10652,18 +10735,12 @@ function renderPracticeContent(){
     return (a.dueDate||'9999').localeCompare(b.dueDate||'9999');
   });
   const doneTasks = filteredTasks.filter(t=>t.done);
-  const notesSorted = (practiceState.notes||[]).slice().sort((a,b)=>b.createdAt-a.createdAt);
 
   main.innerHTML = `
     <button class="back-to-list" id="backToListBtn">← Danışanlar</button>
-    <div id="clientHeader"><h2>🏢 Yönetim</h2></div>
-    <div id="clientSub">İki Therapy ekip yönetim alanı — görev takibi, ortak duyurular ve performans özeti.</div>
+    ${practiceHeaderHtml('🏢 Yönetim', 'İki Therapy ekip yönetim alanı — görev takibi ve performans özeti.')}
 
-    <div class="settings-section practice-tasks-moved">
-      <span>Yönetim işleri artık Yapılacaklar listesinde.</span>
-      <button type="button" class="settings-btn" id="practiceOpenTasksBtn">Yapılacaklar'ı aç</button>
-    </div>
-    <div class="settings-section practice-tasks-section">
+    <div class="settings-section">
       <h3 class="practice-section-toggle" data-section="tasks">
         <span>📋 İşler</span>
         <span class="practice-section-arrow">${practiceSectionCollapsed.tasks ? '▸' : '▾'}</span>
@@ -10708,47 +10785,12 @@ function renderPracticeContent(){
     </div>
 
     <div class="settings-section">
-      <h3 class="practice-section-toggle" data-section="notes">
-        <span>📌 Ortak Pano</span>
-        <span class="practice-section-arrow">${practiceSectionCollapsed.notes ? '▸' : '▾'}</span>
-      </h3>
-      <div class="practice-section-body ${practiceSectionCollapsed.notes ? 'collapsed' : ''}">
-        <div class="todo-add-row">
-          <input type="text" class="practice-note-text" placeholder="Not / duyuru ekle…" style="flex:1 1 100%;">
-          <button class="practice-note-add-btn" type="button">Ekle</button>
-        </div>
-        <div id="practiceNoteList">
-          ${notesSorted.length ? notesSorted.map(practiceNoteRowHtml).join('') : '<div class="todo-empty">Henüz not yok.</div>'}
-        </div>
-      </div>
-    </div>
-
-    <div class="settings-section">
       <h3 class="practice-section-toggle" data-section="stats">
         <span>📊 İstatistikler</span>
         <span class="practice-section-arrow">${practiceSectionCollapsed.stats ? '▸' : '▾'}</span>
       </h3>
       <div class="practice-section-body ${practiceSectionCollapsed.stats ? 'collapsed' : ''}">
-        <p style="font-size:12.5px; color:var(--muted); margin:-6px 0 14px; line-height:1.5;">Her hesap kendi danışan verisinden özet sayılar hesaplayıp buraya paylaşır — ham danışan kayıtları birbirinize açılmıyor, sadece bu özet rakamlar.</p>
-        <div class="practice-stats-filter">
-          <button class="practice-stats-filter-btn ${practiceStatsFilter==='toplam'?'active':''}" data-filter="toplam">Toplam</button>
-          <button class="practice-stats-filter-btn ${practiceStatsFilter==='kubilay'?'active':''}" data-filter="kubilay">Kubilay</button>
-          <button class="practice-stats-filter-btn ${practiceStatsFilter==='duygu'?'active':''}" data-filter="duygu">Duygu</button>
-        </div>
-        ${practiceStatsHtml()}
-        <div class="revenue-chart-block">
-          <h4 class="revenue-chart-title">📈 Son 12 Ay Gelir (${practiceStatsFilter==='toplam'?'toplam':practiceStatsFilter==='kubilay'?'Kubilay':'Duygu'})</h4>
-          ${revenueChartSvg(practiceStatsFilter)}
-        </div>
-        <div class="revenue-chart-block">
-          <h4 class="revenue-chart-title">🚫 Son 12 Ay Gelmedi Oranı (${practiceStatsFilter==='toplam'?'toplam':practiceStatsFilter==='kubilay'?'Kubilay':'Duygu'})</h4>
-          ${noShowChartSvg(practiceStatsFilter)}
-        </div>
-        <div class="revenue-chart-block">
-          <h4 class="revenue-chart-title">⏱ Son 12 Ay Geç Değişiklik — son 24 saatte iptal / erteleme (${practiceStatsFilter==='toplam'?'toplam':practiceStatsFilter==='kubilay'?'Kubilay':'Duygu'})</h4>
-          ${lateChangeChartSvg(practiceStatsFilter)}
-        </div>
-      </div>
+${practiceStatsBodyHtml()}      </div>
     </div>
 
     <div class="settings-section">
@@ -10760,10 +10802,7 @@ function renderPracticeContent(){
         </span>
       </h3>
       <div class="practice-section-body ${practiceSectionCollapsed.activity ? 'collapsed' : ''}">
-        <div id="practiceActivityList">
-          ${(practiceState.activity||[]).length ? practiceState.activity.map(practiceActivityRowHtml).join('') : '<div class="todo-empty">Henüz işlem yok.</div>'}
-        </div>
-      </div>
+${practiceActivityListHtml()}      </div>
     </div>
   `;
   wirePracticePage();
@@ -10771,7 +10810,7 @@ function renderPracticeContent(){
 
 // Shared practice tasks are shown on the Yönetim page and, in the new layout, on Ana Sayfa and Yapılacaklar.
 function rerenderPracticeTasks(){
-  if(mainView === 'practice') renderPracticeContent();
+  if(mainView === 'practice' && !isNewLayout()) renderPracticeContent();
   else refreshHomePracticeTasks(true);
 }
 
@@ -10943,36 +10982,7 @@ function wirePracticeTasks(){
   });
 }
 
-function wirePracticePage(){
-  document.getElementById('backToListBtn').addEventListener('click', ()=>{
-    document.body.classList.remove('mobile-detail');
-  });
-
-  document.getElementById('practiceOpenTasksBtn').addEventListener('click', ()=>{ taskFilter = 'team'; mainView = 'tasks'; render(); });
-
-  document.querySelectorAll('.practice-section-toggle').forEach(header=>{
-    header.addEventListener('click', (ev)=>{
-      if(ev.target.closest('.practice-activity-clear-btn')) return; // don't toggle when clicking the clear button
-      const section = header.getAttribute('data-section');
-      practiceSectionCollapsed[section] = !practiceSectionCollapsed[section];
-      renderPracticeContent();
-    });
-  });
-
-  document.querySelectorAll('.practice-stats-filter-btn').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      practiceStatsFilter = btn.getAttribute('data-filter');
-      renderPracticeContent();
-    });
-  });
-
-  document.querySelectorAll('.practice-task-filter-btn').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      practiceTaskAssigneeFilter = btn.getAttribute('data-filter');
-      renderPracticeContent();
-    });
-  });
-
+function wireClassicPracticeTasks(){
   document.querySelector('.practice-task-sort-select').addEventListener('change', (ev)=>{
     practiceTaskSortMode = ev.target.value;
     renderPracticeContent();
@@ -11000,6 +11010,37 @@ function wirePracticePage(){
   });
 
   wirePracticeTasks();
+}
+
+function wirePracticePage(){
+  document.getElementById('backToListBtn').addEventListener('click', ()=>{
+    document.body.classList.remove('mobile-detail');
+  });
+
+  document.querySelectorAll('.practice-section-toggle').forEach(header=>{
+    header.addEventListener('click', (ev)=>{
+      if(ev.target.closest('.practice-activity-clear-btn')) return; // don't toggle when clicking the clear button
+      const section = header.getAttribute('data-section');
+      practiceSectionCollapsed[section] = !practiceSectionCollapsed[section];
+      renderPracticeContent();
+    });
+  });
+
+  document.querySelectorAll('.practice-stats-filter-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      practiceStatsFilter = btn.getAttribute('data-filter');
+      renderPracticeContent();
+    });
+  });
+
+  document.querySelectorAll('.practice-task-filter-btn[data-filter]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      practiceTaskAssigneeFilter = btn.getAttribute('data-filter');
+      renderPracticeContent();
+    });
+  });
+
+  if(document.querySelector('.practice-task-add-btn')) wireClassicPracticeTasks();
 
   document.querySelectorAll('.practice-activity-del').forEach(btn=>{
     btn.addEventListener('click', async (ev)=>{
@@ -11020,62 +11061,6 @@ function wirePracticePage(){
       renderPracticeContent();
     });
   }
-
-  document.querySelector('.practice-note-add-btn').addEventListener('click', async ()=>{
-    const input = document.querySelector('.practice-note-text');
-    const text = input.value.trim();
-    if(!text) return;
-    const me = currentPersonId();
-    if(!practiceState.notes) practiceState.notes = [];
-    practiceState.notes.push({ id: uid(), text, author: me, createdAt: Date.now() });
-    logPracticeActivity(`${personLabel(me)} panoya bir not ekledi.`);
-    const otherPersonId = me === 'kubilay' ? 'duygu' : 'kubilay';
-    pushInAppNotification(otherPersonId, `${personLabel(me)} panoya yeni bir not ekledi: "${text.slice(0,80)}"`, 'boardNote');
-    await savePracticeShared();
-    renderPracticeContent();
-  });
-
-  document.querySelectorAll('.practice-note-del').forEach(btn=>{
-    btn.addEventListener('click', async (ev)=>{
-      const row = ev.target.closest('[data-id]');
-      const id = row.getAttribute('data-id');
-      if(!confirm('Bu not silinsin mi?')) return;
-      practiceState.notes = (practiceState.notes||[]).filter(n=>n.id!==id);
-      await savePracticeShared();
-      renderPracticeContent();
-    });
-  });
-
-  document.querySelectorAll('.practice-note-edit-btn').forEach(btn=>{
-    btn.addEventListener('click', (ev)=>{
-      const row = ev.target.closest('[data-id]');
-      editingPracticeNoteId = row.getAttribute('data-id');
-      renderPracticeContent();
-    });
-  });
-
-  document.querySelectorAll('.practice-note-cancel-btn').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      editingPracticeNoteId = null;
-      renderPracticeContent();
-    });
-  });
-
-  document.querySelectorAll('.practice-note-save-btn').forEach(btn=>{
-    btn.addEventListener('click', async (ev)=>{
-      const row = ev.target.closest('[data-id]');
-      const id = row.getAttribute('data-id');
-      const note = (practiceState.notes||[]).find(n=>n.id===id);
-      if(!note) return;
-      const newText = row.querySelector('.practice-note-edit-text').value.trim();
-      if(!newText) return;
-      note.text = newText;
-      logPracticeActivity(`${personLabel(currentPersonId())} bir notu düzenledi.`);
-      editingPracticeNoteId = null;
-      await savePracticeShared();
-      renderPracticeContent();
-    });
-  });
 }
 
 /* ---------- Faturalar arşivi (also covers year-end CSV export) ---------- */
@@ -11259,6 +11244,7 @@ function reRenderPreservingFocus(inputId, renderFn){
 }
 
 function renderInvoicesPage(){
+  practiceSectionCollapsed.ifhpNumbers ??= isNewLayout(); // starts closed in the new layout
   backfillIfhpInvoiceNumbers();
   const main = document.getElementById('main');
   const allRows = collectInvoicedSessions();
@@ -11274,8 +11260,7 @@ function renderInvoicesPage(){
 
   main.innerHTML = `
     <button class="back-to-list" id="backToListBtn">← Danışanlar</button>
-    <div id="clientHeader"><h2>🧾 Faturalar</h2></div>
-    <div id="clientSub">Şimdiye kadar oluşturulan tüm fatura/makbuzların arşivi.</div>
+    ${practiceHeaderHtml('🧾 Faturalar', 'Şimdiye kadar oluşturulan tüm fatura/makbuzların arşivi.')}
 
     <div class="settings-section">
       <h3 class="practice-section-toggle" data-section="owed">
@@ -11545,7 +11530,7 @@ function renderSettingsPage(){
       <h3>🖥️ Görünüm</h3>
       <p>Bu seçim yalnızca senin hesabını etkiler. İstediğin zaman değiştirebilirsin, verilerin aynı kalır.</p>
       <div class="layout-options">
-        ${[['new','Yeni görünüm','Menü solda alt alta. Ana sayfada takvim, eksik işler ve bugünün işleri; Danışanlar, Takvim ve Yapılacaklar için ayrı sayfalar.'],
+        ${[['new','Yeni görünüm','Menü solda alt alta. Ana sayfada takvim, eksik işler ve bugünün işleri; Danışanlar, Takvim ve Yapılacaklar için ayrı sayfalar. Faturalar ve istatistikler Yönetim sayfasında.'],
            ['classic','Klasik görünüm','Uygulamanın önceki hali. Ana sayfada yapılacaklar ve takvim.']].map(([id,title,text])=>`
         <label class="layout-option"><input type="radio" name="layoutMode" value="${id}" ${(isNewLayout() ? 'new' : 'classic') === id ? 'checked' : ''}><span><strong>${title}</strong><small>${text}</small></span></label>`).join('')}
       </div>
@@ -12464,18 +12449,24 @@ function wireHomePage(){
 
 }
 
+// The same form and list sit on Yapılacaklar and on the Yönetim page.
+function rerenderTaskPage(){
+  if(mainView === 'practice') renderPracticeContent();
+  else renderHome();
+}
+
 function wireHomeTasks(){
   const homeDoneToggle = document.getElementById('homeDoneToggle');
   if(homeDoneToggle){
     homeDoneToggle.addEventListener('click', ()=>{
       homeDoneCollapsed = !homeDoneCollapsed;
-      renderHome();
+      rerenderTaskPage();
     });
   }
 
   document.getElementById('homeSortSelect').addEventListener('change', (ev)=>{
     homeSortMode = ev.target.value;
-    renderHome();
+    rerenderTaskPage();
   });
 
   wireHomeClientPicker();
@@ -12493,7 +12484,7 @@ function wireHomeTasks(){
       if(!practiceState){ alert('Yönetim işleri henüz yüklenmedi. Birazdan tekrar dene.'); return; }
       addPracticeTask({ title: text, assignedTo: destination.value, importance, dueDate, ...takeNewTaskExtras('home') });
       savePracticeShared();
-      renderHome();
+      rerenderTaskPage();
       return;
     }
     const newTodo = { id: uid(), text, importance, dueDate, done:false, doneAt:null, ...takeNewTaskExtras('home') };
@@ -12505,7 +12496,7 @@ function wireHomeTasks(){
       state.generalTodos.push(newTodo);
     }
     saveState();
-    renderHome();
+    rerenderTaskPage();
   });
 
   if(!isNewLayout()) wireOwnTaskRows(); // the new layout wires them with the rest of its list
@@ -12651,6 +12642,7 @@ function wireMissingWork(rows){
 /* One to-do list: own/client/prospect to-dos (private) and Yönetim tasks (shared) keep their own storage
    and handlers, but are filtered, grouped and shown together. */
 let taskFilter = 'all';
+let teamTaskFilter = 'all';
 const HOME_TASKS_SHOWN = 6;
 
 function isMyTeamTask(t){
@@ -12662,10 +12654,10 @@ function unifiedTasks(){
   const { tasks, doneTasks } = collectHomeTasks();
   const own = ({ clientId, clientName, todo })=> ({ team:false, mine:true, clientId, title: todo.text, label: clientName || 'Genel',
     due: todo.dueDate || '', importance: todo.importance || 0, id: todo.id, doneAt: todo.done ? Date.parse(todo.doneAt || '') || 0 : 0,
-    html: ()=> homeTaskRowHtml(clientId, clientName, todo) });
+    item: todo, html: ()=> homeTaskRowHtml(clientId, clientName, todo) });
   const team = t => ({ team:true, mine: isMyTeamTask(t), clientId:null, title: t.title, label:'Yönetim',
     due: t.dueDate || '', importance: t.importance || 0, id: t.id, assignedTo: t.assignedTo, doneAt: Number(t.doneAt) || 0,
-    html: ()=> practiceTaskRowHtml(t) });
+    item: t, html: ()=> practiceTaskRowHtml(t) });
   const shared = (practiceState && practiceState.tasks) || [];
   const order = homeSortMode === 'importance'
     ? (a,b)=> b.importance - a.importance || (a.due||'9999').localeCompare(b.due||'9999')
@@ -12679,6 +12671,13 @@ function unifiedTasks(){
 function taskFilters(){
   const me = currentPersonId();
   const other = me === 'kubilay' ? 'duygu' : me === 'duygu' ? 'kubilay' : null;
+  if(mainView === 'practice'){
+    return [
+      ['all', 'Tümü', ()=> true],
+      ...['kubilay','duygu'].map(id=> [id, personLabel(id), t=> t.assignedTo === id]),
+      ['both', 'Ortak', t=> t.assignedTo === 'both']
+    ];
+  }
   return [
     ['all', 'Tümü', ()=> true],
     ['mine', 'Benim işlerim', t=> t.mine],
@@ -12702,27 +12701,100 @@ function taskGroups(items){
   ];
 }
 
+// Every to-do is a small box: tick, title, list and date, star. Tapping it opens the full editing row in place.
+let openTaskId = null;
+
+function dueLabel(due){
+  const today = todayIso(), diff = daysBetweenIso(today, due);
+  if(diff === 0) return 'Bugün';
+  if(diff === 1) return 'Yarın';
+  if(diff === -1) return 'Dün';
+  const [y,m,d] = due.split('-').map(Number);
+  const months = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+  return `${d} ${months[m-1]}${String(y) === today.slice(0,4) ? '' : ` ${y}`}`;
+}
+
+function taskBoxHtml(t){
+  const done = !!t.item.done;
+  const attrs = t.team ? `data-id="${escapeAttr(String(t.id))}"` : `data-todo-id="${escapeAttr(String(t.id))}" data-client-id="${escapeAttr(String(t.clientId || ''))}"`;
+  if(openTaskId === t.id){
+    return `<div class="nl-task open">${t.html()}<button type="button" class="nl-link nl-task-close">Kapat</button></div>`;
+  }
+  const subtasks = t.item.subtasks || [];
+  const who = !t.team ? t.label : `Yönetim: ${t.assignedTo === 'both' ? 'Ortak' : personLabel(t.assignedTo)}`;
+  const meta = [`<span>${escapeHtml(who)}</span>`];
+  if(t.due) meta.push(`<span class="${!done && t.due < todayIso() ? 'late' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.8V6M16 2.8V6"/></svg>${dueLabel(t.due)}</span>`);
+  if(subtasks.length) meta.push(`<span>${subtasks.filter(x=>x.done).length}/${subtasks.length} alt görev</span>`);
+  if((t.item.note || '').trim()) meta.push('<span>Not var</span>');
+  return `<div class="nl-task ${done ? 'done' : ''}" ${attrs}>
+    <input type="checkbox" class="${t.team ? 'practice-task-check' : 'nl-mini-check'}" ${done ? 'checked' : ''} aria-label="${escapeAttr(`${t.title} tamamlandı`)}">
+    <button type="button" class="nl-task-main" data-open-task="${escapeAttr(String(t.id))}"><span class="nl-task-title">${escapeHtml(t.title)}</span><span class="nl-task-meta">${meta.join('')}</span></button>
+    <button type="button" class="nl-task-star ${t.importance === 3 ? 'on' : ''}" aria-pressed="${t.importance === 3}" title="${t.importance === 3 ? 'Yüksek önemi kaldır' : 'Yüksek önem ver'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45 6.2 20.5l1.1-6.47L2.6 9.45l6.5-.95z"/></svg></button>
+  </div>`;
+}
+
+function setOpenTask(id){
+  if(openTaskId) expandedTaskExtras.delete(openTaskId);
+  openTaskId = id;
+  if(id) expandedTaskExtras.add(id); // note and subtasks are part of the opened box
+  refreshHomePracticeTasks(true);
+}
+
+// The to-do behind a box or a one-line row, looked up at event time.
+function taskOfElement(el){
+  const teamId = el.getAttribute('data-id');
+  if(teamId) return { team:true, item: (practiceState.tasks||[]).find(t=> t.id === teamId) };
+  const clientId = el.getAttribute('data-client-id');
+  const list = clientId ? (todoOwnerById(clientId).todos || []) : state.generalTodos;
+  return { team:false, item: list.find(t=> t.id === el.getAttribute('data-todo-id')) };
+}
+
+function wireOwnChecks(){
+  document.querySelectorAll('.nl-mini-check').forEach(cb=> cb.addEventListener('change', ()=>{
+    const { item } = taskOfElement(cb.closest('[data-todo-id]'));
+    if(!item) return;
+    item.done = cb.checked;
+    item.doneAt = item.done ? todayIso() : null;
+    saveState();
+    render();
+  }));
+}
+
 function taskListHtml(){
-  const { pending, done } = unifiedTasks();
+  const teamOnly = mainView === 'practice';
+  const all = unifiedTasks();
+  const [pending, done] = [all.pending, all.done].map(list=> teamOnly ? list.filter(t=> t.team) : list);
   const filters = taskFilters();
-  const match = (filters.find(([id])=> id === taskFilter) || filters[0])[2];
+  const current = teamOnly ? teamTaskFilter : taskFilter;
+  const match = (filters.find(([id])=> id === current) || filters[0])[2];
   const shown = pending.filter(match), shownDone = done.filter(match);
   const loadNote = practiceState ? '' : `<div class="todo-empty">${practiceLoadFailed ? 'Yönetim işleri yüklenemedi.' : 'Yönetim işleri yükleniyor…'}</div>`;
   return `
-    <div class="nl-filters">${filters.map(([id,label,fn])=> `<button type="button" class="practice-task-filter-btn ${taskFilter===id?'active':''}" data-task-filter="${id}">${label} <span>${pending.filter(fn).length}</span></button>`).join('')}</div>
+    <div class="nl-filters">${filters.map(([id,label,fn])=> `<button type="button" class="practice-task-filter-btn ${current===id?'active':''}" data-task-filter="${id}">${label} <span>${pending.filter(fn).length}</span></button>`).join('')}</div>
     ${loadNote}
-    ${shown.length ? taskGroups(shown).filter(([,items])=> items.length).map(([label,items,cls])=> `<div class="nl-group ${cls}"><h3>${label} <span>${items.length}</span></h3>${items.map(t=> t.html()).join('')}</div>`).join('') : (practiceState ? '<div class="todo-empty">Bu listede bekleyen iş yok.</div>' : '')}
+    ${shown.length ? taskGroups(shown).filter(([,items])=> items.length).map(([label,items,cls])=> `<div class="nl-group ${cls}"><h3>${label} <span>${items.length}</span></h3>${items.map(taskBoxHtml).join('')}</div>`).join('') : (practiceState ? '<div class="todo-empty">Bu listede bekleyen iş yok.</div>' : '')}
     ${shownDone.length ? `<button type="button" class="nl-done-toggle" id="taskDoneToggle" aria-expanded="${!homeDoneCollapsed}">Tamamlananlar (${shownDone.length}) ${homeDoneCollapsed ? '▸' : '▾'}</button>
-      ${homeDoneCollapsed ? '' : `<div class="nl-group">${shownDone.map(t=> t.html()).join('')}</div>`}` : ''}`;
+      ${homeDoneCollapsed ? '' : `<div class="nl-group">${shownDone.map(taskBoxHtml).join('')}</div>`}` : ''}`;
 }
 
 function wireTaskList(){
   document.querySelectorAll('[data-task-filter]').forEach(btn=> btn.addEventListener('click', ()=>{
-    taskFilter = btn.getAttribute('data-task-filter');
+    const id = btn.getAttribute('data-task-filter');
+    if(mainView === 'practice') teamTaskFilter = id; else taskFilter = id;
     refreshHomePracticeTasks(true);
   }));
   const doneToggle = document.getElementById('taskDoneToggle');
   if(doneToggle) doneToggle.addEventListener('click', ()=>{ homeDoneCollapsed = !homeDoneCollapsed; refreshHomePracticeTasks(true); });
+  document.querySelectorAll('.nl-task-main').forEach(btn=> btn.addEventListener('click', ()=> setOpenTask(btn.getAttribute('data-open-task'))));
+  document.querySelectorAll('.nl-task-close').forEach(btn=> btn.addEventListener('click', ()=> setOpenTask(null)));
+  document.querySelectorAll('.nl-task-star').forEach(btn=> btn.addEventListener('click', ()=>{
+    const { team, item } = taskOfElement(btn.closest('.nl-task'));
+    if(!item) return;
+    item.importance = item.importance === 3 ? 2 : 3;
+    if(team) savePracticeShared(); else saveState();
+    refreshHomePracticeTasks(true);
+  }));
+  wireOwnChecks();
   wireOwnTaskRows();
   if(practiceState) wirePracticeTasks();
 }
@@ -12753,17 +12825,7 @@ function wireDueTasks(){
     render();
     if(mode === 'add') document.querySelector('.home-todo-text').focus();
   }));
-  document.querySelectorAll('.nl-mini-check').forEach(cb=> cb.addEventListener('change', ()=>{
-    const row = cb.closest('[data-todo-id]');
-    const clientId = row.getAttribute('data-client-id');
-    const list = clientId ? (todoOwnerById(clientId).todos || []) : state.generalTodos;
-    const todo = list.find(t=> t.id === row.getAttribute('data-todo-id'));
-    if(!todo) return;
-    todo.done = true;
-    todo.doneAt = todayIso();
-    saveState();
-    render();
-  }));
+  wireOwnChecks();
   if(practiceState) wirePracticeTasks();
 }
 
@@ -12828,25 +12890,16 @@ function renderRoomyMonthGrid(monthStart, byDate){
   return `<div class="nl-month"><div class="nl-month-names">${names.map(n=>`<span>${n}</span>`).join('')}</div><div class="nl-month-cells">${cells}</div></div>`;
 }
 
-function renderNewHome(){
-  const main = document.getElementById('main');
-  const today = todayIso();
-  const dateLine = `${turkishDayName(today)}, ${formatShortDate(today)}`;
-  const back = `<button class="back-to-list" id="backToListBtn">← Danışanlar</button>`;
-  const calendarCard = `<section class="nl-card nl-calendar"><div id="homeCalendarList">Yükleniyor…</div></section>`;
+// The to-do page: everything on Yapılacaklar, only the shared Yönetim tasks on the Yönetim page.
+function taskPageHtml(teamOnly){
   const me = currentPersonId();
   const other = me === 'duygu' ? 'kubilay' : 'duygu';
-
-  if(mainView === 'calendar'){
-    main.innerHTML = `${back}<div id="clientHeader"><h2>Takvim</h2></div><div id="clientSub">${dateLine}</div>
-      <div class="nl-calendar-page">${calendarCard}</div>`;
-  }else if(mainView === 'tasks'){
-    main.innerHTML = `${back}<div id="clientHeader"><h2>Yapılacaklar</h2></div><div id="clientSub">${dateLine}</div>
+  return `
       <section class="nl-card nl-tasks">
-        <div class="todo-add-row">
+        <div class="todo-add-row ${teamOnly ? 'team' : ''}">
           <input type="text" class="home-todo-text" placeholder="Yeni iş yaz…">
           <select class="home-todo-dest" title="Hangi listeye eklensin?">
-            <option value="">Kişisel (yalnızca ben görürüm)</option>
+            ${teamOnly ? '' : '<option value="">Kişisel (yalnızca ben görürüm)</option>'}
             ${me ? `<option value="${me}">Yönetim: bana</option><option value="${other}">Yönetim: ${personDative(other)}</option><option value="both">Yönetim: ikimize</option>` : ''}
           </select>
           <select class="home-todo-importance" title="Önem">
@@ -12872,6 +12925,32 @@ function renderNewHome(){
         </div>
         <div id="unifiedTaskList">${taskListHtml()}</div>
       </section>`;
+}
+
+function wireTaskPage(){
+  wireHomeTasks();
+  wireTaskList();
+  const addRow = document.querySelector('.nl-tasks .todo-add-row');
+  // The other fields appear once a to-do is being written.
+  addRow.querySelector('.home-todo-text').addEventListener('focus', ()=> addRow.classList.add('expanded'));
+  addRow.querySelector('.home-todo-text').addEventListener('keydown', (ev)=>{ if(ev.key === 'Enter') addRow.querySelector('.home-todo-add-btn').click(); });
+  // Yönetim tasks are shared, so they are never linked to a client.
+  addRow.querySelector('.home-todo-dest').addEventListener('change', (ev)=> addRow.classList.toggle('team', !!ev.target.value));
+}
+
+function renderNewHome(){
+  const main = document.getElementById('main');
+  const today = todayIso();
+  const dateLine = `${turkishDayName(today)}, ${formatShortDate(today)}`;
+  const back = `<button class="back-to-list" id="backToListBtn">← Danışanlar</button>`;
+  const calendarCard = `<section class="nl-card nl-calendar"><div id="homeCalendarList">Yükleniyor…</div></section>`;
+
+  if(mainView === 'calendar'){
+    main.innerHTML = `${back}<div id="clientHeader"><h2>Takvim</h2></div><div id="clientSub">${dateLine}</div>
+      <div class="nl-calendar-page">${calendarCard}</div>`;
+  }else if(mainView === 'tasks'){
+    main.innerHTML = `${back}<div id="clientHeader"><h2>Yapılacaklar</h2></div><div id="clientSub">${dateLine}</div>
+      ${taskPageHtml(false)}`;
   }else{
     const missing = missingWorkRows();
     const tab = (id,label)=> `<button class="home-tab-btn ${homeMobileTab===id?'active':''}" data-tab="${id}">${label}</button>`;
@@ -12905,14 +12984,7 @@ function renderNewHome(){
   if(mainView !== 'tasks') loadHomeCalendarView();
   if(mainView === 'home') wireDueTasks();
   if(mainView === 'tasks'){
-    wireHomeTasks();
-    wireTaskList();
-    const addRow = document.querySelector('.nl-tasks .todo-add-row');
-    // The other fields appear once a to-do is being written.
-    addRow.querySelector('.home-todo-text').addEventListener('focus', ()=> addRow.classList.add('expanded'));
-    addRow.querySelector('.home-todo-text').addEventListener('keydown', (ev)=>{ if(ev.key === 'Enter') addRow.querySelector('.home-todo-add-btn').click(); });
-    // Yönetim tasks are shared, so they are never linked to a client.
-    addRow.querySelector('.home-todo-dest').addEventListener('change', (ev)=> addRow.classList.toggle('team', !!ev.target.value));
+    wireTaskPage();
   }
 }
 
