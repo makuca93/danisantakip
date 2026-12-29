@@ -2526,13 +2526,39 @@
   .nl-practice-stats > p:first-child{margin-top:0 !important;}
 
   .nl-tasks{max-width:980px;}
-  .nl-tasks .todo-add-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)) auto; gap:8px;}
-  .nl-tasks .todo-add-row > *{width:100%; min-width:0;}
-  .nl-tasks .home-todo-text{grid-column:1 / 4; order:-2; padding:11px 12px;}
-  .nl-tasks .home-todo-add-btn{grid-column:4; order:-1;}
-  .nl-tasks .client-picker, .nl-tasks .new-task-extras{grid-column:1 / -1;}
-  .nl-tasks .todo-add-row.team .client-picker{display:none;}
-  .nl-tasks .todo-add-row:not(.expanded) > :not(.home-todo-text):not(.home-todo-add-btn){display:none;}
+  .nl-composer{margin-bottom:16px; background:var(--card); border:1px solid var(--card-line); border-radius:10px;}
+  .nl-composer:hover{border-color:var(--highlight-line);}
+  .nl-composer.expanded{border-color:var(--highlight-line); box-shadow:0 3px 14px rgba(43,45,51,.08);}
+  .nl-composer-top{display:flex; align-items:center; gap:12px; min-height:50px; padding:0 8px 0 14px;}
+  .nl-composer-top > svg{flex-shrink:0; width:21px; height:21px; fill:none; stroke:var(--green); stroke-width:2.2; stroke-linecap:round; cursor:text;}
+  .nl-composer .home-todo-text{flex:1; min-width:0; padding:13px 0; border:none; outline:none; background:none; color:var(--ink); font-family:inherit; font-size:15px;}
+  .nl-composer .home-todo-text::placeholder{color:#666b74;}
+  .nl-composer .home-todo-add-btn{padding:9px 18px; border-radius:8px;}
+  .nl-composer .home-todo-add-btn:disabled{background:var(--neutral-bg); color:#666b74; cursor:default; filter:none;}
+  .nl-composer:not(.expanded) .home-todo-add-btn, .nl-composer:not(.expanded) .nl-composer-opts{display:none;}
+  .nl-composer-opts{display:flex; flex-wrap:wrap; gap:7px; padding:10px 12px 12px; border-top:1px solid var(--card-line);}
+  .nl-pill{position:relative; display:inline-flex; align-items:center; gap:6px; box-sizing:border-box; min-height:34px; padding:0 12px; border:1px solid var(--card-line); border-radius:999px; background:var(--paper); color:var(--ink); font-family:inherit; font-size:13px; font-weight:500; white-space:nowrap; cursor:pointer;}
+  .nl-pill:hover{border-color:var(--highlight-line);}
+  .nl-pill.set{background:var(--highlight); border-color:var(--highlight-line); font-weight:600;}
+  .nl-pill > svg{flex-shrink:0; width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; opacity:.75;}
+  .nl-pill.high > svg{fill:#e8a94b; stroke:#c98a2b; opacity:1;}
+  .nl-pill:focus-within, button.nl-pill:focus-visible{outline:2px solid var(--green); outline-offset:1px;}
+  button.nl-pill:focus:not(:focus-visible){outline:none;}
+  .nl-tasks .nl-pill .nl-pill-control{position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; border:none; opacity:0; font-size:16px; cursor:pointer;}
+  .nl-pill-control::-webkit-calendar-picker-indicator{position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; cursor:pointer;}
+  .nl-pill-clear{display:none; position:relative; z-index:1; margin-right:-6px; padding:4px; border:none; background:none; color:inherit; line-height:0; cursor:pointer;}
+  .nl-pill.set .nl-pill-clear{display:block;}
+  .nl-pill-clear svg{width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round;}
+  .nl-composer .client-picker{flex:0 0 auto; min-width:0;}
+  .nl-composer .client-picker input[type="text"]{width:56px; padding:0; border:none; outline:none; background:none; color:var(--ink); font-size:13px; font-weight:inherit;}
+  .nl-composer .client-picker:focus-within input[type="text"], .nl-composer .client-picker.set input[type="text"]{width:130px;}
+  .nl-composer .client-picker input::placeholder{color:var(--ink); opacity:1;}
+  .nl-composer .client-picker-list{right:auto; width:240px; max-width:78vw; white-space:normal; font-weight:400;}
+  .nl-composer.team .client-picker{display:none;}
+  .nl-composer .new-task-extras{display:contents;}
+  .nl-composer .new-task-extras-toggle{width:auto;}
+  .nl-composer .new-task-extras-body{order:9; flex:1 0 100%; box-sizing:border-box; margin:3px 0 0; padding:0; border:none; background:none;}
+  .nl-composer .new-task-extras-body .new-task-note, .nl-composer .new-task-extras-body .new-task-subtask-input{width:100%; box-sizing:border-box; padding:9px 12px; border:1px solid var(--card-line); border-radius:8px; background:var(--paper);}
   .nl-tasks .home-sort-row{float:right; margin:0 0 0 12px;}
   .nl-filters{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:6px;}
   .nl-filters span{margin-left:3px; font-weight:500; opacity:.75;}
@@ -2632,9 +2658,6 @@
     .layout-new #main .client-row{flex-wrap:wrap; gap:4px 10px; padding:12px;}
     .layout-new #main .client-row .client-last{order:1; flex:1 0 100%; padding-left:22px;}
     .layout-new #main .client-row .client-missing{width:auto;}
-    .nl-tasks .todo-add-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;}
-    .nl-tasks .home-todo-dest{grid-column:1 / -1;}
-    .nl-tasks .home-todo-duedate{grid-column:2 / -1;}
     .nl-tasks .home-sort-row{float:none; margin:0 0 12px;}
     .nl-head-actions{margin-left:0;}
     .layout-new .inline-note-input{min-width:0; width:0;}
@@ -2672,8 +2695,11 @@
     .nl-row-missing .nl-row-side, .nl-more-rows{display:none;}
     .nl-card-foot{margin:0 -13px; padding:7px 13px; font-size:12.5px;}
     .nl-home .todo-empty{padding:6px 0 10px;}
-    .nl-tasks .todo-add-row .home-todo-text{grid-column:1 / 3;}
-    .nl-tasks .todo-add-row .home-todo-add-btn{grid-column:3;}
+    .nl-composer .home-todo-text{font-size:16px;}
+    .nl-composer .home-todo-add-btn{min-height:42px;}
+    .nl-tasks .nl-pill{min-height:38px; font-size:14px;}
+    .nl-composer .client-picker input[type="text"]{width:64px; font-size:16px;}
+    .nl-composer .new-task-subtask-input{font-size:16px;}
   }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -6099,10 +6125,11 @@ function newTaskExtrasHtml(key){
   const parts = [];
   if(d.note.trim()) parts.push('not');
   if(d.subtasks.length) parts.push(`${d.subtasks.length} alt görev`);
-  const label = d.open ? '📝 Not ve alt görevleri gizle' : `📝 Not / alt görev ekle${parts.length ? ` (${parts.join(', ')})` : ''}`;
+  const inComposer = key === 'home' && isNewLayout();
+  const label = inComposer ? `${taskIcons.note}Not ve alt görev${parts.length ? ` (${parts.join(', ')})` : ''}` : d.open ? '📝 Not ve alt görevleri gizle' : `📝 Not / alt görev ekle${parts.length ? ` (${parts.join(', ')})` : ''}`;
   return `
   <div class="new-task-extras" data-draft-key="${escapeAttr(key)}">
-    <button type="button" class="new-task-extras-toggle ${parts.length ? 'has-content' : ''}">${label}</button>
+    <button type="button" class="${inComposer ? `nl-pill ${parts.length || d.open ? 'set' : ''}` : ''} new-task-extras-toggle ${parts.length ? 'has-content' : ''}">${label}</button>
     <div class="new-task-extras-body ${d.open ? '' : 'collapsed'}">
       <textarea class="task-note-input new-task-note" placeholder="Not ekle…">${escapeHtml(d.note)}</textarea>
       <div class="task-subtasks">
@@ -13010,6 +13037,12 @@ function wireHomeTasks(){
   wireHomeClientPicker();
 
   wireNewTaskExtras(document, 'home');
+  const afterAdding = ()=>{
+    const composer = document.querySelector('.nl-composer');
+    if(composer) composer.remove(); // added: nothing to carry over
+    rerenderTaskPage();
+    if(composer) document.querySelector('.home-todo-text').focus({ preventScroll: true }); // ready for the next one
+  };
   document.querySelector('.home-todo-add-btn').addEventListener('click', ()=>{
     const textInput = document.querySelector('.home-todo-text');
     const text = textInput.value.trim();
@@ -13022,7 +13055,7 @@ function wireHomeTasks(){
       if(!practiceState){ alert('Yönetim işleri henüz yüklenmedi. Birazdan tekrar dene.'); return; }
       addPracticeTask({ title: text, assignedTo: destination.value, importance, dueDate, ...takeNewTaskExtras('home') });
       savePracticeShared();
-      rerenderTaskPage();
+      afterAdding();
       return;
     }
     const newTodo = { id: uid(), text, importance, dueDate, done:false, doneAt:null, ...takeNewTaskExtras('home') };
@@ -13034,7 +13067,7 @@ function wireHomeTasks(){
       state.generalTodos.push(newTodo);
     }
     saveState();
-    rerenderTaskPage();
+    afterAdding();
   });
 
   if(!isNewLayout()) wireOwnTaskRows(); // the new layout wires them with the rest of its list
@@ -13569,37 +13602,119 @@ function renderRoomyMonthGrid(monthStart, byDate){
 }
 
 // The to-do page: everything on Yapılacaklar, only the shared Yönetim tasks on the Yönetim page.
+const taskIcons = {
+  plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg>',
+  calendar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></svg>',
+  star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg>',
+  list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /></svg>',
+  user: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></svg>',
+  note: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></svg>',
+  sort: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 4 4 4-4" /> <path d="M7 20V4" /> <path d="m21 8-4-4-4 4" /> <path d="M17 4v16" /></svg>',
+  x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg>'
+};
+
+// The page can be drawn again while a task is being written (a save elsewhere, a new day): what was entered is carried over.
+const composerFields = ['.home-todo-text', '.home-todo-dest', '.home-todo-importance', '.home-todo-duedate', '.home-todo-client-search', '.home-todo-client-id'];
+let composerDraft = null;
+function keepComposerDraft(teamOnly){
+  composerDraft = null;
+  const box = document.querySelector('.nl-composer');
+  if(!box || box.getAttribute('data-scope') !== (teamOnly ? 'team' : 'all')) return;
+  const focused = [...composerFields, '.new-task-note', '.new-task-subtask-input'].find(sel => box.querySelector(sel) === document.activeElement);
+  composerDraft = { expanded: box.classList.contains('expanded'), values: composerFields.map(sel => box.querySelector(sel).value), focused,
+    caret: focused && /text|note|search|subtask/.test(focused) ? document.activeElement.selectionStart : null };
+}
+function restoreComposerDraft(box){
+  const draft = composerDraft;
+  composerDraft = null;
+  if(!draft) return;
+  composerFields.forEach((sel, i) => { box.querySelector(sel).value = draft.values[i]; });
+  box.classList.toggle('expanded', draft.expanded);
+  const el = draft.focused && box.querySelector(draft.focused);
+  if(!el) return;
+  el.focus({ preventScroll: true });
+  if(draft.caret !== null) el.setSelectionRange(draft.caret, draft.caret);
+}
+// The labels follow the fields; anything that was set stands out.
+function drawComposer(box){
+  const due = box.querySelector('.home-todo-duedate').value;
+  const quick = [0, 1].map(n => isoDate(addDaysLocal(new Date(), n)));
+  box.querySelectorAll('[data-due-days]').forEach((btn, i) => {
+    btn.classList.toggle('set', due === quick[i]);
+    btn.setAttribute('aria-pressed', String(due === quick[i]));
+  });
+  const other = due && !quick.includes(due);
+  const label = (sel, text, isSet) => {
+    const pill = box.querySelector(sel).closest('.nl-pill');
+    if(text !== null) pill.querySelector('.nl-pill-text').textContent = text;
+    pill.classList.toggle('set', !!isSet);
+  };
+  const picked = sel => { const el = box.querySelector(sel); return el.options[el.selectedIndex] ? el.options[el.selectedIndex].textContent : ''; };
+  const importance = box.querySelector('.home-todo-importance').value;
+  label('.home-todo-duedate', other ? dueLabel(due) : 'Tarih seç', other);
+  label('.home-todo-importance', picked('.home-todo-importance'), importance !== '2');
+  box.querySelector('.home-todo-importance').closest('.nl-pill').classList.toggle('high', importance === '3');
+  const dest = box.querySelector('.home-todo-dest');
+  label('.home-todo-dest', picked('.home-todo-dest'), dest.selectedIndex > 0);
+  label('.home-todo-client-search', null, box.querySelector('.home-todo-client-id').value);
+  box.classList.toggle('team', !!dest.value); // Yönetim tasks are shared, so they are never linked to a client
+  box.querySelector('.home-todo-add-btn').disabled = !box.querySelector('.home-todo-text').value.trim();
+}
+function composerIsEmpty(box){
+  const d = getNewTaskDraft('home');
+  return !box.querySelector('.home-todo-text').value.trim() && !box.querySelector('.home-todo-duedate').value
+    && !box.querySelector('.home-todo-client-search').value && !d.note.trim() && !d.subtasks.length && !d.pendingSubtask.trim();
+}
+document.addEventListener('click', (ev)=>{
+  const box = document.querySelector('.nl-composer.expanded');
+  if(!box || !ev.target.isConnected) return;
+  const search = box.querySelector('.home-todo-client-search');
+  if(!ev.target.closest('.client-picker') && search.value && !box.querySelector('.home-todo-client-id').value){
+    search.value = ''; // typed but nobody chosen: do not look as if the task belongs to a client
+    drawComposer(box);
+  }
+  if(!box.contains(ev.target) && !ev.target.closest('[data-quick], [data-add-task]') && composerIsEmpty(box)) box.classList.remove('expanded');
+});
+
 function taskPageHtml(teamOnly){
+  keepComposerDraft(teamOnly);
   const me = currentPersonId();
   const other = me === 'duygu' ? 'kubilay' : 'duygu';
   return `
       <section class="nl-card nl-tasks">
-        <div class="todo-add-row ${teamOnly ? 'team' : ''}">
-          <input type="text" class="home-todo-text" placeholder="Yeni iş yaz…">
-          <select class="home-todo-dest" title="Hangi listeye eklensin?">
-            ${teamOnly ? '' : '<option value="">Kişisel (yalnızca ben görürüm)</option>'}
-            ${me ? `<option value="${me}">Yönetim: bana</option><option value="${other}">Yönetim: ${personDative(other)}</option><option value="both">Yönetim: ikimize</option>` : ''}
-          </select>
-          <select class="home-todo-importance" title="Önem">
-            <option value="1">⭐ Düşük</option>
-            <option value="2" selected>⭐⭐ Orta</option>
-            <option value="3">⭐⭐⭐ Yüksek</option>
-          </select>
-          <input type="date" class="home-todo-duedate" title="Son tarih">
-          <div class="client-picker">
-            <input type="text" class="home-todo-client-search" placeholder="Danışan ara (opsiyonel)…" autocomplete="off">
-            <input type="hidden" class="home-todo-client-id" value="">
-            <div class="client-picker-list"></div>
+        <div class="nl-composer ${teamOnly ? 'team' : ''}" data-scope="${teamOnly ? 'team' : 'all'}">
+          <div class="nl-composer-top">
+            ${taskIcons.plus}
+            <input type="text" class="home-todo-text" placeholder="Yeni iş ekle" aria-label="Yeni iş" autocomplete="off" enterkeyhint="done">
+            <button class="home-todo-add-btn" type="button">Ekle</button>
           </div>
-          ${newTaskExtrasHtml('home')}
-          <button class="home-todo-add-btn" type="button">Ekle</button>
+          <div class="nl-composer-opts">
+            <button type="button" class="nl-pill" data-due-days="0">Bugün</button>
+            <button type="button" class="nl-pill" data-due-days="1">Yarın</button>
+            <span class="nl-pill">${taskIcons.calendar}<span class="nl-pill-text">Tarih seç</span><input type="date" class="home-todo-duedate nl-pill-control" aria-label="Son tarih"><button type="button" class="nl-pill-clear" data-clear-due aria-label="Tarihi kaldır">${taskIcons.x}</button></span>
+            <span class="nl-pill">${taskIcons.star}<span class="nl-pill-text"></span><select class="home-todo-importance nl-pill-control" aria-label="Önem">
+              <option value="1">Düşük önem</option>
+              <option value="2" selected>Orta önem</option>
+              <option value="3">Yüksek önem</option>
+            </select></span>
+            <span class="nl-pill">${taskIcons.list}<span class="nl-pill-text"></span><select class="home-todo-dest nl-pill-control" aria-label="Hangi listeye eklensin?">
+              ${teamOnly ? '' : '<option value="">Kişisel (yalnızca ben)</option>'}
+              ${me ? `<option value="${me}">Yönetim: bana</option><option value="${other}">Yönetim: ${personDative(other)}</option><option value="both">Yönetim: ikimize</option>` : ''}
+            </select></span>
+            <div class="client-picker nl-pill">
+              ${taskIcons.user}<input type="text" class="home-todo-client-search" placeholder="Danışan" aria-label="Danışan (isteğe bağlı)" autocomplete="off">
+              <input type="hidden" class="home-todo-client-id" value="">
+              <button type="button" class="nl-pill-clear" data-clear-client aria-label="Danışanı kaldır">${taskIcons.x}</button>
+              <div class="client-picker-list"></div>
+            </div>
+            ${newTaskExtrasHtml('home')}
+          </div>
         </div>
         <div class="home-sort-row">
-          <label for="homeSortSelect">Sırala</label>
-          <select id="homeSortSelect">
+          <span class="nl-pill">${taskIcons.sort}<span class="nl-pill-text">${homeSortMode==='importance' ? 'Öneme göre' : 'Son tarihe göre'}</span><select id="homeSortSelect" class="nl-pill-control" aria-label="Sırala">
             <option value="due" ${homeSortMode==='due'?'selected':''}>Son tarihe göre</option>
             <option value="importance" ${homeSortMode==='importance'?'selected':''}>Öneme göre</option>
-          </select>
+          </select></span>
         </div>
         <div id="unifiedTaskList">${taskListHtml()}</div>
       </section>`;
@@ -13608,12 +13723,31 @@ function taskPageHtml(teamOnly){
 function wireTaskPage(){
   wireHomeTasks();
   wireTaskList();
-  const addRow = document.querySelector('.nl-tasks .todo-add-row');
+  const box = document.querySelector('.nl-composer');
+  const text = box.querySelector('.home-todo-text'), due = box.querySelector('.home-todo-duedate');
+  const draw = ()=> drawComposer(box);
   // The other fields appear once a to-do is being written.
-  addRow.querySelector('.home-todo-text').addEventListener('focus', ()=> addRow.classList.add('expanded'));
-  addRow.querySelector('.home-todo-text').addEventListener('keydown', (ev)=>{ if(ev.key === 'Enter') addRow.querySelector('.home-todo-add-btn').click(); });
-  // Yönetim tasks are shared, so they are never linked to a client.
-  addRow.querySelector('.home-todo-dest').addEventListener('change', (ev)=> addRow.classList.toggle('team', !!ev.target.value));
+  text.addEventListener('focus', ()=> box.classList.add('expanded'));
+  text.addEventListener('keydown', (ev)=>{ if(ev.key === 'Enter' && !ev.isComposing) box.querySelector('.home-todo-add-btn').click(); });
+  box.querySelector('.nl-composer-top > svg').addEventListener('click', ()=> text.focus());
+  box.addEventListener('input', draw);
+  box.addEventListener('change', draw);
+  box.querySelectorAll('[data-due-days]').forEach(btn=> btn.addEventListener('click', ()=>{
+    const iso = isoDate(addDaysLocal(new Date(), Number(btn.getAttribute('data-due-days'))));
+    due.value = due.value === iso ? '' : iso;
+    draw();
+  }));
+  box.querySelector('[data-clear-due]').addEventListener('click', ()=>{ due.value = ''; draw(); });
+  box.querySelector('[data-clear-client]').addEventListener('click', ()=>{
+    box.querySelector('.home-todo-client-search').value = '';
+    box.querySelector('.home-todo-client-id').value = '';
+    draw();
+  });
+  // The search box keeps the focus while a name is tapped; otherwise it would shrink and move the list away.
+  box.querySelector('.client-picker-list').addEventListener('mousedown', ev => ev.preventDefault());
+  box.querySelector('.client-picker-list').addEventListener('click', draw);
+  restoreComposerDraft(box);
+  draw();
 }
 
 function renderNewHome(){
