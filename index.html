@@ -1126,6 +1126,8 @@
   #homeNavBtn:hover, #practiceNavBtn:hover, #invoicesNavBtn:hover{background:rgba(255,255,255,0.55);}
   #homeNavBtn.active, #practiceNavBtn.active, #invoicesNavBtn.active{background:var(--highlight); border-color:var(--highlight-line);}
 
+  .nav-svg, #calendarNavBtn, #tasksNavBtn{display:none;}
+
   .home-sort-row{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); margin-bottom:18px;}
   .home-columns{display:flex; gap:24px; align-items:flex-start;}
   .home-mobile-tabs{display:none;}
@@ -2361,6 +2363,115 @@
 
   /* Isolated to installed Home Screen apps only — never affects the normal Safari tab,
      where the layout already renders correctly edge to edge. */
+
+  /* ---------- Layout choice (Ayarlar > Görünüm) ---------- */
+  .layout-options{display:flex; gap:10px; flex-wrap:wrap;}
+  .layout-option{flex:1 1 240px; display:flex; gap:10px; align-items:flex-start; padding:12px 14px; border:1px solid var(--card-line); border-radius:10px; cursor:pointer;}
+  .layout-option:has(input:checked){background:var(--highlight); border-color:var(--highlight-line);}
+  .layout-option input{accent-color:var(--green); margin-top:3px;}
+  .layout-option strong{display:block; font-size:14px;}
+  .layout-option small{display:block; font-size:12.5px; line-height:1.45; color:var(--muted); margin-top:2px;}
+
+  /* ---------- New layout. Everything here is under .layout-new or an nl- class, so the classic layout is untouched ---------- */
+  .layout-new #sidebar .nav-row{flex-direction:column; gap:2px;}
+  .layout-new #sidebar .nav-row button{display:flex; flex:none; flex-direction:row; align-items:center; justify-content:flex-start; gap:12px; padding:8px 11px; border:1px solid transparent; border-radius:9px; background:none; color:var(--ink); font-family:inherit; cursor:pointer;}
+  .layout-new #sidebar .nav-row button:hover{background:rgba(255,255,255,0.55);}
+  .layout-new #sidebar .nav-row button.active{background:var(--card); border-color:var(--highlight-line);}
+  .layout-new #sidebar .nav-row .nav-icon{display:none;}
+  .layout-new #sidebar .nav-row .nav-svg{display:block; width:19px; height:19px; flex-shrink:0; stroke-width:1.8;}
+  .layout-new #sidebar .nav-row .nav-label{font-size:14.5px; font-weight:500; color:var(--ink);}
+  .layout-new #sidebar .nav-row .active .nav-label{font-weight:600;}
+  .layout-new .sidebar-list-toggle{border-top:1px solid var(--highlight-line); padding-top:12px;}
+  .layout-new #clientSearchRow, .layout-new #prospectSearchRow, .layout-new .search-input-wrap, .layout-new .search-input-wrap input{min-width:0;}
+  .client-missing{flex-shrink:0; font-size:12px; font-weight:600; color:#a63f51;}
+  @media (min-width: 769px){
+    .layout-new .client-row .client-edit, .layout-new .client-row .client-del{display:none;}
+    .layout-new .client-row:hover .client-edit, .layout-new .client-row:hover .client-del{display:block;}
+    .layout-new .client-row:hover .client-missing{display:none;}
+    .layout-new #main{padding:26px 28px;}
+  }
+  .nl-head-actions{display:flex; gap:8px; margin-left:auto;}
+  .nl-head-actions button{padding:9px 14px; border:1px solid var(--card-line); border-radius:8px; background:var(--card); color:var(--ink); font-family:inherit; font-size:13.5px; font-weight:600; cursor:pointer;}
+  .nl-head-actions button:hover{border-color:var(--highlight-line); background:var(--highlight);}
+  .nl-home{display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:18px; align-items:start;}
+  .nl-tasks-page{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; align-items:start;}
+  .nl-col{display:grid; grid-template-columns:minmax(0,1fr); gap:18px;}
+  .nl-card{min-width:0; background:var(--card); border:1px solid var(--card-line); border-radius:13px; padding:18px 20px;}
+  .nl-card-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:12px;}
+  .nl-card-head h3{margin:0; font-size:19px;}
+  .nl-card-head span{font-size:13px; color:var(--muted);}
+  .nl-link{background:none; border:none; padding:4px 0; color:#3f6f9f; font-family:inherit; font-size:13px; font-weight:600; cursor:pointer;}
+  .nl-link:hover{text-decoration:underline;}
+
+  .nl-calendar .cal-view-controls{flex-direction:row-reverse; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+  .nl-calendar .cal-nav-row{flex:0 1 auto; gap:8px;}
+  .nl-calendar .cal-nav-label{font-family:'Fraunces',serif; font-size:17px; padding:0 4px;}
+  .nl-calendar .cal-gran-btn{flex:none; padding:7px 14px; font-size:13px;}
+  .nl-week{display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:7px;}
+  .nl-day{min-height:190px; padding:7px 6px; border:1px solid transparent; border-radius:10px; background:var(--paper); cursor:pointer;}
+  .nl-day.today, .nl-mday.today{background:var(--highlight);}
+  .nl-day.selected, .nl-mday.selected{border-color:var(--green);}
+  .nl-day-head{display:block; width:100%; padding:2px 4px 7px; border:none; background:none; text-align:left; color:var(--ink); font-family:inherit; font-size:13px; font-weight:600; cursor:pointer;}
+  .nl-event{display:block; width:100%; margin-bottom:6px; padding:6px 8px; border:1px solid var(--card-line); border-radius:8px; background:var(--card); color:var(--ink); font-family:inherit; font-size:13px; line-height:1.3; text-align:left; cursor:pointer;}
+  .nl-event:hover{border-color:var(--highlight-line); text-decoration:none;}
+  .nl-event-time{display:block; font-weight:600; font-size:12.5px; white-space:nowrap;}
+  .nl-event .seal{display:inline-block; width:9px; height:9px; margin-right:5px; box-shadow:none;}
+  .nl-event-name{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:break-word;}
+  .nl-month-names, .nl-month-cells{display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:5px;}
+  .nl-month-names span{padding:0 6px 4px; font-size:12.5px; font-weight:600; color:var(--muted);}
+  .nl-mday{min-height:78px; padding:4px; border:1px solid transparent; border-radius:8px; background:var(--paper); cursor:pointer;}
+  .nl-mday.empty{background:none; cursor:default;}
+  .nl-mday .nl-day-head{padding:1px 4px 3px;}
+  .nl-mday .nl-event{margin-bottom:3px; padding:3px 6px; font-size:12px;}
+  .nl-mday .nl-event-time{font-size:11.5px;}
+  .nl-mday .nl-event-name{display:block; white-space:nowrap; text-overflow:ellipsis;}
+  .nl-more{padding-left:5px; font-size:11.5px; color:var(--muted);}
+  .nl-calendar .home-new-appt-btn{width:auto; margin-bottom:8px;}
+
+  .nl-tasks .todo-add-row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px;}
+  .nl-tasks .home-todo-text{order:-2;}
+  .nl-tasks .home-todo-add-btn{order:-1;}
+  .nl-tasks .todo-add-row > *{width:100%; min-width:0;}
+  .nl-tasks .client-picker, .nl-tasks .new-task-extras{grid-column:1 / -1;}
+  .nl-tasks .todo-add-row:not(.expanded) > :not(.home-todo-text):not(.home-todo-add-btn){display:none;}
+  .nl-tasks .home-sort-row{margin-bottom:12px;}
+
+  .nl-missing{width:100%; border-collapse:collapse;}
+  .nl-missing th{padding:0 6px 8px 0; text-align:left; font-size:12.5px; font-weight:500; color:var(--muted);}
+  .nl-missing td{padding:9px 6px 9px 0; border-top:1px solid var(--card-line);}
+  .nl-missing tbody tr{cursor:pointer;}
+  .nl-missing tbody tr:hover{background:var(--paper);}
+  .nl-missing-name{display:flex; align-items:center; gap:11px; padding:0 0 0 4px; border:none; background:none; color:var(--ink); font-family:inherit; text-align:left; cursor:pointer;}
+  .nl-missing-name strong{display:block; font-size:14px; font-weight:600;}
+  .nl-missing-name small{font-size:12.5px; color:var(--muted);}
+  .nl-chip{display:inline-block; padding:3px 9px; border-radius:7px; font-size:12.5px; font-weight:500; white-space:nowrap; color:var(--ink);}
+  .nl-chip.bad{background:var(--red-bg);} .nl-chip.ok{background:var(--green-bg);} .nl-chip.off{background:var(--neutral-bg); color:var(--muted);}
+  .nl-missing-done{display:flex; align-items:center; gap:11px; margin-top:4px; padding:12px 0 0 4px; border-top:1px solid var(--card-line); font-size:13px;}
+
+  @media (min-width: 1100px){
+    .nl-calendar-page .nl-day{min-height:calc(100vh - 330px);}
+    .nl-calendar-page .nl-mday{min-height:max(96px, calc((100vh - 330px) / 6));}
+  }
+  @media (max-width: 1240px){
+    .nl-home, .nl-tasks-page{grid-template-columns:minmax(0,1fr);}
+  }
+  @media (max-width: 768px){
+    .layout-new #sidebar .nav-row{flex-direction:row; gap:4px;}
+    .layout-new #sidebar .nav-row button{flex:1 1 0; flex-direction:column; justify-content:center; gap:4px; padding:8px 1px;}
+    .layout-new #sidebar .nav-row .nav-label{font-size:10.5px;}
+    .nl-head-actions{margin-left:0;}
+    .nl-card{padding:14px;}
+    .nl-home .nl-card{display:none;}
+    .nl-tasks .todo-add-row .home-todo-text, .nl-tasks .todo-add-row .home-todo-add-btn{grid-column:auto;}
+    .nl-col{gap:14px;}
+    .nl-home{gap:0;}
+    .nl-tab-tasks .nl-tasks, .nl-tab-tasks .nl-practice, .nl-tab-calendar .nl-calendar, .nl-tab-missing .nl-missing-card{display:block;}
+    .nl-missing thead{display:none;}
+    .nl-missing tbody tr{display:grid; grid-template-columns:1fr 1fr; gap:6px 10px; padding:12px 0; border-top:1px solid var(--card-line);}
+    .nl-missing td{border:none; padding:0; display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:12.5px;}
+    .nl-missing td:first-child{grid-column:1 / -1;}
+    .nl-missing td[data-label]::before{content:attr(data-label); color:var(--muted);}
+  }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -2412,9 +2523,11 @@
       <small>Danışan Takip<br>admin</small>
     </div>
     <div class="nav-row">
-      <button id="homeNavBtn" type="button" title="Ana Sayfa"><span class="nav-icon">🏠</span><span class="nav-label">Ana Sayfa</span></button>
-      <button id="practiceNavBtn" type="button" title="Yönetim"><span class="nav-icon">🏢</span><span class="nav-label">Yönetim</span></button>
-      <button id="invoicesNavBtn" type="button" title="Faturalar"><span class="nav-icon">🧾</span><span class="nav-label">Faturalar</span></button>
+      <button id="homeNavBtn" type="button" title="Ana Sayfa"><span class="nav-icon">🏠</span><svg class="nav-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg><span class="nav-label">Ana Sayfa</span></button>
+      <button id="calendarNavBtn" type="button" title="Takvim"><span class="nav-icon">📅</span><svg class="nav-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /> </svg><span class="nav-label">Takvim</span></button>
+      <button id="tasksNavBtn" type="button" title="Yapılacaklar"><span class="nav-icon">✅</span><svg class="nav-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="m16 9-5.5 5.5L8 12" /> </svg><span class="nav-label">Yapılacaklar</span></button>
+      <button id="practiceNavBtn" type="button" title="Yönetim"><span class="nav-icon">🏢</span><svg class="nav-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /> </svg><span class="nav-label">Yönetim</span></button>
+      <button id="invoicesNavBtn" type="button" title="Faturalar"><span class="nav-icon">🧾</span><svg class="nav-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 16H8" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /> </svg><span class="nav-label">Faturalar</span></button>
     </div>
     <div class="sidebar-list-toggle">
       <button class="sidebar-list-toggle-btn" id="clientsListToggleBtn" data-mode="clients">Danışanlar</button>
@@ -2914,9 +3027,11 @@ let practicePollTimer = null;
 async function loadPracticeSharedForNotifications(){
   checkOpenFormRequests(); // runs on app load and with every 3-minute poll
   const loaded = await loadPracticeShared();
-  if(!loaded) return;
+  practiceLoadFailed = !loaded;
+  if(!loaded){ refreshHomePracticeTasks(false); return; }
   if(practicePendingSaves > 0) return; // a save is in flight; it will bring back the merged server state
   setPracticeFromServer(loaded);
+  refreshHomePracticeTasks(false);
   publishMyStatsIfNeeded(false);
   updateNotificationBell();
   checkDailyReminders();
@@ -4022,10 +4137,18 @@ function getSortedClients(){
 }
 
 /* ---------- Rendering ---------- */
+/* Layout is chosen per account in Ayarlar > Görünüm: 'new' (default) or 'classic'. */
+function isNewLayout(){
+  return !(state && state.layoutMode === 'classic');
+}
+
 function render(){
+  document.body.classList.toggle('layout-new', isNewLayout());
+  // The separate calendar / to-do pages only exist in the new layout.
+  if(!isNewLayout() && (mainView === 'calendar' || mainView === 'tasks')) mainView = 'home';
   saveViewState();
   renderSidebar();
-  if(mainView === 'home'){
+  if(mainView === 'home' || mainView === 'calendar' || mainView === 'tasks'){
     renderHome();
   }else if(mainView === 'settings'){
     renderSettingsPage();
@@ -4043,6 +4166,8 @@ function render(){
 function renderSidebar(){
   const isMobileBrowsingList = window.matchMedia('(max-width: 768px)').matches && !document.body.classList.contains('mobile-detail');
   document.getElementById('homeNavBtn').classList.toggle('active', !isMobileBrowsingList && mainView==='home');
+  document.getElementById('calendarNavBtn').classList.toggle('active', !isMobileBrowsingList && mainView==='calendar');
+  document.getElementById('tasksNavBtn').classList.toggle('active', !isMobileBrowsingList && mainView==='tasks');
   document.getElementById('practiceNavBtn').classList.toggle('active', !isMobileBrowsingList && mainView==='practice');
   document.getElementById('invoicesNavBtn').classList.toggle('active', !isMobileBrowsingList && mainView==='invoices');
 
@@ -4116,11 +4241,13 @@ function renderSidebar(){
     }
 
     const pendingCount = pendingTodoCount(client);
+    const missingCount = isNewLayout() && !isTerminated ? pendingChecklistCount(client) : 0;
     const hasOverdueTodo = (client.todos||[]).some(t=>!t.done && t.dueDate && t.dueDate < todayIso());
     li.innerHTML = `
       <span class="seal ${status}" title="${sealTitle}"></span>
       <span class="client-name">${escapeHtml(clientDisplayName(client))}</span>
       ${pendingCount ? `<span class="todo-badge ${hasOverdueTodo?'overdue':''}" title="${pendingCount} tamamlanmamış iş${hasOverdueTodo?' — süresi geçmiş iş var':''}">${pendingCount}</span>` : ''}
+      ${missingCount ? `<span class="client-missing" title="Seanslarda ${missingCount} eksik iş">${missingCount} eksik</span>` : ''}
       <button class="client-edit" title="Adını düzenle">✎</button>
       <button class="client-del" title="Danışanı sil">✕</button>
     `;
@@ -7404,6 +7531,14 @@ document.getElementById('homeNavBtn').addEventListener('click', ()=>{
   render();
 });
 
+['calendar','tasks'].forEach(view=>{
+  document.getElementById(view + 'NavBtn').addEventListener('click', ()=>{
+    mainView = view;
+    document.body.classList.add('mobile-detail');
+    render();
+  });
+});
+
 document.getElementById('practiceNavBtn').addEventListener('click', ()=>{
   mainView = 'practice';
   document.body.classList.add('mobile-detail');
@@ -7562,7 +7697,7 @@ async function sendTaskReminder(taskId){
 
   const { subject, body } = buildTaskReminderEmail(task, me, target);
   practiceRemindersSending.add(taskId);
-  if(mainView === 'practice') renderPracticeContent();
+  rerenderPracticeTasks();
 
   let ok = false, errText = '';
   try{
@@ -7609,7 +7744,7 @@ async function sendTaskReminder(taskId){
   }else{
     alert('Hatırlatma gönderilemedi: ' + errText);
   }
-  if(mainView === 'practice') renderPracticeContent();
+  rerenderPracticeTasks();
 }
 
 /* ---------- Extra Google calendars: read-only, never shown as appointments ---------- */
@@ -10534,6 +10669,165 @@ function renderPracticeContent(){
   wirePracticePage();
 }
 
+// Shared practice tasks are shown on the Yönetim page and, in the new layout, on Ana Sayfa and Yapılacaklar.
+function rerenderPracticeTasks(){
+  if(mainView === 'practice') renderPracticeContent();
+  else refreshHomePracticeTasks(true);
+}
+
+function wirePracticeTasks(){
+  document.querySelectorAll('.practice-task-check').forEach(cb=>{
+    cb.addEventListener('change', async (ev)=>{
+      const row = ev.target.closest('[data-id]');
+      const id = row.getAttribute('data-id');
+      const task = (practiceState.tasks||[]).find(t=>t.id===id);
+      if(!task) return;
+      task.done = ev.target.checked;
+      task.doneAt = task.done ? Date.now() : null;
+      if(task.done){
+        const me = currentPersonId();
+        logPracticeActivity(`${personLabel(me)}, "${task.title}" işini tamamladı.`);
+        notifyTaskEvent('completed', { ...task, completedBy: me });
+        if(task.assignedTo === 'both'){
+          const target = me === 'kubilay' ? 'duygu' : 'kubilay';
+          pushInAppNotification(target, `${personLabel(me)}, ortak işi tamamladı: "${task.title}"`, 'taskCompleted');
+        }else if(task.assignedBy !== me){
+          pushInAppNotification(task.assignedBy, `${personLabel(me)}, senin atadığın işi tamamladı: "${task.title}"`, 'taskCompleted');
+        }
+      }
+      await savePracticeShared();
+      rerenderPracticeTasks();
+    });
+  });
+
+  document.querySelectorAll('#practiceTaskList .home-task-del, #practiceDoneTaskList .home-task-del').forEach(btn=>{
+    btn.addEventListener('click', async (ev)=>{
+      const row = ev.target.closest('[data-id]');
+      const id = row.getAttribute('data-id');
+      if(!confirm('Bu iş silinsin mi?')) return;
+      const task = (practiceState.tasks||[]).find(t=>t.id===id);
+      practiceState.tasks = (practiceState.tasks||[]).filter(t=>t.id!==id);
+      if(task){
+        const me = currentPersonId();
+        logPracticeActivity(`${personLabel(me)}, "${task.title}" işini sildi.`);
+        if(task.assignedBy === me){
+          if(task.assignedTo === 'both'){
+            const target = me === 'kubilay' ? 'duygu' : 'kubilay';
+            pushInAppNotification(target, `${personLabel(me)}, ortak bir işi sildi: "${task.title}"`, 'taskDeleted');
+          }else if(task.assignedTo !== me){
+            pushInAppNotification(task.assignedTo, `${personLabel(me)}, sana atadığı bir işi sildi: "${task.title}"`, 'taskDeleted');
+          }
+        }
+      }
+      await savePracticeShared();
+      rerenderPracticeTasks();
+    });
+  });
+
+  document.querySelectorAll('#practiceTaskList .home-task-row, #practiceDoneTaskList .home-task-row').forEach(row=>{
+    const id = row.getAttribute('data-id');
+    const task = (practiceState.tasks||[]).find(t=>t.id===id);
+    if(task){
+      // practiceState may be replaced by a background refresh while this row is open:
+      // carry what was changed here over to the live copy before saving.
+      const before = { note: task.note, subtasks: JSON.stringify(task.subtasks) };
+      wireTaskExtras(row, task, ()=>{
+        const live = (practiceState.tasks||[]).find(t=>t.id===id);
+        if(live && live !== task){
+          if(task.note !== before.note) live.note = task.note;
+          if(JSON.stringify(task.subtasks) !== before.subtasks) live.subtasks = jsonClone(task.subtasks);
+        }
+        return savePracticeShared();
+      }, rerenderPracticeTasks);
+    }
+    // Inline editing (same as the Home page): no pencil button, changes save as you go.
+    // The task is looked up again at event time because practiceState is refreshed in the background.
+    const liveTask = ()=> (practiceState.tasks||[]).find(t=>t.id===id);
+    const titleEl = row.querySelector('.practice-inline-title');
+    if(!titleEl) return;
+    const autoResize = ()=>{ titleEl.style.height = 'auto'; titleEl.style.height = titleEl.scrollHeight + 'px'; };
+    titleEl.addEventListener('input', autoResize);
+    autoResize();
+    titleEl.addEventListener('keydown', (ev)=>{ if(ev.key === 'Enter' && !ev.shiftKey){ ev.preventDefault(); titleEl.blur(); } });
+    titleEl.addEventListener('blur', async ()=>{
+      const t = liveTask();
+      if(!t) return;
+      const val = titleEl.value.trim();
+      if(!val){ titleEl.value = t.title; autoResize(); return; }
+      if(val === t.title) return;
+      t.title = val;
+      logPracticeActivity(`${personLabel(currentPersonId())}, "${t.title}" işini düzenledi.`);
+      await savePracticeShared();
+    });
+    row.querySelector('.practice-inline-assignee').addEventListener('change', async (ev)=>{
+      const t = liveTask();
+      if(!t) return;
+      const me = currentPersonId();
+      t.assignedTo = ev.target.value;
+      logPracticeActivity(`${personLabel(me)}, "${t.title}" işini ${personLabel(t.assignedTo)} olarak yeniden atadı.`);
+      const target = t.assignedTo === 'both' ? (me === 'kubilay' ? 'duygu' : 'kubilay') : t.assignedTo;
+      if(target !== me && !t.done) pushInAppNotification(target, `${personLabel(me)}, sana bir iş atadı: "${t.title}"`, 'taskAssigned');
+      await savePracticeShared();
+      rerenderPracticeTasks();
+    });
+    row.querySelector('.practice-inline-importance').addEventListener('change', async (ev)=>{
+      const t = liveTask();
+      if(!t) return;
+      t.importance = Number(ev.target.value);
+      await savePracticeShared();
+      rerenderPracticeTasks();
+    });
+    row.querySelector('.practice-inline-duedate').addEventListener('change', async (ev)=>{
+      const t = liveTask();
+      if(!t) return;
+      t.dueDate = ev.target.value;
+      await savePracticeShared();
+      rerenderPracticeTasks();
+    });
+  });
+
+  document.querySelectorAll('.practice-task-edit-btn').forEach(btn=>{
+    btn.addEventListener('click', (ev)=>{
+      const row = ev.target.closest('[data-id]');
+      editingPracticeTaskId = row.getAttribute('data-id');
+      rerenderPracticeTasks();
+    });
+  });
+
+  document.querySelectorAll('.practice-task-remind-btn').forEach(btn=>{
+    btn.addEventListener('click', (ev)=>{
+      const row = ev.target.closest('[data-id]');
+      if(row) sendTaskReminder(row.getAttribute('data-id'));
+    });
+  });
+
+  document.querySelectorAll('.practice-task-cancel-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      editingPracticeTaskId = null;
+      rerenderPracticeTasks();
+    });
+  });
+
+  document.querySelectorAll('.practice-task-save-btn').forEach(btn=>{
+    btn.addEventListener('click', async (ev)=>{
+      const row = ev.target.closest('[data-id]');
+      const id = row.getAttribute('data-id');
+      const task = (practiceState.tasks||[]).find(t=>t.id===id);
+      if(!task) return;
+      const newTitle = row.querySelector('.practice-task-edit-title').value.trim();
+      if(!newTitle) return;
+      task.title = newTitle;
+      task.assignedTo = row.querySelector('.practice-task-edit-assignee').value;
+      task.importance = Number(row.querySelector('.practice-task-edit-importance').value);
+      task.dueDate = row.querySelector('.practice-task-edit-duedate').value;
+      logPracticeActivity(`${personLabel(currentPersonId())}, "${task.title}" işini düzenledi.`);
+      editingPracticeTaskId = null;
+      await savePracticeShared();
+      rerenderPracticeTasks();
+    });
+  });
+}
+
 function wirePracticePage(){
   document.getElementById('backToListBtn').addEventListener('click', ()=>{
     document.body.classList.remove('mobile-detail');
@@ -10599,146 +10893,7 @@ function wirePracticePage(){
     renderPracticeContent();
   });
 
-  document.querySelectorAll('.practice-task-check').forEach(cb=>{
-    cb.addEventListener('change', async (ev)=>{
-      const row = ev.target.closest('[data-id]');
-      const id = row.getAttribute('data-id');
-      const task = (practiceState.tasks||[]).find(t=>t.id===id);
-      if(!task) return;
-      task.done = ev.target.checked;
-      task.doneAt = task.done ? Date.now() : null;
-      if(task.done){
-        const me = currentPersonId();
-        logPracticeActivity(`${personLabel(me)}, "${task.title}" işini tamamladı.`);
-        notifyTaskEvent('completed', { ...task, completedBy: me });
-        if(task.assignedTo === 'both'){
-          const target = me === 'kubilay' ? 'duygu' : 'kubilay';
-          pushInAppNotification(target, `${personLabel(me)}, ortak işi tamamladı: "${task.title}"`, 'taskCompleted');
-        }else if(task.assignedBy !== me){
-          pushInAppNotification(task.assignedBy, `${personLabel(me)}, senin atadığın işi tamamladı: "${task.title}"`, 'taskCompleted');
-        }
-      }
-      await savePracticeShared();
-      renderPracticeContent();
-    });
-  });
-
-  document.querySelectorAll('#practiceTaskList .home-task-del, #practiceDoneTaskList .home-task-del').forEach(btn=>{
-    btn.addEventListener('click', async (ev)=>{
-      const row = ev.target.closest('[data-id]');
-      const id = row.getAttribute('data-id');
-      if(!confirm('Bu iş silinsin mi?')) return;
-      const task = (practiceState.tasks||[]).find(t=>t.id===id);
-      practiceState.tasks = (practiceState.tasks||[]).filter(t=>t.id!==id);
-      if(task){
-        const me = currentPersonId();
-        logPracticeActivity(`${personLabel(me)}, "${task.title}" işini sildi.`);
-        if(task.assignedBy === me){
-          if(task.assignedTo === 'both'){
-            const target = me === 'kubilay' ? 'duygu' : 'kubilay';
-            pushInAppNotification(target, `${personLabel(me)}, ortak bir işi sildi: "${task.title}"`, 'taskDeleted');
-          }else if(task.assignedTo !== me){
-            pushInAppNotification(task.assignedTo, `${personLabel(me)}, sana atadığı bir işi sildi: "${task.title}"`, 'taskDeleted');
-          }
-        }
-      }
-      await savePracticeShared();
-      renderPracticeContent();
-    });
-  });
-
-  document.querySelectorAll('#practiceTaskList .home-task-row, #practiceDoneTaskList .home-task-row').forEach(row=>{
-    const id = row.getAttribute('data-id');
-    const task = (practiceState.tasks||[]).find(t=>t.id===id);
-    if(task){
-      wireTaskExtras(row, task, savePracticeShared, renderPracticeContent);
-    }
-    // Inline editing (same as the Home page): no pencil button, changes save as you go.
-    // The task is looked up again at event time because practiceState is refreshed in the background.
-    const liveTask = ()=> (practiceState.tasks||[]).find(t=>t.id===id);
-    const titleEl = row.querySelector('.practice-inline-title');
-    if(!titleEl) return;
-    const autoResize = ()=>{ titleEl.style.height = 'auto'; titleEl.style.height = titleEl.scrollHeight + 'px'; };
-    titleEl.addEventListener('input', autoResize);
-    autoResize();
-    titleEl.addEventListener('keydown', (ev)=>{ if(ev.key === 'Enter' && !ev.shiftKey){ ev.preventDefault(); titleEl.blur(); } });
-    titleEl.addEventListener('blur', async ()=>{
-      const t = liveTask();
-      if(!t) return;
-      const val = titleEl.value.trim();
-      if(!val){ titleEl.value = t.title; autoResize(); return; }
-      if(val === t.title) return;
-      t.title = val;
-      logPracticeActivity(`${personLabel(currentPersonId())}, "${t.title}" işini düzenledi.`);
-      await savePracticeShared();
-    });
-    row.querySelector('.practice-inline-assignee').addEventListener('change', async (ev)=>{
-      const t = liveTask();
-      if(!t) return;
-      const me = currentPersonId();
-      t.assignedTo = ev.target.value;
-      logPracticeActivity(`${personLabel(me)}, "${t.title}" işini ${personLabel(t.assignedTo)} olarak yeniden atadı.`);
-      const target = t.assignedTo === 'both' ? (me === 'kubilay' ? 'duygu' : 'kubilay') : t.assignedTo;
-      if(target !== me && !t.done) pushInAppNotification(target, `${personLabel(me)}, sana bir iş atadı: "${t.title}"`, 'taskAssigned');
-      await savePracticeShared();
-      renderPracticeContent();
-    });
-    row.querySelector('.practice-inline-importance').addEventListener('change', async (ev)=>{
-      const t = liveTask();
-      if(!t) return;
-      t.importance = Number(ev.target.value);
-      await savePracticeShared();
-      renderPracticeContent();
-    });
-    row.querySelector('.practice-inline-duedate').addEventListener('change', async (ev)=>{
-      const t = liveTask();
-      if(!t) return;
-      t.dueDate = ev.target.value;
-      await savePracticeShared();
-      renderPracticeContent();
-    });
-  });
-
-  document.querySelectorAll('.practice-task-edit-btn').forEach(btn=>{
-    btn.addEventListener('click', (ev)=>{
-      const row = ev.target.closest('[data-id]');
-      editingPracticeTaskId = row.getAttribute('data-id');
-      renderPracticeContent();
-    });
-  });
-
-  document.querySelectorAll('.practice-task-remind-btn').forEach(btn=>{
-    btn.addEventListener('click', (ev)=>{
-      const row = ev.target.closest('[data-id]');
-      if(row) sendTaskReminder(row.getAttribute('data-id'));
-    });
-  });
-
-  document.querySelectorAll('.practice-task-cancel-btn').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      editingPracticeTaskId = null;
-      renderPracticeContent();
-    });
-  });
-
-  document.querySelectorAll('.practice-task-save-btn').forEach(btn=>{
-    btn.addEventListener('click', async (ev)=>{
-      const row = ev.target.closest('[data-id]');
-      const id = row.getAttribute('data-id');
-      const task = (practiceState.tasks||[]).find(t=>t.id===id);
-      if(!task) return;
-      const newTitle = row.querySelector('.practice-task-edit-title').value.trim();
-      if(!newTitle) return;
-      task.title = newTitle;
-      task.assignedTo = row.querySelector('.practice-task-edit-assignee').value;
-      task.importance = Number(row.querySelector('.practice-task-edit-importance').value);
-      task.dueDate = row.querySelector('.practice-task-edit-duedate').value;
-      logPracticeActivity(`${personLabel(currentPersonId())}, "${task.title}" işini düzenledi.`);
-      editingPracticeTaskId = null;
-      await savePracticeShared();
-      renderPracticeContent();
-    });
-  });
+  wirePracticeTasks();
 
   document.querySelectorAll('.practice-activity-del').forEach(btn=>{
     btn.addEventListener('click', async (ev)=>{
@@ -11281,6 +11436,16 @@ function renderSettingsPage(){
     <div id="clientSub">${escapeHtml(currentUser.email || '')}</div>
 
     <div class="settings-section">
+      <h3>🖥️ Görünüm</h3>
+      <p>Bu seçim yalnızca senin hesabını etkiler. İstediğin zaman değiştirebilirsin, verilerin aynı kalır.</p>
+      <div class="layout-options">
+        ${[['new','Yeni görünüm','Menü solda alt alta. Ana sayfada takvim, yapılacaklar ve eksik işler birlikte; Takvim ve Yapılacaklar için ayrı sayfalar.'],
+           ['classic','Klasik görünüm','Uygulamanın önceki hali. Ana sayfada yapılacaklar ve takvim.']].map(([id,title,text])=>`
+        <label class="layout-option"><input type="radio" name="layoutMode" value="${id}" ${(isNewLayout() ? 'new' : 'classic') === id ? 'checked' : ''}><span><strong>${title}</strong><small>${text}</small></span></label>`).join('')}
+      </div>
+    </div>
+
+    <div class="settings-section">
       <h3 class="practice-section-toggle" data-section="provider">
         <span>🩺 Uzman Bilgileri</span>
         <span class="practice-section-arrow">${practiceSectionCollapsed.provider ? '▸' : '▾'}</span>
@@ -11409,6 +11574,14 @@ function renderSettingsPage(){
     </div>
   `;
 
+  document.querySelectorAll('input[name="layoutMode"]').forEach(radio=>{
+    radio.addEventListener('change', ()=>{
+      state.layoutMode = radio.value;
+      calendarViewModeInitialized = false; // each layout remembers its own Gün/Hafta/Ay choice
+      saveState();
+      render();
+    });
+  });
   document.getElementById('backToListBtn').addEventListener('click', ()=>{
     document.body.classList.remove('mobile-detail');
   });
@@ -11726,7 +11899,7 @@ function calendarRangeLabel(start, end){
 
 async function loadHomeCalendarView(){
   if(!calendarViewModeInitialized){
-    calendarViewMode = getCalendarPrefs().lastViewMode || 'month';
+    calendarViewMode = isNewLayout() ? (getCalendarPrefs().newLayoutViewMode || 'week') : (getCalendarPrefs().lastViewMode || 'month');
     calendarViewModeInitialized = true;
   }
   const box = document.getElementById('homeCalendarList');
@@ -11751,7 +11924,7 @@ async function loadHomeCalendarView(){
     btn.addEventListener('click', ()=>{
       calendarViewMode = btn.getAttribute('data-gran');
       if(!state.calendarPrefs) state.calendarPrefs = { weekStartsMonday: true, use24HourTime: false };
-      state.calendarPrefs.lastViewMode = calendarViewMode;
+      state.calendarPrefs[isNewLayout() ? 'newLayoutViewMode' : 'lastViewMode'] = calendarViewMode;
       saveState();
       renderHome();
     });
@@ -11807,6 +11980,8 @@ async function refreshCalendarView(){
 }
 
 function renderCalendarGrid(rangeStart, byDate){
+  if(useRoomyCalendar() && calendarViewMode === 'week') return renderRoomyWeekGrid(rangeStart, byDate);
+  if(useRoomyCalendar() && calendarViewMode === 'month') return renderRoomyMonthGrid(rangeStart, byDate);
   if(calendarViewMode === 'month') return renderMonthGrid(rangeStart, byDate);
   if(calendarViewMode === 'week') return renderWeekGrid(rangeStart, byDate);
   return renderDayGrid(rangeStart);
@@ -11855,7 +12030,7 @@ function renderWeekGrid(weekStart, byDate){
     if(iso === todayStr) cls.push('today');
     if(iso === calendarSelectedDate) cls.push('selected');
     cells += `<button type="button" class="${cls.join(' ')}" data-date="${iso}">
-      <span class="cal-week-cell-day">${dayNamesFull[d.getDay()].slice(0,3)}</span>
+      <span class="cal-week-cell-day">${isNewLayout() ? ['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'][d.getDay()] : dayNamesFull[d.getDay()].slice(0,3)}</span>
       <span class="cal-week-cell-num">${d.getDate()}</span>
       ${count?`<span class="cal-week-cell-count">${count}</span>`:''}
     </button>`;
@@ -11871,7 +12046,8 @@ function renderDayGrid(dayStart){
 
 function wireCalendarGrid(byDate){
   document.querySelectorAll('#calGridContainer [data-date]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
+    btn.addEventListener('click', (ev)=>{
+      if(ev.target.closest('.cal-client-link')) return; // an appointment was clicked: it opens the client
       calendarSelectedDate = btn.getAttribute('data-date');
       const { start } = getCalendarRangeForView();
       document.getElementById('calGridContainer').innerHTML = renderCalendarGrid(start, byDate);
@@ -11879,6 +12055,7 @@ function wireCalendarGrid(byDate){
       renderCalendarSelectedList(byDate);
     });
   });
+  if(useRoomyCalendar()) wirePastCalendarButtons(document.getElementById('calGridContainer'));
 }
 
 /* ---------- Home calendar: create an appointment straight from a chosen day ---------- */
@@ -11971,7 +12148,7 @@ function renderCalendarSelectedList(byDate){
   addBtn.innerHTML = `<span class="plus">+</span><span class="txt"><span>Yeni randevu</span><span class="sub">${escapeHtml(turkishDayName(calendarSelectedDate))}, ${escapeHtml(formatShortDate(calendarSelectedDate))}</span></span>`;
   addBtn.addEventListener('click', ()=> openHomeAppointmentDialog(calendarSelectedDate));
   listBox.insertBefore(addBtn, listBox.firstChild);
-  if(getExtraCalendars().length && !(calendarViewMode === 'week' && weekShowFullWeek)){
+  if(getExtraCalendars().length && !(calendarViewMode === 'week' && weekShowFullWeek && !useRoomyCalendar())){
     const day = calendarSelectedDate;
     const holder = document.createElement('div');
     listBox.appendChild(holder);
@@ -11991,7 +12168,9 @@ function renderCalendarSelectedListInner(byDate, listBox){
     </div>`;
   }).join('');
 
-  if(calendarViewMode === 'week'){
+  if(calendarViewMode === 'week' && useRoomyCalendar()){
+    listBox.innerHTML = ''; // the week grid already lists every appointment
+  }else if(calendarViewMode === 'week'){
     let html;
     if(weekShowFullWeek){
       const { start } = getCalendarRangeForView();
@@ -12029,7 +12208,7 @@ function renderCalendarSelectedListInner(byDate, listBox){
 function sizeHomeCalendar(){
   const el = document.getElementById('homeCalendarList');
   if(!el) return;
-  if(window.innerWidth <= 768){ el.style.minHeight = ''; return; }
+  if(isNewLayout() || window.innerWidth <= 768){ el.style.minHeight = ''; return; }
   const top = el.getBoundingClientRect().top + window.scrollY;
   el.style.minHeight = Math.max(320, window.innerHeight - top - 20) + 'px';
 }
@@ -12040,9 +12219,7 @@ function todoOwnerById(id){
   return state.clients.find(c=>c.id===id) || (state.prospects||[]).find(p=>p.id===id) || { todos: [] };
 }
 
-function renderHome(){
-  requestAnimationFrame(sizeHomeCalendar);
-  const main = document.getElementById('main');
+function collectHomeTasks(){
   if(!state.generalTodos) state.generalTodos = [];
       if(!state.prospects) state.prospects = [];
 
@@ -12072,18 +12249,11 @@ function renderHome(){
   }
   doneTasks.sort((a,b)=> (b.todo.doneAt||'').localeCompare(a.todo.doneAt||''));
 
-  main.innerHTML = `
-    <button class="back-to-list" id="backToListBtn">← Danışanlar</button>
-    <div id="clientHeader"><h2>Ana Sayfa</h2></div>
-    ${formAlertsBannerHtml()}
-    <div id="clientSub">${tasks.length} bekleyen iş • sağda danışan randevuları</div>
-    ${birthdayBannerHtml()}
-    <div class="home-mobile-tabs">
-      <button class="home-tab-btn ${homeMobileTab==='tasks'?'active':''}" data-tab="tasks">✅ Görevler</button>
-      <button class="home-tab-btn ${homeMobileTab==='calendar'?'active':''}" data-tab="calendar">📅 Takvim</button>
-    </div>
-    <div class="home-columns home-mobile-tab-${homeMobileTab}">
-      <div class="home-tasks-col">
+  return { tasks, doneTasks };
+}
+
+function homeTasksHtml(tasks, doneTasks){
+  return `
         <div class="todo-add-row">
           <input type="text" class="home-todo-text" placeholder="Yapılacak iş…">
           <select class="home-todo-importance">
@@ -12118,6 +12288,29 @@ function renderHome(){
         <div id="homeDoneTaskList" class="${homeDoneCollapsed ? 'collapsed' : ''}">
           ${doneTasks.map(({clientId,clientName,todo})=>homeTaskRowHtml(clientId,clientName,todo)).join('')}
         </div>` : ''}
+  `;
+}
+
+function renderHome(){
+  if(isNewLayout()){ renderNewHome(); return; }
+  requestAnimationFrame(sizeHomeCalendar);
+  const main = document.getElementById('main');
+  const { tasks, doneTasks } = collectHomeTasks();
+  if(homeMobileTab === 'missing') homeMobileTab = 'tasks'; // that tab only exists in the new layout
+
+  main.innerHTML = `
+    <button class="back-to-list" id="backToListBtn">← Danışanlar</button>
+    <div id="clientHeader"><h2>Ana Sayfa</h2></div>
+    ${formAlertsBannerHtml()}
+    <div id="clientSub">${tasks.length} bekleyen iş • sağda danışan randevuları</div>
+    ${birthdayBannerHtml()}
+    <div class="home-mobile-tabs">
+      <button class="home-tab-btn ${homeMobileTab==='tasks'?'active':''}" data-tab="tasks">✅ Görevler</button>
+      <button class="home-tab-btn ${homeMobileTab==='calendar'?'active':''}" data-tab="calendar">📅 Takvim</button>
+    </div>
+    <div class="home-columns home-mobile-tab-${homeMobileTab}">
+      <div class="home-tasks-col">
+        ${homeTasksHtml(tasks, doneTasks)}
       </div>
       <div class="home-calendar-col">
         <h3 class="home-col-title">📅 Danışan Randevuları</h3>
@@ -12127,7 +12320,11 @@ function renderHome(){
   `;
 
   loadHomeCalendarView();
+  wireHomePage();
+  wireHomeTasks();
+}
 
+function wireHomePage(){
   document.querySelectorAll('.owed-client-name.cal-client-link').forEach(link=>{
     link.addEventListener('click', ()=>{
       const clientId = link.getAttribute('data-client-id');
@@ -12159,6 +12356,9 @@ function renderHome(){
     document.body.classList.remove('mobile-detail');
   });
 
+}
+
+function wireHomeTasks(){
   const homeDoneToggle = document.getElementById('homeDoneToggle');
   if(homeDoneToggle){
     homeDoneToggle.addEventListener('click', ()=>{
@@ -12194,7 +12394,7 @@ function renderHome(){
     renderHome();
   });
 
-  document.querySelectorAll('.home-task-row').forEach(row=>{
+  document.querySelectorAll('#homeTaskList .home-task-row, #homeDoneTaskList .home-task-row').forEach(row=>{
     const clientId = row.getAttribute('data-client-id');
     const todoId = row.getAttribute('data-todo-id');
     row.querySelector('.home-task-check').addEventListener('change', (ev)=>{
@@ -12262,6 +12462,193 @@ function renderHome(){
       });
     }
   });
+}
+
+/* ---------- New layout: Ana Sayfa, Takvim and Yapılacaklar pages ---------- */
+const SESSION_CHECKS = [['paymentDone','Ödeme'], ['invoiceDone','Fatura'], ['notesDone','Seans notları'], ['nextDone','Sonraki seans']];
+const MISSING_ROWS_SHOWN = 8;
+let missingShowAll = false;
+let practiceLoadFailed = false;
+
+// On phones the compact calendar is used in both layouts; seven columns of names would not fit.
+const phoneQuery = window.matchMedia('(max-width: 768px)');
+function useRoomyCalendar(){ return isNewLayout() && !phoneQuery.matches; }
+phoneQuery.addEventListener('change', ()=>{
+  if(state && isNewLayout() && document.getElementById('calGridContainer')) refreshCalendarView();
+});
+
+// Same rule as the red dot in the client list (clientStatus), split into the four checks.
+function missingWorkRows(){
+  const rows = [];
+  (state.clients||[]).forEach(client=>{
+    if(client.profile && client.profile.terminated) return;
+    if(clientStatus(client) !== 'red') return;
+    const noInvoice = !!(client.profile && client.profile.noInvoice);
+    const sessions = client.sessions.filter(s=> isSessionDue(s) && !isSessionFullyDone(s, client));
+    const counts = {};
+    SESSION_CHECKS.forEach(([key])=>{
+      counts[key] = (key === 'invoiceDone' && noInvoice) ? null
+        : sessions.filter(s=> !s[key] && !(s.disabledChecks||[]).includes(key)).length;
+    });
+    const total = SESSION_CHECKS.reduce((sum,[key])=> sum + (counts[key]||0), 0);
+    const lastDate = sessions.map(s=>s.date||'').sort().pop();
+    rows.push({ client, sessions, counts, total, lastDate });
+  });
+  return rows.sort((a,b)=> (b.lastDate||'').localeCompare(a.lastDate||'') || b.total - a.total);
+}
+
+function missingWorkHtml(rows){
+  const done = state.clients.filter(c=> !(c.profile && c.profile.terminated) && clientStatus(c) === 'green').length;
+  const doneLine = done ? `<div class="nl-missing-done"><span class="seal green"></span>${done} danışanın işleri tamam</div>` : '';
+  if(!rows.length) return `<div class="todo-empty">Eksik iş yok.</div>${doneLine}`;
+  const shown = missingShowAll ? rows : rows.slice(0, MISSING_ROWS_SHOWN);
+  const cell = (n, label)=> `<td data-label="${label}">${n === null ? '<span class="nl-chip off">Yok</span>'
+    : n ? `<span class="nl-chip bad">! Eksik${n > 1 ? ` (${n})` : ''}</span>` : '<span class="nl-chip ok">✓ Tamam</span>'}</td>`;
+  return `<table class="nl-missing">
+    <thead><tr><th>Danışan ve seans</th>${SESSION_CHECKS.map(([,label])=>`<th>${label}</th>`).join('')}</tr></thead>
+    <tbody>${shown.map(r=>`<tr data-client-id="${escapeAttr(String(r.client.id))}">
+      <td><button type="button" class="nl-missing-name"><span class="seal red"></span><span><strong>${escapeHtml(clientDisplayName(r.client))}</strong><small>${r.sessions.length > 1 ? `${r.sessions.length} seansta eksik` : r.lastDate ? `${formatShortDate(r.lastDate)} seansı` : 'Tarihsiz seans'}</small></span></button></td>
+      ${SESSION_CHECKS.map(([key,label])=> cell(r.counts[key], label)).join('')}
+    </tr>`).join('')}</tbody></table>
+    ${rows.length > MISSING_ROWS_SHOWN ? `<button type="button" class="nl-link" id="missingShowAllBtn">${missingShowAll ? 'Daha az göster' : `Tümünü göster (${rows.length})`}</button>` : ''}
+    ${doneLine}`;
+}
+
+function wireMissingWork(rows){
+  document.querySelectorAll('.nl-missing tbody tr').forEach(tr=>{
+    tr.addEventListener('click', ()=>{
+      const row = rows.find(r=> String(r.client.id) === tr.getAttribute('data-client-id'));
+      if(!row) return;
+      row.sessions.forEach(s=>{ sessionCollapseOverrides[s.id] = false; }); // open the sessions that need work
+      activeClientId = row.client.id;
+      mainView = 'client';
+      document.body.classList.add('mobile-detail');
+      render();
+    });
+  });
+  const more = document.getElementById('missingShowAllBtn');
+  if(more) more.addEventListener('click', ()=>{ missingShowAll = !missingShowAll; renderHome(); });
+}
+
+// Yönetim tasks: the same rows (and handlers) as on the Yönetim page.
+function homePracticeTasksHtml(){
+  if(!practiceState) return `<div class="todo-empty">${practiceLoadFailed ? 'Yönetim işleri yüklenemedi.' : 'Yükleniyor…'}</div>`;
+  const pending = (practiceState.tasks||[]).filter(t=>!t.done).sort((a,b)=> homeSortMode === 'importance'
+    ? (b.importance||0) - (a.importance||0) || (a.dueDate||'9999').localeCompare(b.dueDate||'9999')
+    : (a.dueDate||'9999').localeCompare(b.dueDate||'9999') || (b.importance||0) - (a.importance||0));
+  return `<div id="practiceTaskList">${pending.length ? pending.map(practiceTaskRowHtml).join('') : '<div class="todo-empty">Bekleyen iş yok.</div>'}</div>`;
+}
+
+// force=false (background refresh) leaves the list alone while someone is typing in it.
+function refreshHomePracticeTasks(force){
+  const box = document.getElementById('homePracticeTasks');
+  if(!box) return;
+  if(!force && box.contains(document.activeElement)) return;
+  box.innerHTML = homePracticeTasksHtml();
+  if(practiceState) wirePracticeTasks();
+}
+
+function calEventChipHtml({ ev, client }){
+  const time = ev.start.dateTime ? formatEventTime(ev.start.dateTime) : 'Tüm gün';
+  const session = (client.sessions||[]).find(s=> s.calendarEventId && s.calendarEventId === ev.id);
+  const status = session && isSessionDue(session) ? (isSessionFullyDone(session, client) ? 'green' : 'red') : '';
+  const name = clientDisplayName(client);
+  return `<button type="button" class="nl-event cal-client-link" data-client-id="${escapeAttr(String(client.id))}" title="${escapeAttr(`${time} ${name}${status === 'red' ? ' (eksik iş var)' : ''}`)}">
+    <span class="nl-event-time">${time}</span><span class="nl-event-name">${status ? `<span class="seal ${status}"></span>` : ''}${escapeHtml(name)}</span></button>`;
+}
+
+function eventsByTime(items){
+  return (items||[]).slice().sort((a,b)=> (a.ev.start.dateTime||'').localeCompare(b.ev.start.dateTime||''));
+}
+
+function renderRoomyWeekGrid(weekStart, byDate){
+  const names = ['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
+  let cols = '';
+  for(let i=0;i<7;i++){
+    const d = addDaysLocal(weekStart, i);
+    const iso = isoDate(d);
+    cols += `<div class="nl-day ${iso === todayIso() ? 'today' : ''} ${iso === calendarSelectedDate ? 'selected' : ''}" data-date="${iso}">
+      <button type="button" class="nl-day-head">${names[d.getDay()]} ${d.getDate()}</button>${eventsByTime(byDate[iso]).map(calEventChipHtml).join('')}</div>`;
+  }
+  return `<div class="nl-week">${cols}</div>`;
+}
+
+function renderRoomyMonthGrid(monthStart, byDate){
+  const mondayFirst = getCalendarPrefs().weekStartsMonday;
+  const names = mondayFirst ? ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'] : ['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
+  const year = monthStart.getFullYear(), month = monthStart.getMonth();
+  const offset = (new Date(year, month, 1).getDay() + (mondayFirst ? 6 : 0)) % 7;
+  const max = mainView === 'calendar' ? 3 : 1;
+  let cells = '<div class="nl-mday empty"></div>'.repeat(offset);
+  for(let day=1; day<=new Date(year, month+1, 0).getDate(); day++){
+    const iso = `${year}-${pad2(month+1)}-${pad2(day)}`;
+    const items = eventsByTime(byDate[iso]);
+    cells += `<div class="nl-mday ${iso === todayIso() ? 'today' : ''} ${iso === calendarSelectedDate ? 'selected' : ''}" data-date="${iso}">
+      <button type="button" class="nl-day-head">${day}</button>${items.slice(0, max).map(calEventChipHtml).join('')}${items.length > max ? `<span class="nl-more">+${items.length - max} randevu</span>` : ''}</div>`;
+  }
+  return `<div class="nl-month"><div class="nl-month-names">${names.map(n=>`<span>${n}</span>`).join('')}</div><div class="nl-month-cells">${cells}</div></div>`;
+}
+
+function renderNewHome(){
+  const main = document.getElementById('main');
+  const { tasks, doneTasks } = collectHomeTasks();
+  const today = todayIso();
+  const dateLine = `${turkishDayName(today)}, ${formatShortDate(today)}`;
+  const back = `<button class="back-to-list" id="backToListBtn">← Danışanlar</button>`;
+  const calendarCard = `<section class="nl-card nl-calendar"><div id="homeCalendarList">Yükleniyor…</div></section>`;
+  const tasksCard = `<section class="nl-card nl-tasks">
+      <div class="nl-card-head"><h3>Yapılacaklar</h3><span>${tasks.length} bekleyen iş</span></div>
+      ${homeTasksHtml(tasks, doneTasks)}
+    </section>`;
+  const practiceCard = `<section class="nl-card nl-practice">
+      <div class="nl-card-head"><h3>Yönetim işleri</h3><button type="button" class="nl-link" id="openPracticeBtn">Yönetim'i aç</button></div>
+      <div id="homePracticeTasks">${homePracticeTasksHtml()}</div>
+    </section>`;
+
+  if(mainView === 'calendar'){
+    main.innerHTML = `${back}<div id="clientHeader"><h2>Takvim</h2></div><div id="clientSub">${dateLine}</div>
+      <div class="nl-calendar-page">${calendarCard}</div>`;
+  }else if(mainView === 'tasks'){
+    main.innerHTML = `${back}<div id="clientHeader"><h2>Yapılacaklar</h2></div><div id="clientSub">${dateLine}</div>
+      <div class="nl-tasks-page">${tasksCard}${practiceCard}</div>`;
+  }else{
+    const missing = missingWorkRows();
+    const tab = (id,label)=> `<button class="home-tab-btn ${homeMobileTab===id?'active':''}" data-tab="${id}">${label}</button>`;
+    main.innerHTML = `${back}
+      <div id="clientHeader"><h2>Ana Sayfa</h2>
+        <div class="nl-head-actions">
+          <button type="button" id="homeNewApptBtn">+ Randevu</button>
+          <button type="button" id="homeNewClientBtn">+ Yeni danışan</button>
+        </div>
+      </div>
+      <div id="clientSub">${dateLine}${missing.length ? ` • ${missing.length} danışanda eksik iş var` : ''}</div>
+      ${formAlertsBannerHtml()}
+      ${birthdayBannerHtml()}
+      <div class="home-mobile-tabs">${tab('tasks','Yapılacaklar')}${tab('calendar','Takvim')}${tab('missing','Eksik işler')}</div>
+      <div class="nl-home nl-tab-${homeMobileTab}">
+        <div class="nl-col">
+          ${calendarCard}
+          <section class="nl-card nl-missing-card">
+            <div class="nl-card-head"><h3>Eksik işler</h3><span>${missing.length ? `${missing.length} danışan, ${missing.reduce((n,r)=>n+r.total,0)} eksik` : ''}</span></div>
+            ${missingWorkHtml(missing)}
+          </section>
+        </div>
+        <div class="nl-col">${tasksCard}${practiceCard}</div>
+      </div>`;
+    wireMissingWork(missing);
+    document.getElementById('homeNewApptBtn').addEventListener('click', ()=> openHomeAppointmentDialog(todayIso()));
+    document.getElementById('homeNewClientBtn').addEventListener('click', ()=> document.getElementById('newClientBtn').click());
+  }
+
+  wireHomePage();
+  if(mainView !== 'tasks') loadHomeCalendarView();
+  if(mainView !== 'calendar'){
+    wireHomeTasks();
+    // Importance, date and client appear once the to-do text is being written.
+    document.querySelector('.home-todo-text').addEventListener('focus', (ev)=> ev.target.closest('.todo-add-row').classList.add('expanded'));
+    if(practiceState) wirePracticeTasks();
+    document.getElementById('openPracticeBtn').addEventListener('click', ()=>{ mainView = 'practice'; render(); });
+  }
 }
 
 function wireHomeClientPicker(){
