@@ -2527,12 +2527,12 @@
 
   .nl-tasks{max-width:980px;}
   /* Client and prospect pages: buttons in the style of the rest of the app */
-  .layout-new.on-detail #main button svg, .layout-new.on-detail #main a svg, .layout-new.on-detail #main .session-link-badge svg{width:16px; height:16px; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;}
+  .nl-i{width:16px; height:16px; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;}
   .layout-new.on-detail #main button:focus-visible, .layout-new.on-detail #main a:focus-visible{outline:2px solid var(--green); outline-offset:2px;}
   .layout-new.on-detail .header-icon-btn{width:36px; height:36px; box-sizing:border-box; background:var(--card); border-color:var(--card-line); color:var(--ink);}
   .layout-new.on-detail .header-icon-btn.wa{color:#1c8a4b;}
   .layout-new.on-detail .header-icon-btn:hover{background:var(--highlight); filter:none;}
-  .layout-new.on-detail .header-profile-btn, .layout-new.on-detail .action-row .add-session-toggle, .layout-new.on-detail #main .contact-btn, .layout-new.on-detail #main .settings-btn, .layout-new.on-detail .invoice-actions button, .layout-new.on-detail .session-noshow-btn, .layout-new.on-detail .session-late-btn, .layout-new.on-detail .session-resync-btn, .layout-new.on-detail .form-actions button, .layout-new.on-detail .prospect-convert-btn, .layout-new.on-detail #todoPanel .todo-add-btn{
+  .layout-new.on-detail .header-profile-btn, .layout-new.on-detail .action-row .add-session-toggle, .layout-new.on-detail #main .contact-btn, .layout-new.on-detail #main .settings-btn, .layout-new.on-detail .invoice-actions button, .layout-new.on-detail .session-noshow-btn, .layout-new.on-detail .session-late-btn, .layout-new.on-detail .session-resync-btn, .layout-new.on-detail #main .form-actions button, .layout-new.on-detail .prospect-convert-btn{
     display:inline-flex; align-items:center; justify-content:center; gap:7px; box-sizing:border-box; min-height:36px; padding:0 14px; border:1px solid var(--card-line); border-radius:999px; background:var(--card); color:var(--ink); font-size:13px; font-weight:500; line-height:1.25; text-align:center;}
   .layout-new.on-detail .header-profile-btn:hover, .layout-new.on-detail .action-row .add-session-toggle:hover, .layout-new.on-detail #main .contact-btn:hover, .layout-new.on-detail #main .settings-btn:hover, .layout-new.on-detail .invoice-actions button:hover, .layout-new.on-detail .session-noshow-btn:hover, .layout-new.on-detail .session-late-btn:hover, .layout-new.on-detail .session-resync-btn:hover, .layout-new.on-detail #cancelSessionBtn:hover{border-color:var(--highlight-line); background:var(--highlight); filter:none;}
   .layout-new.on-detail .action-row{flex-wrap:wrap; gap:8px;}
@@ -2540,8 +2540,8 @@
   /* The button of the section that is open stands out. */
   .layout-new.on-detail #main:has(#profilePanel.open) #toggleProfileBtn, .layout-new.on-detail #main:has(#todoPanel.open) #toggleTodoBtn, .layout-new.on-detail #main:has(#calendarPanel.open) #toggleCalendarBtn, .layout-new.on-detail #main:has(#clientHistoryPanel.open) #toggleHistoryBtn, .layout-new.on-detail #main:has(#formsPanel.open) #toggleFormsBtn, .layout-new.on-detail .prospect-action-row .add-session-toggle.active{background:var(--highlight); border-color:var(--highlight-line); font-weight:600;}
   .layout-new.on-detail #toggleFormBtn{margin-left:auto;}
-  .layout-new.on-detail #main #toggleFormBtn, .layout-new.on-detail #main #saveSessionBtn, .layout-new.on-detail #main .cal-create-btn, .layout-new.on-detail #main .prospect-convert-btn, .layout-new.on-detail #main .consult-create, .layout-new.on-detail #main #sendFormsBtn, .layout-new.on-detail #main .todo-add-btn{background:var(--green); border-color:var(--green); color:#fff; font-weight:600;}
-  .layout-new.on-detail #main #toggleFormBtn:hover, .layout-new.on-detail #main #saveSessionBtn:hover, .layout-new.on-detail #main .cal-create-btn:hover, .layout-new.on-detail #main .prospect-convert-btn:hover, .layout-new.on-detail #main .consult-create:hover, .layout-new.on-detail #main #sendFormsBtn:hover, .layout-new.on-detail #main .todo-add-btn:hover{background:var(--green); border-color:var(--green); filter:brightness(1.08);}
+  .layout-new.on-detail #main #toggleFormBtn, .layout-new.on-detail #main #saveSessionBtn, .layout-new.on-detail #main .cal-create-btn, .layout-new.on-detail #main .prospect-convert-btn, .layout-new.on-detail #main .consult-create, .layout-new.on-detail #main #sendFormsBtn{background:var(--green); border-color:var(--green); color:#fff; font-weight:600;}
+  .layout-new.on-detail #main #toggleFormBtn:hover, .layout-new.on-detail #main #saveSessionBtn:hover, .layout-new.on-detail #main .cal-create-btn:hover, .layout-new.on-detail #main .prospect-convert-btn:hover, .layout-new.on-detail #main .consult-create:hover, .layout-new.on-detail #main #sendFormsBtn:hover{background:var(--green); border-color:var(--green); filter:brightness(1.08);}
   .layout-new.on-detail #main .settings-btn.danger{background:none; border-color:transparent; color:var(--red);}
   .layout-new.on-detail #main .settings-btn.danger:hover{background:var(--red-bg);}
   .layout-new.on-detail #main button:disabled{opacity:.6; cursor:default;}
@@ -2570,10 +2570,6 @@
   .layout-new.on-detail .field-block > button{align-self:flex-start;}
   .layout-new.on-detail #main button{font-family:inherit;}
   .layout-new.on-detail #main .field-block > input[type="text"], .layout-new.on-detail #main .field-block > input[type="number"], .layout-new.on-detail #main .field-block > select, .layout-new.on-detail #main .field-block input.profile-rate{box-sizing:border-box; min-height:38px; padding:8px 10px; border:1px solid var(--card-line); border-radius:6px; background:#fdfcfd; color:var(--ink); font-family:inherit; font-size:14px;}
-  .layout-new.on-detail #todoPanel .new-task-extras{display:contents;}
-  .layout-new.on-detail #todoPanel .new-task-extras-body{order:9; flex:1 0 100%; box-sizing:border-box; margin-top:0;}
-  .layout-new.on-detail #todoPanel .todo-add-row input, .layout-new.on-detail #todoPanel .todo-add-row select{min-height:36px; box-sizing:border-box; border-radius:8px;}
-  .layout-new.on-detail #todoPanel .new-task-extras-toggle{display:inline-flex; align-items:center; gap:7px; min-height:34px; padding:0 14px; border:1px solid var(--card-line); border-radius:999px; background:var(--paper); color:var(--ink); font-weight:500;}
   @media (max-width: 768px){
     .layout-new.on-detail .header-icon-btn, .layout-new.on-detail .header-profile-btn{height:42px; min-height:42px;}
     .layout-new.on-detail .header-icon-btn{width:42px;}
@@ -2585,21 +2581,21 @@
     .layout-new.on-detail #main .action-row .add-session-toggle svg ~ svg{position:absolute; top:6px; right:8px; width:15px; height:15px;}
     .layout-new.on-detail .action-row #toggleFormBtn{grid-column:1 / -1; flex-direction:row; gap:7px; min-height:46px; margin:0; border-radius:999px; font-size:15px;}
     .layout-new.on-detail .action-row.prospect-action-row{grid-template-columns:repeat(2,minmax(0,1fr));}
-    .layout-new.on-detail #main .contact-btn, .layout-new.on-detail #main .settings-btn, .layout-new.on-detail .form-actions button, .layout-new.on-detail .prospect-convert-btn{min-height:42px; padding:0 16px; font-size:14px;}
-    .layout-new.on-detail .form-actions button:first-child{flex:1;}
+    .layout-new.on-detail #main .contact-btn, .layout-new.on-detail #main .settings-btn, .layout-new.on-detail #main .form-actions button, .layout-new.on-detail .prospect-convert-btn{min-height:42px; padding:0 16px; font-size:14px;}
+    .layout-new.on-detail #main .form-actions button:first-child{flex:1;}
     .layout-new.on-detail .invoice-actions{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;}
     .layout-new.on-detail .invoice-actions button{width:100%; min-height:42px; padding:4px 8px; font-size:13.5px;}
     .layout-new.on-detail .session-card-top .session-datetime-btn{flex:1 1 40%; min-height:40px;}
     .layout-new.on-detail .session-collapse-toggle, .layout-new.on-detail .session-del{width:38px; height:38px;}
     .layout-new.on-detail .item-disable-toggle{width:36px; height:32px; margin-top:-6px;}
     .layout-new.on-detail .session-card-top .session-noshow-btn, .layout-new.on-detail .session-card-top .session-late-btn{min-height:38px; font-size:13px;}
-    .layout-new.on-detail #todoPanel .new-task-extras-toggle{justify-content:center; min-height:42px;}
-    .layout-new.on-detail #todoPanel .todo-add-btn{min-height:44px;}
-    .layout-new.on-detail #todoPanel .new-task-extras-toggle, .layout-new.on-detail #todoPanel .new-task-extras-body{grid-column:1 / -1;}
     .layout-new.on-detail .contact-row input{flex:1 0 100%;}
     .layout-new.on-detail .contact-row .contact-btn{flex:1;}
     .layout-new.on-detail #main .field-block > input, .layout-new.on-detail #main .field-block > select, .layout-new.on-detail #main .field-block input.profile-rate{font-size:16px;}
   }
+  .layout-new #todoPanel{padding:0; border:none; background:none;}
+  #todoPanel .home-task-client{display:none;}
+  #todoPanel .home-task-text-input{min-height:0;}
   .nl-composer{margin-bottom:16px; background:var(--card); border:1px solid var(--card-line); border-radius:10px;}
   .nl-composer:hover{border-color:var(--highlight-line);}
   .nl-composer.expanded{border-color:var(--highlight-line); box-shadow:0 3px 14px rgba(43,45,51,.08);}
@@ -2661,8 +2657,95 @@
   .nl-task.open .home-task-row{margin:0; padding:6px 0; border:none; background:none;}
   .nl-task.open .task-extras-toggle{display:none;}
   .nl-task-close{display:block; margin-left:auto;}
-  .nl-task .home-task-row[data-id] .home-task-meta::before{content:'Yönetim'; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, var(--grad-start), var(--grad-end)); font-size:12px; font-weight:600;}
   .nl-done-toggle{display:block; width:100%; margin:18px 0 8px; padding:8px 4px; border:none; background:none; color:var(--muted); font-family:inherit; font-size:13.5px; font-weight:600; text-align:left; cursor:pointer;}
+  /* One look for buttons, fields and windows on every page of the new layout */
+  .layout-new #main .settings-section h3 .nl-i, .layout-new #main .revenue-chart-title .nl-i, .layout-new .backups-box-header h2 .nl-i, .layout-new #notifPanel h3 .nl-i{width:17px; height:17px; margin-right:8px; vertical-align:-3px; stroke:var(--green);}
+  .layout-new #main .settings-section h3 .practice-section-arrow .nl-i{width:19px; height:19px; margin:0; stroke:#666b74; vertical-align:middle;}
+  .layout-new #main .nl-done-toggle .nl-i{vertical-align:-3px;}
+  .layout-new :is(.next-appt-info, .future-session-banner, .tick-row, .consult-method, .cal-link-hint) .nl-i{width:15px; height:15px; margin-right:6px; vertical-align:-3px;}
+  .layout-new :is(#main, .backups-modal, .home-appt-overlay, .reschedule-overlay) .settings-btn, .layout-new #main :is(.invoice-redownload-btn, .practice-activity-clear-btn, .practice-stats-filter-btn, .practice-task-filter-btn, .sidebar-list-toggle-btn, .cal-gran-btn, .cal-week-toggle-btn), .layout-new .nl-head-actions button, .layout-new #main :is(#newClientBtn, #newProspectBtn), .layout-new :is(.reschedule-cancel-btn, .reschedule-confirm-btn){
+    display:inline-flex; align-items:center; justify-content:center; gap:7px; box-sizing:border-box; min-height:36px; padding:0 15px; border:1px solid var(--card-line); border-radius:999px; background:var(--card); color:var(--ink); font-family:inherit; font-size:13px; font-weight:500; line-height:1.25; cursor:pointer;}
+  .layout-new :is(#main, .backups-modal, .home-appt-overlay, .reschedule-overlay) .settings-btn:hover, .layout-new #main :is(.invoice-redownload-btn, .practice-stats-filter-btn, .practice-task-filter-btn, .sidebar-list-toggle-btn, .cal-gran-btn, .cal-week-toggle-btn):hover, .layout-new .nl-head-actions button:hover, .layout-new .reschedule-cancel-btn:hover{background:var(--highlight); border-color:var(--highlight-line); filter:none;}
+  .layout-new :is(#main, .backups-modal, .home-appt-overlay, .reschedule-overlay) .settings-btn:disabled{opacity:.55; cursor:default;}
+  .layout-new #main :is(.practice-stats-filter-btn, .practice-task-filter-btn, .sidebar-list-toggle-btn).active{background:var(--highlight); border-color:var(--highlight-line); font-weight:600;}
+  .layout-new #main .sidebar-list-toggle-btn{min-height:40px; padding:0 18px; font-size:14px;}
+  .layout-new #main :is(.practice-stats-filter-btn, .practice-task-filter-btn){min-height:34px; padding:0 14px;}
+  .layout-new #main .cal-gran-btn.active, .layout-new #main .cal-gran-btn.active:hover{background:var(--green); border-color:var(--green); color:#fff; font-weight:600;}
+  .layout-new #main :is(#newClientBtn, #newProspectBtn), .layout-new .reschedule-confirm-btn, .layout-new :is(#lateChangeYes, #gisReconnectBtn, #sendFormsCreate, #saveSessionBtn, .cal-create-btn){background:var(--green) !important; border-color:var(--green) !important; color:#fff !important; font-weight:600;}
+  .layout-new #main :is(#newClientBtn, #newProspectBtn):hover, .layout-new .reschedule-confirm-btn:hover, .layout-new :is(#lateChangeYes, #gisReconnectBtn, #sendFormsCreate, .cal-create-btn):hover{filter:brightness(1.08);}
+  .layout-new .home-appt-overlay .cal-create-btn{min-height:40px; padding:0 20px; border:none; border-radius:999px;}
+  .layout-new #main #cfCancel, .layout-new .backups-modal .settings-btn, .layout-new .backups-modal :is(.reschedule-cancel-btn, .reschedule-confirm-btn), .layout-new .reschedule-popover .form-actions button{min-height:40px;}
+  .layout-new #main .settings-btn.danger{background:none; border-color:#e3b6be; color:#a63f51;}
+  .layout-new #main .settings-btn.danger:hover{background:var(--red-bg);}
+  .layout-new #main .practice-activity-clear-btn{min-height:32px; font-size:12.5px;}
+  .layout-new #main .practice-activity-clear-btn:hover{background:var(--red-bg);}
+  .layout-new :is(.cal-nav-btn, .mini-cal-nav){display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; padding:0; border:1px solid var(--card-line); border-radius:50%; background:var(--card); color:var(--ink); font-size:16px; line-height:1;}
+  .layout-new :is(.cal-nav-btn, .mini-cal-nav):hover{background:var(--highlight); border-color:var(--highlight-line);}
+  .layout-new :is(.backups-box-header button, .home-appt-close, .practice-activity-del, .task-subtask-del){display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; padding:0; border-radius:50%; flex-shrink:0; color:#666b74;}
+  .layout-new :is(.backups-box-header button, .home-appt-close):hover{background:var(--neutral-bg); color:var(--ink);}
+  .layout-new :is(.practice-activity-del, .task-subtask-del):hover{background:var(--red-bg);}
+  .layout-new :is(.practice-activity-del, .task-subtask-del) .nl-i{width:14px; height:14px;}
+  .layout-new #main :is(.client-edit, .client-del) .nl-i{display:block; width:16px; height:16px;}
+  .layout-new #main .practice-activity-row{flex-wrap:nowrap;}
+  .layout-new #main .nl-link .nl-i{width:14px; height:14px; margin-right:3px; vertical-align:-2px; stroke-width:2.4;}
+  .layout-new #main #invoicesBulkDownloadBtn{gap:0;}
+  .layout-new #main #invoicesBulkDownloadBtn .nl-i{margin-right:7px;}
+  .layout-new .home-appt-client .nl-i, .layout-new .home-appt-who .nl-i, .layout-new .home-appt-back .nl-i, .layout-new .cal-datetime-btn .nl-i{margin-right:9px; vertical-align:-3px;}
+  .layout-new.on-detail #main .cal-datetime-btn .nl-i{margin-right:0;}
+  .layout-new :is(.home-appt-client, .home-appt-who button){border-radius:10px; background:var(--card);}
+  .layout-new :is(.home-appt-client, .home-appt-who button):hover{background:var(--highlight); border-color:var(--highlight-line);}
+  .layout-new .cal-datetime-btn{min-height:40px;}
+  .layout-new #quickPane .nl-i{width:14px; height:14px; margin-right:5px; vertical-align:-2px; stroke-width:2.3;}
+  .layout-new #settingsNavBtn .nl-i{margin-right:7px;} .layout-new #sidebarFooter button .nl-i{width:16px; height:16px; vertical-align:-3px;}
+  .layout-new #sidebarFooter button{border-radius:999px; background:rgba(255,255,255,.55);}
+  .layout-new #sidebarFooter button:hover{background:var(--card);}
+  .layout-new :is(input[type="checkbox"], input[type="radio"]){accent-color:var(--green);}
+  /* Fields */
+  .layout-new :is(#main, .backups-modal, .home-appt-overlay, .reschedule-overlay) .field-block > :is(input:not([type="checkbox"]):not([type="radio"]), select), .layout-new #main .settings-section select:not(.nl-pill-control):not(.home-task-importance-select), .layout-new #main #clientListPane :is(input, select), .layout-new #main .invoices-filters :is(input, select), .layout-new .home-appt-search, .layout-new.on-detail #main .contact-row input{
+    box-sizing:border-box; min-height:40px; padding:8px 12px; border:1px solid var(--card-line); border-radius:9px; background:var(--card); color:var(--ink); font-family:inherit; font-size:14px;}
+  .layout-new .field-block > textarea{border-radius:9px; background:var(--card);}
+  .layout-new .field-block > input[type="number"]{max-width:180px;}
+  .layout-new :is(#main, .backups-modal, .home-appt-overlay, .reschedule-overlay) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):not(.nl-pill-control):not(.home-todo-text):focus{outline:2px solid #a9cbbd; outline-offset:0; border-color:var(--green);}
+  .layout-new .home-appt-search, .layout-new .field-block > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="number"]), select){width:100%;}
+  .layout-new .field-block{min-width:0;}
+  /* Invoices */
+  .layout-new #main .invoice-row-main{flex:1; min-width:0;}
+  .layout-new #main .invoice-redownload-btn{min-height:32px; padding:0 13px;}
+  .layout-new #main .practice-section-toggle{margin:0;}
+  .layout-new #main .practice-section-toggle + .practice-section-body{margin-top:12px;}
+  .layout-new #main .practice-section-toggle + .practice-section-body.collapsed{margin:0;}
+  /* The opened to-do */
+  .nl-open-top{display:flex; align-items:flex-start; gap:12px;}
+  .layout-new .nl-open-top input[type="checkbox"]{margin:8px 0 0;}
+  .layout-new .nl-open-top .home-task-text-input{flex:1; min-width:0; min-height:0; box-sizing:border-box; padding:7px 8px; border:1px solid transparent; border-radius:8px; background:none; font-size:15px; font-weight:500; line-height:1.4; resize:none;}
+  .layout-new .nl-open-top .home-task-text-input:hover{background:var(--paper);}
+  .nl-open-top .home-task-del{display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; margin-right:-6px; padding:0; border-radius:50%; color:#666b74;}
+  .nl-open-top .home-task-del:hover{background:var(--red-bg);}
+  .nl-open-top .home-task-del svg{width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;}
+  .nl-open-opts{display:flex; flex-wrap:wrap; gap:7px; margin:8px 0 0 33px;}
+  .nl-task.open .nl-pill .nl-pill-control{position:absolute; inset:0; box-sizing:border-box; width:100%; min-width:0; height:100%; min-height:0; margin:0; padding:0; border:none; opacity:0; font-size:16px; cursor:pointer;}
+  .nl-pill.late{background:var(--red-bg); border-color:#e8c5c5; color:#963546; font-weight:600;}
+  .nl-pill.late .nl-pill-clear{display:block;}
+  .nl-open-info{margin:9px 0 0 33px; font-size:12.5px; color:var(--muted);}
+  .layout-new .nl-task.open .home-task-row{display:block;}
+  .layout-new .nl-task.open .task-extras{margin:10px 0 0 33px; padding:0; border:none;}
+  .layout-new .nl-task.open :is(.task-note-input, .task-subtask-add-input){box-sizing:border-box; width:100%; min-height:0; padding:9px 12px; border:1px solid var(--card-line); border-radius:8px; background:var(--paper); color:var(--ink); font-family:inherit; font-size:13.5px;}
+  .layout-new .nl-task.open .task-note-input{min-height:58px;}
+  /* To-dos on the page of one person */
+  #todoPanel.nl-tasks{max-width:none;}
+  #todoPanel .nl-group:first-child .nl-task:first-of-type{clear:right;}
+  @media (max-width: 768px){
+    .layout-new :is(#main, .backups-modal, .home-appt-overlay, .reschedule-overlay) .field-block > :is(input:not([type="checkbox"]):not([type="radio"]), select), .layout-new #main .settings-section select:not(.nl-pill-control), .layout-new #main #clientListPane :is(input, select), .layout-new #main .invoices-filters :is(input, select), .layout-new .home-appt-search, .layout-new .nl-open-top .home-task-text-input, .layout-new .nl-task.open :is(.task-note-input, .task-subtask-add-input){font-size:16px;}
+    .layout-new :is(#main, .backups-modal, .home-appt-overlay, .reschedule-overlay) .settings-btn, .layout-new #main :is(.practice-stats-filter-btn, .practice-task-filter-btn, .cal-gran-btn, .cal-week-toggle-btn, .invoice-redownload-btn){min-height:40px;}
+    .layout-new .reschedule-popover .form-actions button{flex:1; min-height:44px;}
+    .nl-open-opts, .nl-open-info, .layout-new .nl-task.open .task-extras{margin-left:0;}
+    .layout-new #main .invoice-row{flex-wrap:nowrap;}
+    .layout-new #main .invoice-row-main{flex-direction:column; align-items:flex-start; gap:1px;}
+    .layout-new #main .invoices-filters select{flex:1;}
+    .layout-new #main .invoices-filters input{flex:1 0 100%;}
+    .layout-new #main .invoices-filters .settings-btn{flex:1 1 auto; padding:0 12px; white-space:nowrap;}
+    .layout-new :is(.practice-activity-del, .task-subtask-del){width:38px; height:38px;}
+  }
 
   @media (max-width: 1240px){
     .nl-home{grid-template-columns:repeat(2, minmax(0,1fr));}
@@ -2750,7 +2833,7 @@
     .nl-home-head > span{font-size:12.5px;}
     .nl-home-head #syncNote:not(:empty){display:block; margin:1px 0 0;}
     .nl-home-head .nl-sync.late{padding:1px 9px; font-size:12px;}
-    .nl-home-head #homeNewClientBtn{display:none;}
+    .layout-new .nl-home-head #homeNewClientBtn{display:none;}
     .nl-home-head .nl-head-actions{margin-left:auto;}
     .nl-strip{gap:4px; margin-bottom:9px;}
     .nl-strip button{flex-direction:column; flex-wrap:nowrap; align-items:center; gap:1px; min-height:0; padding:6px 0; font-size:11.5px;}
@@ -6209,7 +6292,7 @@ function newTaskExtrasHtml(key){
   const parts = [];
   if(d.note.trim()) parts.push('not');
   if(d.subtasks.length) parts.push(`${d.subtasks.length} alt görev`);
-  const inComposer = key === 'home' && isNewLayout();
+  const inComposer = isNewLayout();
   const label = inComposer ? `${taskIcons.note}Not ve alt görev${parts.length ? ` (${parts.join(', ')})` : ''}` : d.open ? '📝 Not ve alt görevleri gizle' : `📝 Not / alt görev ekle${parts.length ? ` (${parts.join(', ')})` : ''}`;
   return `
   <div class="new-task-extras" data-draft-key="${escapeAttr(key)}">
@@ -6997,6 +7080,7 @@ function sessionDateTimeButtonLabel(session){
 }
 
 function todoPanelHtml(client){
+  if(isNewLayout()) return personTasksHtml(client);
   const todos = client.todos || [];
   const mode = todoSortByClient[client.id] || 'due';
   const { pending, done } = sortedTodos(todos, mode);
@@ -7033,6 +7117,7 @@ function todoPanelHtml(client){
 
 function wireTodoPanel(client, rerender){
   rerender = rerender || renderMain; // the prospect page passes its own renderer
+  if(isNewLayout()){ wirePersonTasks(client, rerender); return; }
   const panel = document.getElementById('todoPanel');
   const wasOpen = panel.classList.contains('open');
 
@@ -13190,6 +13275,10 @@ function wireHomeTasks(){
   if(!isNewLayout()) wireOwnTaskRows(); // the new layout wires them with the rest of its list
 }
 
+function afterOwnTaskEdit(){
+  if(mainView === 'client' || mainView === 'prospect') redrawTaskList();
+  else renderHome();
+}
 function wireOwnTaskRows(){
   document.querySelectorAll('.home-task-row[data-todo-id]').forEach(row=>{
     const clientId = row.getAttribute('data-client-id');
@@ -13200,7 +13289,7 @@ function wireOwnTaskRows(){
       todo.done = ev.target.checked;
       todo.doneAt = todo.done ? todayIso() : null;
       saveState();
-      renderHome();
+      afterOwnTaskEdit();
     });
     row.querySelector('.home-task-text-input').addEventListener('blur', (ev)=>{
       const list = clientId ? (todoOwnerById(clientId).todos || []) : state.generalTodos;
@@ -13218,19 +13307,19 @@ function wireOwnTaskRows(){
       const todo = list.find(t=>t.id===todoId);
       todo.importance = Number(ev.target.value);
       saveState();
-      renderHome();
+      afterOwnTaskEdit();
     });
     row.querySelector('.home-task-duedate-input').addEventListener('change', (ev)=>{
       const list = clientId ? (todoOwnerById(clientId).todos || []) : state.generalTodos;
       const todo = list.find(t=>t.id===todoId);
       todo.dueDate = ev.target.value;
       saveState();
-      renderHome();
+      afterOwnTaskEdit();
     });
     {
       const list = clientId ? (todoOwnerById(clientId).todos || []) : state.generalTodos;
       const todo = list.find(t=>t.id===todoId);
-      wireTaskExtras(row, todo, saveState, renderHome);
+      wireTaskExtras(row, todo, saveState, afterOwnTaskEdit);
     }
     row.querySelector('.home-task-del').addEventListener('click', ()=>{
       if(!confirm('Bu iş silinsin mi?')) return;
@@ -13241,7 +13330,7 @@ function wireOwnTaskRows(){
         state.generalTodos = state.generalTodos.filter(t=>t.id!==todoId);
       }
       saveState();
-      renderHome();
+      afterOwnTaskEdit();
     });
     const clientBadge = row.querySelector('.home-task-client');
     if(clientBadge){
@@ -13494,8 +13583,8 @@ function taskFilters(){
   ];
 }
 
-function taskGroups(items){
-  if(homeSortMode === 'importance'){
+function taskGroups(items, mode = homeSortMode){
+  if(mode === 'importance'){
     return [[3,'Yüksek önem'],[2,'Orta önem'],[1,'Düşük önem']].map(([n,label])=> [label, items.filter(t=> (t.importance || 1) === n), '']);
   }
   const today = todayIso(), week = isoDate(addDaysLocal(new Date(), 7));
@@ -13525,18 +13614,46 @@ function taskBoxHtml(t){
   const done = !!t.item.done;
   const attrs = t.team ? `data-id="${escapeAttr(String(t.id))}"` : `data-todo-id="${escapeAttr(String(t.id))}" data-client-id="${escapeAttr(String(t.clientId || ''))}"`;
   if(openTaskId === t.id){
-    return `<div class="nl-task open">${t.html()}<button type="button" class="nl-link nl-task-close">Kapat</button></div>`;
+    return `<div class="nl-task open">${openTaskHtml(t)}<button type="button" class="nl-link nl-task-close">Kapat</button></div>`;
   }
   const subtasks = t.item.subtasks || [];
   const who = !t.team ? t.label : `Yönetim: ${t.assignedTo === 'both' ? 'Ortak' : personLabel(t.assignedTo)}`;
-  const meta = [`<span>${escapeHtml(who)}</span>`];
+  const meta = t.ownPage ? [] : [`<span>${escapeHtml(who)}</span>`]; // on the person's own page the name says nothing new
   if(t.due) meta.push(`<span class="${!done && t.due < todayIso() ? 'late' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.8V6M16 2.8V6"/></svg>${dueLabel(t.due)}</span>`);
   if(subtasks.length) meta.push(`<span>${subtasks.filter(x=>x.done).length}/${subtasks.length} alt görev</span>`);
   if((t.item.note || '').trim()) meta.push('<span>Not var</span>');
   return `<div class="nl-task ${done ? 'done' : ''}" ${attrs}>
     <input type="checkbox" class="${t.team ? 'practice-task-check' : 'nl-mini-check'}" ${done ? 'checked' : ''} aria-label="${escapeAttr(`${t.title} tamamlandı`)}">
-    <button type="button" class="nl-task-main" data-open-task="${escapeAttr(String(t.id))}"><span class="nl-task-title">${escapeHtml(t.title)}</span><span class="nl-task-meta">${meta.join('')}</span></button>
+    <button type="button" class="nl-task-main" data-open-task="${escapeAttr(String(t.id))}"><span class="nl-task-title">${escapeHtml(t.title)}</span>${meta.length ? `<span class="nl-task-meta">${meta.join('')}</span>` : ''}</button>
     <button type="button" class="nl-task-star ${t.importance === 3 ? 'on' : ''}" aria-pressed="${t.importance === 3}" title="${t.importance === 3 ? 'Yüksek önemi kaldır' : 'Yüksek önem ver'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45 6.2 20.5l1.1-6.47L2.6 9.45l6.5-.95z"/></svg></button>
+  </div>`;
+}
+
+// The opened box: the same labels as in the form for a new to-do. The field classes are the ones the row code listens to.
+function openTaskHtml(t){
+  const item = t.item, me = currentPersonId(), late = !item.done && t.due && t.due < todayIso();
+  const option = (value, label, current)=> `<option value="${value}" ${value === current ? 'selected' : ''}>${label}</option>`;
+  const importance = item.importance || 1;
+  const pill = (cls, icon, label, control)=> `<span class="nl-pill ${cls}">${icon}<span class="nl-pill-text">${label}</span>${control}</span>`;
+  const who = !t.team ? '' : pill('', taskIcons.user, `Yönetim: ${t.assignedTo === 'both' ? 'Ortak' : personLabel(t.assignedTo)}`,
+    `<select class="practice-inline-assignee nl-pill-control" aria-label="Kime atanmış">${option('kubilay','Kubilay',t.assignedTo)}${option('duygu','Duygu',t.assignedTo)}${option('both','Ortak',t.assignedTo)}</select>`);
+  const target = t.team ? taskReminderTarget(item, me) : null, sending = t.team && practiceRemindersSending.has(item.id);
+  return `
+  <div class="home-task-row ${item.done ? 'done' : ''}" ${t.team ? `data-id="${escapeAttr(String(t.id))}"` : `data-todo-id="${escapeAttr(String(t.id))}" data-client-id="${escapeAttr(String(t.clientId || ''))}"`}>
+    <div class="nl-open-top">
+      <input type="checkbox" class="${t.team ? 'practice-task-check' : 'home-task-check'}" ${item.done ? 'checked' : ''} aria-label="${escapeAttr(`${t.title} tamamlandı`)}">
+      <textarea class="home-task-text-input ${t.team ? 'practice-inline-title' : ''}" rows="1" aria-label="İş">${escapeHtml(t.title)}</textarea>
+      <button type="button" class="home-task-del" title="Sil" aria-label="İşi sil">${taskIcons.trash}</button>
+    </div>
+    <div class="nl-open-opts">
+      ${pill(late ? 'late' : t.due ? 'set' : '', taskIcons.calendar, t.due ? dueLabel(t.due) : 'Tarih seç', `<input type="date" class="home-task-duedate-input ${t.team ? 'practice-inline-duedate' : ''} nl-pill-control" value="${escapeAttr(t.due)}" aria-label="Son tarih">${t.due ? `<button type="button" class="nl-pill-clear" data-clear-task-due aria-label="Tarihi kaldır">${taskIcons.x}</button>` : ''}`)}
+      ${pill(importance === 3 ? 'set high' : '', taskIcons.star, ['', 'Düşük önem', 'Orta önem', 'Yüksek önem'][importance], `<select class="home-task-importance-select ${t.team ? 'practice-inline-importance' : ''} nl-pill-control" aria-label="Önem">${option(1,'Düşük önem',importance)}${option(2,'Orta önem',importance)}${option(3,'Yüksek önem',importance)}</select>`)}
+      ${who}
+      ${!t.team && t.clientId && !t.ownPage ? `<button type="button" class="home-task-client nl-pill">${taskIcons.user}${escapeHtml(t.label)}</button>` : ''}
+      ${target ? `<button type="button" class="practice-task-remind-btn nl-pill" ${sending ? 'disabled' : `title="${escapeAttr(personLabel(target))} kişisine hatırlatma maili gönder"`}>${taskIcons.bell}${sending ? 'Gönderiliyor…' : 'Hatırlat'}</button>` : ''}
+    </div>
+    ${t.team ? `<div class="nl-open-info">Ekleyen: ${escapeHtml(personLabel(item.assignedBy))}${!item.done && item.reminderCount ? ` • ${item.reminderCount} kez hatırlatıldı, son: ${formatBackupTime(item.lastReminderAt)}` : ''}</div>` : ''}
+    ${taskExtrasBodyHtml(item)}
   </div>`;
 }
 
@@ -13544,7 +13661,7 @@ function setOpenTask(id){
   if(openTaskId) expandedTaskExtras.delete(openTaskId);
   openTaskId = id;
   if(id) expandedTaskExtras.add(id); // note and subtasks are part of the opened box
-  refreshHomePracticeTasks(true);
+  redrawTaskList();
 }
 
 // The to-do behind a box or a one-line row, looked up at event time.
@@ -13565,6 +13682,63 @@ function wireOwnChecks(){
     saveState();
     render();
   }));
+}
+
+function redrawTaskList(){
+  const list = document.getElementById('personTaskList');
+  if(!list){ refreshHomePracticeTasks(true); return; }
+  list.innerHTML = personTaskListHtml(list.getAttribute('data-person'));
+  wireTaskList();
+}
+
+// The to-dos on the page of one client or prospect: the same form and boxes as Yapılacaklar.
+function personTaskListHtml(id){
+  const person = todoOwnerById(id), mode = todoSortByClient[id] || 'due';
+  const { pending, done } = sortedTodos((person && person.todos) || [], mode);
+  const box = todo => taskBoxHtml({ team:false, ownPage:true, clientId: id, title: todo.text, due: todo.dueDate || '', importance: todo.importance || 0,
+    id: todo.id, item: todo, html: ()=> homeTaskRowHtml(id, person.name, todo) });
+  const groups = taskGroups(pending.map(todo => ({ due: todo.dueDate || '', importance: todo.importance || 0, todo })), mode).filter(([,items])=> items.length);
+  return `${pending.length ? groups.map(([label,items,cls])=> `<div class="nl-group ${cls}"><h3>${label} <span>${items.length}</span></h3>${items.map(x=> box(x.todo)).join('')}</div>`).join('') : '<div class="todo-empty">Bekleyen iş yok.</div>'}
+    ${done.length ? `<button type="button" class="nl-done-toggle" id="taskDoneToggle" aria-expanded="${!homeDoneCollapsed}">Tamamlananlar (${done.length}) ${homeDoneCollapsed ? '▸' : '▾'}</button>
+      ${homeDoneCollapsed ? '' : `<div class="nl-group">${done.map(box).join('')}</div>`}` : ''}`;
+}
+function personTasksHtml(person){
+  const mode = todoSortByClient[person.id] || 'due';
+  return `
+  <div id="todoPanel" class="nl-tasks">
+    ${composerHtml('client:' + person.id)}
+    <div class="home-sort-row">
+      <span class="nl-pill">${taskIcons.sort}<span class="nl-pill-text">${mode==='importance' ? 'Öneme göre' : 'Son tarihe göre'}</span><select class="todo-sort-select nl-pill-control" aria-label="Sırala">
+        <option value="due" ${mode==='due'?'selected':''}>Son tarihe göre</option>
+        <option value="importance" ${mode==='importance'?'selected':''}>Öneme göre</option>
+      </select></span>
+    </div>
+    <div id="personTaskList" data-person="${escapeAttr(String(person.id))}">${personTaskListHtml(person.id)}</div>
+  </div>`;
+}
+function wirePersonTasks(person, rerender){
+  const panel = document.getElementById('todoPanel'), box = panel.querySelector('.nl-composer'), key = 'client:' + person.id;
+  wireNewTaskExtras(panel, key);
+  box.querySelector('.home-todo-add-btn').addEventListener('click', ()=>{
+    const text = box.querySelector('.home-todo-text').value.trim();
+    const owner = todoOwnerById(person.id);
+    if(!text || !owner) return;
+    owner.todos = owner.todos || [];
+    owner.todos.push({ id: uid(), text, importance: Number(box.querySelector('.home-todo-importance').value), dueDate: box.querySelector('.home-todo-duedate').value,
+      done:false, doneAt:null, ...takeNewTaskExtras(key) });
+    box.remove(); // added: nothing to carry over
+    saveState();
+    rerender();
+    const text2 = document.querySelector('#todoPanel .home-todo-text');
+    if(text2) text2.focus({ preventScroll: true }); // ready for the next one
+  });
+  panel.querySelector('.todo-sort-select').addEventListener('change', (ev)=>{
+    todoSortByClient[person.id] = ev.target.value;
+    ev.target.closest('.nl-pill').querySelector('.nl-pill-text').textContent = ev.target.selectedOptions[0].textContent;
+    redrawTaskList();
+  });
+  wireTaskList();
+  wireComposer(box);
 }
 
 function taskListHtml(){
@@ -13588,18 +13762,23 @@ function wireTaskList(){
   document.querySelectorAll('[data-task-filter]').forEach(btn=> btn.addEventListener('click', ()=>{
     const id = btn.getAttribute('data-task-filter');
     if(mainView === 'practice') teamTaskFilter = id; else taskFilter = id;
-    refreshHomePracticeTasks(true);
+    redrawTaskList();
   }));
   const doneToggle = document.getElementById('taskDoneToggle');
-  if(doneToggle) doneToggle.addEventListener('click', ()=>{ homeDoneCollapsed = !homeDoneCollapsed; refreshHomePracticeTasks(true); });
+  if(doneToggle) doneToggle.addEventListener('click', ()=>{ homeDoneCollapsed = !homeDoneCollapsed; redrawTaskList(); });
   document.querySelectorAll('.nl-task-main').forEach(btn=> btn.addEventListener('click', ()=> setOpenTask(btn.getAttribute('data-open-task'))));
+  document.querySelectorAll('[data-clear-task-due]').forEach(btn=> btn.addEventListener('click', ()=>{
+    const field = btn.closest('.nl-pill').querySelector('input');
+    field.value = '';
+    field.dispatchEvent(new Event('change', { bubbles: true }));
+  }));
   document.querySelectorAll('.nl-task-close').forEach(btn=> btn.addEventListener('click', ()=> setOpenTask(null)));
   document.querySelectorAll('.nl-task-star').forEach(btn=> btn.addEventListener('click', ()=>{
     const { team, item } = taskOfElement(btn.closest('.nl-task'));
     if(!item) return;
     item.importance = item.importance === 3 ? 2 : 3;
     if(team) savePracticeShared(); else saveState();
-    refreshHomePracticeTasks(true);
+    redrawTaskList();
   }));
   wireOwnChecks();
   wireOwnTaskRows();
@@ -13721,7 +13900,7 @@ function renderRoomyMonthGrid(monthStart, byDate){
 }
 
 // The to-do page: everything on Yapılacaklar, only the shared Yönetim tasks on the Yönetim page.
-// ---- Client pages, new layout: line icons instead of the emoji in the buttons ----
+// ---- New layout: line icons instead of the emoji in buttons and headings ----
 const buttonIcons = {
   '✅': '<path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <rect x="3" y="4" width="6" height="6" rx="1" />',
   '📅': '<path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" />',
@@ -13730,17 +13909,17 @@ const buttonIcons = {
   '👤': '<circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" />',
   '📞': '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />',
   '💬': '<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />',
-  '✉️': '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" />',
+  '✉': '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" />',
   '📇': '<path d="M16 2v2" /> <path d="M17.915 21a6 6 0 1 0-12 0" /> <path d="M8 2v2" /> <circle cx="12" cy="11" r="4" /> <rect x="3" y="3" width="18" height="18" rx="2" />',
   '💻': '<path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" />',
-  '☁️': '<path d="M12 13v8" /> <path d="M5 16.75A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742" /> <path d="m9 16 3-3 3 3" />',
+  '☁': '<path d="M12 13v8" /> <path d="M5 16.75A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742" /> <path d="m9 16 3-3 3 3" />',
   '📤': '<path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" />',
   '📨': '<path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" />',
   '📧': '<path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z" />',
   '🚫': '<circle cx="12" cy="12" r="10" /> <path d="M4.929 4.929 19.07 19.071" />',
   '⏱': '<path d="M12 6v6l4 2" /> <path d="M20 12v5" /> <path d="M20 21h.01" /> <path d="M21.25 8.2A10 10 0 1 0 16 21.16" />',
   '⏳': '<path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" />',
-  '⚠️': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" />',
+  '⚠': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" />',
   '🔄': '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" />',
   '↺': '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" />',
   '📝': '<path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z" />',
@@ -13749,21 +13928,53 @@ const buttonIcons = {
   '→': '<path d="M2 21a8 8 0 0 1 13.292-6" /> <circle cx="10" cy="8" r="5" /> <path d="m16 19 2 2 4-4" />',
   '▸': '<path d="m9 18 6-6-6-6" />',
   '▾': '<path d="m6 9 6 6 6-6" />',
+  '📊': '<path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" />',
+  '📦': '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" />',
+  '📄': '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" />',
+  '📁': '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />',
+  '🔔': '<path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />',
+  '🖥': '<rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" />',
+  '🩺': '<path d="M11 2v2" /> <path d="M5 2v2" /> <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" /> <path d="M8 15a6 6 0 0 0 12 0v-3" /> <circle cx="20" cy="10" r="2" />',
+  '🗓': '<path d="m15.228 16.852-.923-.383" /> <path d="m15.228 19.148-.923.383" /> <path d="M16 2v3" /> <path d="m16.47 14.305.382.923" /> <path d="m16.852 20.772-.383.924" /> <path d="m19.148 15.228.383-.923" /> <path d="m19.53 21.696-.382-.924" /> <path d="m20.773 16.852.924-.383" /> <path d="m20.773 19.148.924.383" /> <path d="M21 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5.5" /> <path d="M3 9h18" /> <path d="M8 2v3" /> <circle cx="18" cy="18" r="3" />',
+  '📥': '<path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" />',
+  '✍': '<path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284" /> <path d="M3 21h18" />',
+  '💰': '<path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" /> <path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /> <path d="m2 16 6 6" /> <circle cx="16" cy="9" r="2.9" /> <circle cx="6" cy="5" r="3" />',
+  '🔢': '<line x1="4" x2="20" y1="9" y2="9" /> <line x1="4" x2="20" y1="15" y2="15" /> <line x1="10" x2="8" y1="3" y2="21" /> <line x1="16" x2="14" y1="3" y2="21" />',
+  '📈': '<path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" />',
+  '📆': '<rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M16 2v3" /> <path d="M3 9h18" /> <path d="M8 2v3" /> <path d="M17 13h-6" /> <path d="M13 17H7" /> <path d="M7 13h.01" /> <path d="M17 17h.01" />',
+  '🔗': '<path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /> <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /> <path d="m9 15 6-6" />',
+  '👥': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" />',
+  '✕': '<path d="M18 6 6 18" /> <path d="m6 6 12 12" />',
+  '⚙': '<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" />',
+  '✎': '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" />',
+  up: '<path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />',
   sms: '<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" />',
   del: '<path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />',
   gelmedi: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <line x1="17" x2="22" y1="8" y2="13" /> <line x1="22" x2="17" y1="8" y2="13" />'
 };
-const buttonIconPattern = /(✅|📅|🕐|📋|👤|📞|💬|✉️|📇|💻|☁️|📤|📨|📧|🚫|⏱|⏳|⚠️|🔄|↺|📝|^\s*[+←→▸▾])\s*/u;
-const contactIcons = { wa: '💬', sms: 'sms', call: '📞', gmail: '✉️' };
+const buttonIconPattern = /(✅|📅|🕐|📋|👤|📞|💬|✉|📇|💻|☁|📤|📨|📧|🚫|⏱|⏳|⚠|🔄|↺|📝|📊|📦|📄|📁|🔔|⚙|🖥|🩺|🗓|📥|✍|💰|🔢|📈|📆|🔗|👥|[▸▾✎]|^\s*[+←→✕])\uFE0F?\s*/u;
+const contactIcons = { wa: '💬', sms: 'sms', call: '📞', gmail: '✉' };
+// Buttons and headings of the program itself; never text that somebody wrote (forms, names, notes).
+const iconPlaces = '#main button, #main label.settings-btn, #main a.contact-btn, #main .session-link-badge, #main .settings-section > h3, #main .settings-section > h3 > span, #main .revenue-chart-title, #main .next-appt-info, #main .future-session-banner > span, #main .tick-row > span, #main .consult-method > span, #main .cal-link-hint, .backups-modal button, .backups-box-header h2, .home-appt-overlay button, .home-appt-overlay .cal-link-hint, .reschedule-overlay button, #sidebarFooter button, #quickPane button, #notifPanel h3';
+const iconExcept = '[contenteditable], .contact-choice-btn, .bill-to-choice, .nl-task-main';
 function iconSvg(key){
   const span = document.createElement('span');
-  span.className = 'nl-ico';
-  span.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${buttonIcons[key]}</svg>`;
+  span.innerHTML = `<svg class="nl-i" viewBox="0 0 24 24" aria-hidden="true">${buttonIcons[key]}</svg>`;
   return span.firstChild;
 }
 function drawButtonIcons(){
-  if(!isNewLayout() || (mainView !== 'client' && mainView !== 'prospect')) return;
-  document.querySelectorAll('#main button, #main a.contact-btn, #main .session-link-badge').forEach(btn => {
+  if(!currentUser) return;
+  if(!isNewLayout()){
+    // Switched to the classic layout: the menu and the client list are not drawn again, so they get their own characters back.
+    document.querySelectorAll('svg.nl-i').forEach(svg => {
+      const kept = svg.previousSibling, btn = svg.parentNode;
+      svg.remove();
+      if(kept && kept.hidden){ kept.replaceWith(kept.textContent); btn.normalize(); }
+    });
+    return;
+  }
+  document.querySelectorAll(iconPlaces).forEach(btn => {
+    if(btn.closest(iconExcept)) return;
     [...btn.childNodes].forEach(node => {
       if(node.nodeType !== Node.TEXT_NODE || !buttonIconPattern.test(node.data)) return;
       const parts = document.createDocumentFragment();
@@ -13775,7 +13986,7 @@ function drawButtonIcons(){
         kept.hidden = true;
         kept.textContent = m[0];
         const mark = m[1].trim();
-        const key = btn.classList.contains('session-noshow-btn') ? 'gelmedi' : mark === '✅' && !/Yapılacak/.test(btn.textContent) ? null : mark;
+        const key = btn.classList.contains('session-noshow-btn') ? 'gelmedi' : mark === '✅' && !/Yapılacak/.test(btn.textContent) ? null : mark === '📤' && btn.tagName === 'H3' ? 'up' : mark;
         parts.append(kept);
         if(key) parts.append(iconSvg(key)); else kept.hidden = false;
         rest = rest.slice(m.index + m[0].length);
@@ -13798,9 +14009,11 @@ function drawButtonIcons(){
   });
 }
 // Labels change in many places (saving, sending, opening a card), so the icons follow the page itself.
-new MutationObserver(drawButtonIcons).observe(document.getElementById('main'), { childList: true, subtree: true });
+new MutationObserver(drawButtonIcons).observe(document.body, { childList: true, subtree: true });
 
 const taskIcons = {
+  trash: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>',
+  bell: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></svg>',
   plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg>',
   calendar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></svg>',
   star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg>',
@@ -13814,19 +14027,19 @@ const taskIcons = {
 // The page can be drawn again while a task is being written (a save elsewhere, a new day): what was entered is carried over.
 const composerFields = ['.home-todo-text', '.home-todo-dest', '.home-todo-importance', '.home-todo-duedate', '.home-todo-client-search', '.home-todo-client-id'];
 let composerDraft = null;
-function keepComposerDraft(teamOnly){
+function keepComposerDraft(scope){
   composerDraft = null;
   const box = document.querySelector('.nl-composer');
-  if(!box || box.getAttribute('data-scope') !== (teamOnly ? 'team' : 'all')) return;
-  const focused = [...composerFields, '.new-task-note', '.new-task-subtask-input'].find(sel => box.querySelector(sel) === document.activeElement);
-  composerDraft = { expanded: box.classList.contains('expanded'), values: composerFields.map(sel => box.querySelector(sel).value), focused,
+  if(!box || box.getAttribute('data-scope') !== scope) return;
+  const focused = [...composerFields, '.new-task-note', '.new-task-subtask-input'].find(sel => { const el = box.querySelector(sel); return el && el === document.activeElement; });
+  composerDraft = { expanded: box.classList.contains('expanded'), values: composerFields.map(sel => { const el = box.querySelector(sel); return el ? el.value : ''; }), focused,
     caret: focused && /text|note|search|subtask/.test(focused) ? document.activeElement.selectionStart : null };
 }
 function restoreComposerDraft(box){
   const draft = composerDraft;
   composerDraft = null;
   if(!draft) return;
-  composerFields.forEach((sel, i) => { box.querySelector(sel).value = draft.values[i]; });
+  composerFields.forEach((sel, i) => { const el = box.querySelector(sel); if(el) el.value = draft.values[i]; });
   box.classList.toggle('expanded', draft.expanded);
   const el = draft.focused && box.querySelector(draft.focused);
   if(!el) return;
@@ -13852,35 +14065,37 @@ function drawComposer(box){
   label('.home-todo-duedate', other ? dueLabel(due) : 'Tarih seç', other);
   label('.home-todo-importance', picked('.home-todo-importance'), importance !== '2');
   box.querySelector('.home-todo-importance').closest('.nl-pill').classList.toggle('high', importance === '3');
+  box.querySelector('.home-todo-add-btn').disabled = !box.querySelector('.home-todo-text').value.trim();
   const dest = box.querySelector('.home-todo-dest');
+  if(!dest) return; // on the page of one person: no list and no client to choose
   label('.home-todo-dest', picked('.home-todo-dest'), dest.selectedIndex > 0);
   label('.home-todo-client-search', null, box.querySelector('.home-todo-client-id').value);
   box.classList.toggle('team', !!dest.value); // Yönetim tasks are shared, so they are never linked to a client
-  box.querySelector('.home-todo-add-btn').disabled = !box.querySelector('.home-todo-text').value.trim();
 }
 function composerIsEmpty(box){
-  const d = getNewTaskDraft('home');
+  const d = getNewTaskDraft(box.getAttribute('data-extras'));
   return !box.querySelector('.home-todo-text').value.trim() && !box.querySelector('.home-todo-duedate').value
-    && !box.querySelector('.home-todo-client-search').value && !d.note.trim() && !d.subtasks.length && !d.pendingSubtask.trim();
+    && !(box.querySelector('.home-todo-client-search') || {}).value && !d.note.trim() && !d.subtasks.length && !d.pendingSubtask.trim();
 }
 document.addEventListener('click', (ev)=>{
   const box = document.querySelector('.nl-composer.expanded');
   if(!box || !ev.target.isConnected) return;
   const search = box.querySelector('.home-todo-client-search');
-  if(!ev.target.closest('.client-picker') && search.value && !box.querySelector('.home-todo-client-id').value){
+  if(search && !ev.target.closest('.client-picker') && search.value && !box.querySelector('.home-todo-client-id').value){
     search.value = ''; // typed but nobody chosen: do not look as if the task belongs to a client
     drawComposer(box);
   }
   if(!box.contains(ev.target) && !ev.target.closest('[data-quick], [data-add-task]') && composerIsEmpty(box)) box.classList.remove('expanded');
 });
 
-function taskPageHtml(teamOnly){
-  keepComposerDraft(teamOnly);
+// scope: 'all' (Yapılacaklar), 'team' (Yönetim) or 'client:<id>' (the page of one client or prospect)
+function composerHtml(scope){
+  keepComposerDraft(scope);
+  const teamOnly = scope === 'team', onePerson = scope.startsWith('client:'), extrasKey = onePerson ? scope : 'home';
   const me = currentPersonId();
   const other = me === 'duygu' ? 'kubilay' : 'duygu';
   return `
-      <section class="nl-card nl-tasks">
-        <div class="nl-composer ${teamOnly ? 'team' : ''}" data-scope="${teamOnly ? 'team' : 'all'}">
+        <div class="nl-composer ${teamOnly ? 'team' : ''}" data-scope="${escapeAttr(scope)}" data-extras="${escapeAttr(extrasKey)}">
           <div class="nl-composer-top">
             ${taskIcons.plus}
             <input type="text" class="home-todo-text" placeholder="Yeni iş ekle" aria-label="Yeni iş" autocomplete="off" enterkeyhint="done">
@@ -13895,7 +14110,7 @@ function taskPageHtml(teamOnly){
               <option value="2" selected>Orta önem</option>
               <option value="3">Yüksek önem</option>
             </select></span>
-            <span class="nl-pill">${taskIcons.list}<span class="nl-pill-text"></span><select class="home-todo-dest nl-pill-control" aria-label="Hangi listeye eklensin?">
+            ${onePerson ? '' : `<span class="nl-pill">${taskIcons.list}<span class="nl-pill-text"></span><select class="home-todo-dest nl-pill-control" aria-label="Hangi listeye eklensin?">
               ${teamOnly ? '' : '<option value="">Kişisel (yalnızca ben)</option>'}
               ${me ? `<option value="${me}">Yönetim: bana</option><option value="${other}">Yönetim: ${personDative(other)}</option><option value="both">Yönetim: ikimize</option>` : ''}
             </select></span>
@@ -13904,10 +14119,16 @@ function taskPageHtml(teamOnly){
               <input type="hidden" class="home-todo-client-id" value="">
               <button type="button" class="nl-pill-clear" data-clear-client aria-label="Danışanı kaldır">${taskIcons.x}</button>
               <div class="client-picker-list"></div>
-            </div>
-            ${newTaskExtrasHtml('home')}
+            </div>`}
+            ${newTaskExtrasHtml(extrasKey)}
           </div>
-        </div>
+        </div>`;
+}
+
+function taskPageHtml(teamOnly){
+  return `
+      <section class="nl-card nl-tasks">
+        ${composerHtml(teamOnly ? 'team' : 'all')}
         <div class="home-sort-row">
           <span class="nl-pill">${taskIcons.sort}<span class="nl-pill-text">${homeSortMode==='importance' ? 'Öneme göre' : 'Son tarihe göre'}</span><select id="homeSortSelect" class="nl-pill-control" aria-label="Sırala">
             <option value="due" ${homeSortMode==='due'?'selected':''}>Son tarihe göre</option>
@@ -13921,7 +14142,10 @@ function taskPageHtml(teamOnly){
 function wireTaskPage(){
   wireHomeTasks();
   wireTaskList();
-  const box = document.querySelector('.nl-composer');
+  wireComposer(document.querySelector('.nl-composer'));
+}
+
+function wireComposer(box){
   const text = box.querySelector('.home-todo-text'), due = box.querySelector('.home-todo-duedate');
   const draw = ()=> drawComposer(box);
   // The other fields appear once a to-do is being written.
@@ -13936,14 +14160,16 @@ function wireTaskPage(){
     draw();
   }));
   box.querySelector('[data-clear-due]').addEventListener('click', ()=>{ due.value = ''; draw(); });
-  box.querySelector('[data-clear-client]').addEventListener('click', ()=>{
-    box.querySelector('.home-todo-client-search').value = '';
-    box.querySelector('.home-todo-client-id').value = '';
-    draw();
-  });
-  // The search box keeps the focus while a name is tapped; otherwise it would shrink and move the list away.
-  box.querySelector('.client-picker-list').addEventListener('mousedown', ev => ev.preventDefault());
-  box.querySelector('.client-picker-list').addEventListener('click', draw);
+  if(box.querySelector('.client-picker')){
+    box.querySelector('[data-clear-client]').addEventListener('click', ()=>{
+      box.querySelector('.home-todo-client-search').value = '';
+      box.querySelector('.home-todo-client-id').value = '';
+      draw();
+    });
+    // The search box keeps the focus while a name is tapped; otherwise it would shrink and move the list away.
+    box.querySelector('.client-picker-list').addEventListener('mousedown', ev => ev.preventDefault());
+    box.querySelector('.client-picker-list').addEventListener('click', draw);
+  }
   restoreComposerDraft(box);
   draw();
 }
