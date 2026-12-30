@@ -2557,6 +2557,10 @@
   .layout-new.on-detail .session-collapse-toggle:hover, .layout-new.on-detail .item-disable-toggle:hover{background:var(--neutral-bg);}
   .layout-new.on-detail .session-del:hover{background:var(--red-bg); color:var(--red);}
   .layout-new.on-detail .item-disable-toggle{height:20px;}
+  .session-dot{flex:none; width:11px; height:11px; border-radius:50%; background:#b4bac3; box-shadow:0 0 0 3px #eceef1;}
+  .session-dot.green{background:var(--green); box-shadow:0 0 0 3px var(--green-bg);}
+  .session-dot.red{background:var(--red); box-shadow:0 0 0 3px var(--red-bg);}
+  .session-dot[hidden]{display:none;}
   .layout-new.on-detail #main .session-collapse-toggle svg{width:20px; height:20px;}
   .layout-new.on-detail #main .item-disable-toggle svg{width:15px; height:15px;}
   .layout-new.on-detail .invoice-actions{flex-wrap:wrap;}
@@ -2584,7 +2588,7 @@
     .layout-new.on-detail #main .form-actions button:first-child{flex:1;}
     .layout-new.on-detail .invoice-actions{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;}
     .layout-new.on-detail .invoice-actions button{width:100%; min-height:42px; padding:4px 8px; font-size:13.5px;}
-    .layout-new.on-detail .session-card-top .session-datetime-btn{flex:1 1 40%; min-height:40px;}
+    .layout-new.on-detail .session-card-top .session-datetime-btn{flex:1 1 40%; min-height:40px; padding:0 2px;} .layout-new.on-detail .session-card-top .session-collapse-toggle{margin-left:-10px;} .session-dot{margin:0 1px 0 -4px;}
     .layout-new.on-detail .session-collapse-toggle, .layout-new.on-detail .session-del{width:38px; height:38px;}
     .layout-new.on-detail .item-disable-toggle{width:36px; height:32px; margin-top:-6px;}
     .layout-new.on-detail .session-card-top .session-noshow-btn, .layout-new.on-detail .session-card-top .session-late-btn{min-height:38px; font-size:13px;}
@@ -7675,6 +7679,14 @@ function isSessionFullyDone(session, client){
   return paymentOk && invoiceOk && notesOk && nextOk;
 }
 
+// Closed session card, new layout: the same red/green rule as in the client list. A session still to come has nothing due.
+function sessionDotHtml(session, client, collapsed){
+  if(!isNewLayout()) return '';
+  const status = isSessionFullyDone(session, client) ? 'green' : isSessionDue(session) ? 'red' : 'neutral';
+  const label = { green: 'İşleri tamam', red: 'Eksik işi var', neutral: 'Henüz gerçekleşmedi' }[status];
+  return `<span class="session-dot ${status}" role="img" aria-label="${label}" title="${label}" ${collapsed ? '' : 'hidden'}></span>`;
+}
+
 function getDefaultOpenSessionId(client){
   const sessions = client.sessions || [];
   if(!sessions.length) return null;
@@ -7705,7 +7717,7 @@ function renderSessionCard(client, session, index, defaultOpenId){
 
   div.innerHTML = `
     <div class="session-card-top">
-      <button class="session-collapse-toggle" type="button" title="Daralt/Genişlet">${collapsed ? '▸' : '▾'}</button>
+      <button class="session-collapse-toggle" type="button" title="Daralt/Genişlet">${collapsed ? '▸' : '▾'}</button>${sessionDotHtml(session, client, collapsed)}
       <button type="button" class="session-datetime-btn">${sessionDateTimeButtonLabel(session)}</button>
       ${hasNamedSecondPerson(client) ? `<span class="session-with-badge ${(session.invitedBoth===false && !session.attendee)?'unknown':''}" title="Bu seans kiminle yapıldı">${escapeHtml(sessionWithLabel(client, session))}</span>` : ''}
       <span class="session-link-badge ${isCalendarLinked?'linked':'manual'}" title="${isCalendarLinked?'Bu seans Google Takvim randevusuna bağlı':'Bu seans elle eklendi, Takvim ile bağlantısı yok'}">${isCalendarLinked?'📅 Takvim':'📝 Elle'}</span>
@@ -7765,6 +7777,8 @@ function renderSessionCard(client, session, index, defaultOpenId){
     const nowCollapsed = !body.classList.contains('collapsed');
     body.classList.toggle('collapsed', nowCollapsed);
     div.querySelector('.session-collapse-toggle').textContent = nowCollapsed ? '▸' : '▾';
+    const dot = div.querySelector('.session-dot');
+    if(dot) dot.hidden = !nowCollapsed;
     sessionCollapseOverrides[session.id] = nowCollapsed;
   };
   div.querySelector('.session-collapse-toggle').addEventListener('click', (ev)=>{
