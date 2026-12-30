@@ -2527,7 +2527,7 @@
 
   .nl-tasks{max-width:980px;}
   /* Client and prospect pages: buttons in the style of the rest of the app */
-  .nl-i{width:16px; height:16px; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;}
+  .nl-i{pointer-events:none; width:16px; height:16px; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;}
   .layout-new.on-detail #main button:focus-visible, .layout-new.on-detail #main a:focus-visible{outline:2px solid var(--green); outline-offset:2px;}
   .layout-new.on-detail .header-icon-btn{width:36px; height:36px; box-sizing:border-box; background:var(--card); border-color:var(--card-line); color:var(--ink);}
   .layout-new.on-detail .header-icon-btn.wa{color:#1c8a4b;}
@@ -2830,7 +2830,7 @@
     #clientHeader.nl-home-head{flex-direction:row; align-items:center; gap:4px 9px; margin-bottom:10px;}
     #clientHeader.nl-home-head h2{flex:none; width:auto; font-size:22px;}
     #clientHeader.nl-home-head > *{width:auto;}
-    .nl-home-head > span{font-size:12.5px;}
+    .layout-new #clientHeader.nl-home-head > span{flex:1 1 0; min-width:0; font-size:12.5px; line-height:1.3;} /* a long day name takes a second line, the button stays */
     .nl-home-head #syncNote:not(:empty){display:block; margin:1px 0 0;}
     .nl-home-head .nl-sync.late{padding:1px 9px; font-size:12px;}
     .layout-new .nl-home-head #homeNewClientBtn{display:none;}
@@ -7846,8 +7846,8 @@ function renderSessionCard(client, session, index, defaultOpenId){
   });
   div.querySelectorAll('.item-disable-toggle').forEach(btn=>{
     btn.addEventListener('click', (ev)=>{
-      const key = ev.target.getAttribute('data-key');
-      if(!session.disabledChecks) session.disabledChecks = [];
+      const key = btn.getAttribute('data-key'); // not ev.target: that can be the icon in the button
+      session.disabledChecks = (session.disabledChecks || []).filter(Boolean);
       const idx = session.disabledChecks.indexOf(key);
       if(idx === -1){
         session.disabledChecks.push(key);
@@ -9993,7 +9993,7 @@ function openSendFormsModal(client){
       </div>`;
     document.querySelectorAll('.send-forms-copy').forEach(b => b.addEventListener('click', ()=> copyFormLink(b.getAttribute('data-token'), entry.lang)));
     document.getElementById('sendFormsDraft').addEventListener('click', async (ev)=>{
-      const b = ev.target;
+      const b = ev.currentTarget;
       const label = b.textContent;
       b.disabled = true; b.textContent = '⏳ Taslak hazırlanıyor…';
       const r = await createFormLinkDraft(client, entry);
@@ -12057,7 +12057,7 @@ function wireInvoicesPage(rows){
     downloadInvoicesCsv(rows);
   });
   document.getElementById('taxPackageBtn').addEventListener('click', (ev)=>{
-    buildTaxPackageZip(rows, ev.target);
+    buildTaxPackageZip(rows, ev.currentTarget);
   });
 
   function updateInvoiceSelectionUI(){
